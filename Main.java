@@ -1,0 +1,1138 @@
+import java.util.*;
+
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode(int val) { this.val = val; }
+}
+
+class TreeNode {
+    int val;
+    TreeNode left, right;
+    TreeNode(int val) { this.val = val; }
+}
+
+/**
+ * MAIN CLASS CONTAINING ALL DSA PATTERNS
+ *
+ * Purpose:
+ * - Practice common interview algorithms
+ * - Learn patterns (two pointers, sliding window, hashing, recursion)
+ */
+public class Main {
+
+    /**
+     * PROBLEM:
+     * THREE SUM (Find all triplets that sum to zero)
+     *
+     * IDEA:
+     * Sort array, fix one number, then use two pointers.
+     *
+     * WHY IT WORKS:
+     * Sorting enables efficient pair search and duplicate handling.
+     *
+     * EXAMPLE:
+     * Input: [-1, 0, 1, 2, -1, -4]
+     * Output: [[-1,-1,2], [-1,0,1]]
+     *
+     * TIME COMPLEXITY: O(n^2)
+     * SPACE COMPLEXITY: O(k)
+     */
+    public static List<List<Integer>> threeSum(int[] arr) {
+        List<List<Integer>> result = new ArrayList<>();
+
+        for (int i = 0; i < arr.length - 2; i++) {
+
+            if (i > 0 && arr[i] == arr[i - 1]) continue;
+
+            int left = i + 1;
+            int right = arr.length - 1;
+
+            while (left < right) {
+
+                int sum = arr[i] + arr[left] + arr[right];
+
+                if (sum == 0) {
+                    result.add(Arrays.asList(arr[i], arr[left], arr[right]));
+
+                    while (left < right && arr[left] == arr[left + 1]) left++;
+                    while (left < right && arr[right] == arr[right - 1]) right--;
+
+                    left++;
+                    right--;
+
+                } else if (sum < 0) {
+                    left++;
+                } else {
+                    right--;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * FACTORIAL USING MEMOIZATION (Top-down DP factorial)
+     *
+     * IDEA:
+     * Break into subproblems and cache results.
+     *
+     * WHY IT WORKS:
+     * Avoids repeated recursive calls.
+     *
+     * EXAMPLE:
+     * Input: 5
+     * Output: 120
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static long factorial(int n, Map<Integer, Long> memo) {
+        if (n <= 1) return 1;
+
+        if (memo.containsKey(n)) return memo.get(n);
+
+        long res = n * factorial(n - 1, memo);
+        memo.put(n, res);
+
+        return res;
+    }
+
+    /**
+     * PROBLEM:
+     * FIBONACCI USING MEMOIZATION (Top-down DP Fibonacci)
+     *
+     * IDEA:
+     * Store previous results to avoid recomputation.
+     *
+     * WHY IT WORKS:
+     * Eliminates exponential recursion.
+     *
+     * EXAMPLE:
+     * Input: 6
+     * Output: 8
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int fibonacci(int num, Map<Integer, Integer> memo) {
+        if (num <= 1) return num;
+
+        if (memo.containsKey(num)) return memo.get(num);
+
+        int res = fibonacci(num - 1, memo) + fibonacci(num - 2, memo);
+        memo.put(num, res);
+
+        return res;
+    }
+
+    /**
+     * PROBLEM:
+     * SUM OF UNIQUE ELEMENTS (HashMap frequency counting)
+     *
+     * IDEA:
+     * Count occurrences and sum elements appearing once.
+     *
+     * WHY IT WORKS:
+     * HashMap gives O(1) frequency lookup.
+     *
+     * EXAMPLE:
+     * Input: [1,2,2,3]
+     * Output: 4
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int sumOfUniqueElements(int[] arr) {
+
+        Map<Integer, Integer> map = new HashMap<>();
+        int sum = 0;
+
+        for (int num : arr) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+
+        for (int key : map.keySet()) {
+            if (map.get(key) == 1) sum += key;
+        }
+
+        return sum;
+    }
+
+    /**
+     * PROBLEM:
+     * REMOVE DUPLICATE CHARACTERS (Sorting + two pointers)
+     *
+     * IDEA:
+     * Sort string so duplicates are adjacent, then filter.
+     *
+     * WHY IT WORKS:
+     * Sorting groups duplicates together.
+     *
+     * EXAMPLE:
+     * Input: "banana"
+     * Output: ['a','b','n']
+     *
+     * TIME COMPLEXITY: O(n log n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static char[] removeDuplicateCharacters(String str) {
+
+        if (str.isEmpty()) return new char[]{};
+
+        char[] arr = str.toCharArray();
+        Arrays.sort(arr);
+
+        int j = 1;
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] != arr[i - 1]) {
+                arr[j++] = arr[i];
+            }
+        }
+
+        return Arrays.copyOf(arr, j);
+    }
+
+    /**
+     * PROBLEM:
+     * MAJORITY ELEMENT (Frequency counting approach - suboptimal)
+     *
+     * IDEA:
+     * Count frequency of each element.
+     *
+     * WHY IT WORKS:
+     * Majority element appears more than n/2 times.
+     *
+     * EXAMPLE:
+     * Input: [2,2,1,2]
+     * Output: 2
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int getMajorityElement(int[] arr) {
+
+        Map<Integer, Integer> map = new HashMap<>();
+        int majority = 0;
+
+        for (int num : arr) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+
+        for (int key : map.keySet()) {
+            if (map.get(key) > arr.length / 2) {
+                majority = key;
+            }
+        }
+
+        return majority;
+    }
+
+    /**
+     * PROBLEM:
+     * REMOVE DUPLICATES FROM SORTED ARRAY (Two pointers in-place)
+     *
+     * IDEA:
+     * Overwrite duplicates using slow pointer.
+     *
+     * WHY IT WORKS:
+     * Sorted array ensures duplicates are adjacent.
+     *
+     * EXAMPLE:
+     * Input: [1,1,2,3,3]
+     * Output: [1,2,3]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int[] removeDuplicates(int[] arr) {
+
+        int j = 1;
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] != arr[i - 1]) {
+                arr[j++] = arr[i];
+            }
+        }
+
+        return Arrays.copyOf(arr, j);
+    }
+
+    /**
+     * PROBLEM:
+     * VALID ANAGRAM (Sorting comparison)
+     *
+     * IDEA:
+     * Sort both strings and compare.
+     *
+     * WHY IT WORKS:
+     * Anagrams contain same characters in different order.
+     *
+     * EXAMPLE:
+     * Input: "listen", "silent"
+     * Output: true
+     *
+     * TIME COMPLEXITY: O(n log n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static Boolean isAnagram(String str1, String str2) {
+
+        if (str1.length() != str2.length()) return false;
+
+        char[] a = str1.toCharArray();
+        char[] b = str2.toCharArray();
+
+        Arrays.sort(a);
+        Arrays.sort(b);
+
+        return Arrays.equals(a, b);
+    }
+
+    /**
+     * PROBLEM:
+     * CHARACTER FREQUENCY ENCODING (HashMap counting)
+     *
+     * IDEA:
+     * Count characters and build encoded string.
+     *
+     * WHY IT WORKS:
+     * HashMap efficiently tracks frequency.
+     *
+     * EXAMPLE:
+     * Input: "aab"
+     * Output: "a2b1"
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(k)
+     */
+    public static String getCharacterOccurrence(String str) {
+
+        Map<Character, Integer> map = new HashMap<>();
+        StringBuilder sb = new StringBuilder();
+
+        for (char c : str.toCharArray()) {
+            map.put(c, map.getOrDefault(c, 0) + 1);
+        }
+
+        for (char c : map.keySet()) {
+            sb.append(c).append(map.get(c));
+        }
+
+        return sb.toString();
+    }
+
+    /**
+     * PROBLEM:
+     * MERGE TWO SORTED LISTS (Two pointers merge)
+     *
+     * IDEA:
+     * Compare elements and merge in order.
+     *
+     * WHY IT WORKS:
+     * Both lists are already sorted.
+     *
+     * EXAMPLE:
+     * Input: [1,3], [2,4]
+     * Output: [1,2,3,4]
+     *
+     * TIME COMPLEXITY: O(n + m)
+     * SPACE COMPLEXITY: O(n + m)
+     */
+    public static List<Integer> mergeSortedLists(List<Integer> l1, List<Integer> l2) {
+
+        List<Integer> result = new ArrayList<>();
+
+        int i = 0, j = 0;
+
+        while (i < l1.size() && j < l2.size()) {
+            if (l1.get(i) <= l2.get(j)) {
+                result.add(l1.get(i++));
+            } else {
+                result.add(l2.get(j++));
+            }
+        }
+
+        while (i < l1.size()) result.add(l1.get(i++));
+        while (j < l2.size()) result.add(l2.get(j++));
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * TWO SUM (Two pointers on sorted array)
+     *
+     * IDEA:
+     * Use left and right pointers to find target sum.
+     *
+     * WHY IT WORKS:
+     * Sorting enables directional movement.
+     *
+     * EXAMPLE:
+     * Input: [1,2,3,4], target=5
+     * Output: [0,3]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int[] twoSum(int[] arr, int target) {
+
+        int left = 0, right = arr.length - 1;
+
+        while (left < right) {
+            int sum = arr[left] + arr[right];
+
+            if (sum == target) return new int[]{left, right};
+            if (sum < target) left++;
+            else right--;
+        }
+
+        return new int[]{};
+    }
+
+    /**
+     * PROBLEM:
+     * TWO SUM (HashMap approach)
+     *
+     * IDEA:
+     * Store visited elements and check complements.
+     *
+     * WHY IT WORKS:
+     * HashMap allows O(1) lookup.
+     *
+     * EXAMPLE:
+     * Input: [2,7,11,15], target=9
+     * Output: [0,1]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int[] twoSum1(int[] arr, int target) {
+
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < arr.length; i++) {
+            int complement = target - arr[i];
+
+            if (map.containsKey(complement)) {
+                return new int[]{map.get(complement), i};
+            }
+
+            map.put(arr[i], i);
+        }
+
+        return new int[]{};
+    }
+
+    /**
+     * PROBLEM:
+     * SORTED SQUARES (Two pointers)
+     *
+     * IDEA:
+     * Compare absolute values from both ends.
+     *
+     * WHY IT WORKS:
+     * Negative values may become large after squaring.
+     *
+     * EXAMPLE:
+     * Input: [-4,-1,0,3,10]
+     * Output: [0,1,9,16,100]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int[] sortedSquares(int[] arr) {
+
+        int left = 0, right = arr.length - 1;
+        int[] result = new int[arr.length];
+        int index = arr.length - 1;
+
+        while (left <= right) {
+            if (Math.abs(arr[left]) > Math.abs(arr[right])) {
+                result[index--] = arr[left] * arr[left];
+                left++;
+            } else {
+                result[index--] = arr[right] * arr[right];
+                right--;
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * MERGE SORTED ARRAYS (Merge step of merge sort)
+     *
+     * IDEA:
+     * Compare both arrays and merge in sorted order.
+     *
+     * WHY IT WORKS:
+     * Inputs are already sorted.
+     *
+     * EXAMPLE:
+     * Input: [1,3], [2,4]
+     * Output: [1,2,3,4]
+     *
+     * TIME COMPLEXITY: O(n + m)
+     * SPACE COMPLEXITY: O(n + m)
+     */
+    public static int[] mergeSortedArrays(int[] a, int[] b) {
+
+        int[] res = new int[a.length + b.length];
+
+        int i = 0, j = 0, k = 0;
+
+        while (i < a.length && j < b.length) {
+            if (a[i] <= b[j]) {
+                res[k++] = a[i++];
+            } else {
+                res[k++] = b[j++];
+            }
+        }
+
+        while (i < a.length) res[k++] = a[i++];
+        while (j < b.length) res[k++] = b[j++];
+
+        return res;
+    }
+
+    /**
+     * PROBLEM:
+     * LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (Sliding Window)
+     *
+     * IDEA:
+     * Expand window and shrink when duplicates appear.
+     *
+     * WHY IT WORKS:
+     * Maintains a valid substring with unique characters.
+     *
+     * EXAMPLE:
+     * Input: "abcabcbb"
+     * Output: 3
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(k)
+     */
+    public static int lengthOfLongestSubstring(String str) {
+
+        Set<Character> set = new HashSet<>();
+
+        int left = 0, right = 0, max = 0;
+
+        while (right < str.length()) {
+
+            if (!set.contains(str.charAt(right))) {
+                set.add(str.charAt(right));
+                max = Math.max(max, set.size());
+                right++;
+            } else {
+                set.remove(str.charAt(left++));
+            }
+        }
+
+        return max;
+    }
+
+    /**
+     * PROBLEM:
+     * REVERSE STRING (Two pointers swap)
+     *
+     * IDEA:
+     * Swap characters from both ends.
+     *
+     * WHY IT WORKS:
+     * In-place reversal using two pointers.
+     *
+     * EXAMPLE:
+     * Input: "hello"
+     * Output: "olleh"
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static String reverseString(String str) {
+
+        char[] arr = str.toCharArray();
+
+        int left = 0, right = arr.length - 1;
+
+        while (left < right) {
+            char temp = arr[left];
+            arr[left++] = arr[right];
+            arr[right--] = temp;
+        }
+
+        return new String(arr);
+    }
+
+    /**
+     * PROBLEM:
+     * MAXIMUM SUM SUBARRAY (Fixed Sliding Window)
+     *
+     * IDEA:
+     * Maintain sum of window and slide efficiently.
+     *
+     * WHY IT WORKS:
+     * Avoids recomputation for each subarray.
+     *
+     * EXAMPLE:
+     * Input: [2,1,5,1,3,2], k=3
+     * Output: 9
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int maxSumSubarray(int[] arr, int k) {
+
+        int windowSum = 0;
+        int maxSum = 0;
+
+        for (int i = 0; i < k; i++) {
+            windowSum += arr[i];
+        }
+
+        maxSum = windowSum;
+
+        for (int i = k; i < arr.length; i++) {
+            windowSum += arr[i] - arr[i - k];
+            maxSum = Math.max(maxSum, windowSum);
+        }
+
+        return maxSum;
+    }
+
+    /**
+     * PROBLEM:
+     * MINIMUM SIZE SUBARRAY SUM (Sliding Window)
+     *
+     * IDEA:
+     * Expand and shrink window to find minimum valid length.
+     *
+     * WHY IT WORKS:
+     * Maintains running sum efficiently.
+     *
+     * EXAMPLE:
+     * Input: target=7, arr=[2,3,1,2,4,3]
+     * Output: 2
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int minSubArrayLen(int target, int[] arr) {
+
+        int left = 0, sum = 0, minLen = Integer.MAX_VALUE;
+
+        for (int right = 0; right < arr.length; right++) {
+            sum += arr[right];
+
+            while (sum >= target) {
+                minLen = Math.min(minLen, right - left + 1);
+                sum -= arr[left++];
+            }
+        }
+
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
+    }
+
+    /**
+     * PROBLEM:
+     * VALID PARENTHESES (Stack matching)
+     *
+     * IDEA:
+     * Push opening brackets, match closing brackets using stack.
+     *
+     * WHY IT WORKS:
+     * Stack preserves correct nesting order.
+     *
+     * EXAMPLE:
+     * Input: "()[]{}"
+     * Output: true
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static boolean isValidParentheses(String s) {
+
+        Stack<Character> stack = new Stack<>();
+
+        for (char c : s.toCharArray()) {
+
+            if (c == '(' || c == '{' || c == '[') {
+                stack.push(c);
+            } else {
+
+                if (stack.isEmpty()) return false;
+
+                char top = stack.pop();
+
+                if ((c == ')' && top != '(') ||
+                        (c == '}' && top != '{') ||
+                        (c == ']' && top != '[')) {
+                    return false;
+                }
+            }
+        }
+
+        return stack.isEmpty();
+    }
+
+    /**
+     * PROBLEM:
+     * MIN STACK (Design stack with O(1) min retrieval)
+     *
+     * IDEA:
+     * Maintain normal stack and min stack in parallel.
+     *
+     * WHY IT WORKS:
+     * Min stack tracks smallest value at each state.
+     *
+     * EXAMPLE:
+     * push(3), push(1), push(2)
+     * getMin() -> 1
+     *
+     * TIME COMPLEXITY: O(1) per operation
+     */
+    class MinStack {
+
+        Stack<Integer> stack = new Stack<>();
+        Stack<Integer> minStack = new Stack<>();
+
+        public void push(int val) {
+            stack.push(val);
+
+            if (minStack.isEmpty() || val <= minStack.peek()) {
+                minStack.push(val);
+            }
+        }
+
+        public void pop() {
+            int val = stack.pop();
+
+            if (val == minStack.peek()) {
+                minStack.pop();
+            }
+        }
+
+        public int top() {
+            return stack.peek();
+        }
+
+        public int getMin() {
+            return minStack.peek();
+        }
+    }
+
+    /**
+     * PROBLEM:
+     * LINKED LIST CYCLE DETECTION (Floyd’s Tortoise and Hare)
+     *
+     * IDEA:
+     * Use slow and fast pointers.
+     *
+     * WHY IT WORKS:
+     * Fast pointer eventually meets slow if cycle exists.
+     *
+     * EXAMPLE:
+     * Input: 1 -> 2 -> 3 -> 2 (cycle)
+     * Output: true
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static boolean hasCycle(ListNode head) {
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * PROBLEM:
+     * MIDDLE OF LINKED LIST (Two pointers)
+     *
+     * IDEA:
+     * Slow moves 1 step, fast moves 2 steps.
+     *
+     * WHY IT WORKS:
+     * Fast reaches end when slow is at middle.
+     *
+     * EXAMPLE:
+     * Input: 1->2->3->4->5
+     * Output: 3
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static ListNode middleNode(ListNode head) {
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        return slow;
+    }
+
+    /**
+     * PROBLEM:
+     * BINARY SEARCH (Divide and conquer search)
+     *
+     * IDEA:
+     * Repeatedly split array in half.
+     *
+     * WHY IT WORKS:
+     * Sorted array eliminates half search space each step.
+     *
+     * EXAMPLE:
+     * Input: [1,2,3,4,5], target=3
+     * Output: 2
+     *
+     * TIME COMPLEXITY: O(log n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int binarySearch(int[] arr, int target) {
+
+        int left = 0, right = arr.length - 1;
+
+        while (left <= right) {
+
+            int mid = left + (right - left) / 2;
+
+            if (arr[mid] == target) return mid;
+
+            if (arr[mid] < target) left = mid + 1;
+            else right = mid - 1;
+        }
+
+        return -1;
+    }
+
+    /**
+     * PROBLEM:
+     * LOWEST COMMON ANCESTOR (Binary Tree LCA)
+     *
+     * IDEA:
+     * Recursively search left and right subtrees.
+     *
+     * WHY IT WORKS:
+     * First node where paths diverge is LCA.
+     *
+     * EXAMPLE:
+     * Input: tree, nodes p and q
+     * Output: LCA node
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(h)
+     */
+    public static TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
+
+        if (root == null || root == p || root == q) return root;
+
+        TreeNode left = lca(root.left, p, q);
+        TreeNode right = lca(root.right, p, q);
+
+        if (left != null && right != null) return root;
+
+        return left != null ? left : right;
+    }
+
+    /**
+     * PROBLEM:
+     * BREADTH FIRST SEARCH (Graph traversal)
+     *
+     * IDEA:
+     * Use queue for level-order traversal.
+     *
+     * WHY IT WORKS:
+     * FIFO queue ensures correct BFS order.
+     *
+     * EXAMPLE:
+     * Input: graph + start node
+     * Output: traversal order
+     *
+     * TIME COMPLEXITY: O(V + E)
+     * SPACE COMPLEXITY: O(V)
+     */
+    public static void bfs(Map<Integer, List<Integer>> graph, int start) {
+
+        Queue<Integer> queue = new LinkedList<>();
+        Set<Integer> visited = new HashSet<>();
+
+        queue.add(start);
+        visited.add(start);
+
+        while (!queue.isEmpty()) {
+
+            int node = queue.poll();
+            System.out.println(node);
+
+            for (int neighbor : graph.get(node)) {
+
+                if (!visited.contains(neighbor)) {
+                    visited.add(neighbor);
+                    queue.add(neighbor);
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+    /*
+     * =========================================
+     * THREE SUM
+     * =========================================
+     */
+    int[] threeSumArr = {-1, 0, 1, 2, -1, -4};
+    System.out.println("THREE SUM:");
+    System.out.println(threeSum(threeSumArr));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * FACTORIAL
+     * =========================================
+     */
+    System.out.println("FACTORIAL:");
+    System.out.println(factorial(5, new HashMap<>()));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * FIBONACCI
+     * =========================================
+     */
+    System.out.println("FIBONACCI:");
+    System.out.println(fibonacci(6, new HashMap<>()));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * SUM OF UNIQUE ELEMENTS
+     * =========================================
+     */
+    int[] uniqueArr = {1, 2, 2, 3, 4, 4};
+
+    System.out.println("SUM OF UNIQUE ELEMENTS:");
+    System.out.println(sumOfUniqueElements(uniqueArr));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * REMOVE DUPLICATE CHARACTERS
+     * =========================================
+     */
+    System.out.println("REMOVE DUPLICATE CHARACTERS:");
+    System.out.println(Arrays.toString(removeDuplicateCharacters("banana")));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * MAJORITY ELEMENT
+     * =========================================
+     */
+    int[] majorityArr = {2, 2, 1, 2, 3, 2, 2};
+
+    System.out.println("MAJORITY ELEMENT:");
+    System.out.println(getMajorityElement(majorityArr));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * REMOVE DUPLICATES FROM SORTED ARRAY
+     * =========================================
+     */
+    int[] duplicateArr = {1, 1, 2, 2, 3, 4, 4};
+
+    System.out.println("REMOVE DUPLICATES:");
+    System.out.println(Arrays.toString(removeDuplicates(duplicateArr)));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * VALID ANAGRAM
+     * =========================================
+     */
+    System.out.println("VALID ANAGRAM:");
+    System.out.println(isAnagram("listen", "silent"));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * CHARACTER OCCURRENCES
+     * =========================================
+     */
+    System.out.println("CHARACTER OCCURRENCES:");
+    System.out.println(getCharacterOccurrence("aabbbc"));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * MERGE SORTED LISTS
+     * =========================================
+     */
+    List<Integer> l1 = Arrays.asList(1, 3, 5);
+    List<Integer> l2 = Arrays.asList(2, 4, 6);
+
+    System.out.println("MERGE SORTED LISTS:");
+    System.out.println(mergeSortedLists(l1, l2));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * TWO SUM (TWO POINTERS)
+     * =========================================
+     */
+    int[] twoSumArr = {1, 2, 3, 4, 6};
+
+    System.out.println("TWO SUM (TWO POINTERS):");
+    System.out.println(Arrays.toString(twoSum(twoSumArr, 6)));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * TWO SUM (HASHMAP)
+     * =========================================
+     */
+    int[] twoSumHashArr = {2, 7, 11, 15};
+
+    System.out.println("TWO SUM (HASHMAP):");
+    System.out.println(Arrays.toString(twoSum1(twoSumHashArr, 9)));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * SORTED SQUARES
+     * =========================================
+     */
+    int[] squaresArr = {-4, -1, 0, 3, 10};
+
+    System.out.println("SORTED SQUARES:");
+    System.out.println(Arrays.toString(sortedSquares(squaresArr)));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * MERGE SORTED ARRAYS
+     * =========================================
+     */
+    int[] mergeA = {1, 3, 5};
+    int[] mergeB = {2, 4, 6};
+
+    System.out.println("MERGE SORTED ARRAYS:");
+    System.out.println(Arrays.toString(mergeSortedArrays(mergeA, mergeB)));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+     * =========================================
+     */
+    System.out.println("LONGEST SUBSTRING:");
+    System.out.println(lengthOfLongestSubstring("abcabcbb"));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * REVERSE STRING
+     * =========================================
+     */
+    System.out.println("REVERSE STRING:");
+    System.out.println(reverseString("hello"));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * MAXIMUM SUM SUBARRAY
+     * =========================================
+     */
+    int[] maxSubArr = {2, 1, 5, 1, 3, 2};
+
+    System.out.println("MAXIMUM SUM SUBARRAY:");
+    System.out.println(maxSumSubarray(maxSubArr, 3));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * MINIMUM SIZE SUBARRAY SUM
+     * =========================================
+     */
+    int[] minSubArr = {2, 3, 1, 2, 4, 3};
+
+    System.out.println("MINIMUM SIZE SUBARRAY:");
+    System.out.println(minSubArrayLen(7, minSubArr));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * VALID PARENTHESES
+     * =========================================
+     */
+    System.out.println("VALID PARENTHESES:");
+    System.out.println(isValidParentheses("()[]{}"));
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * MIN STACK
+     * =========================================
+     */
+    Main main = new Main();
+    MinStack minStack = main.new MinStack();
+
+    minStack.push(3);
+    minStack.push(1);
+    minStack.push(2);
+
+    System.out.println("MIN STACK:");
+    System.out.println(minStack.getMin());
+    System.out.println();
+
+
+    /*
+     * =========================================
+     * BINARY SEARCH
+     * =========================================
+     */
+    int[] binaryArr = {1, 2, 3, 4, 5};
+
+    System.out.println("BINARY SEARCH:");
+    System.out.println(binarySearch(binaryArr, 4));
+    System.out.println();
+}
+}
