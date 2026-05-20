@@ -23,8 +23,19 @@ class TreeNode {
 public class Main {
 
     /**
-     * PROBLEM:
-     * THREE SUM (Find all triplets that sum to zero)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Three Sum (3Sum)
+     * PATTERN: Two Pointers + Sorting
+     * LEETCODE: #15 - 3Sum
+     * DIFFICULTY: Medium
+     * TAGS: Array, Two Pointers, Sorting
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums, return all the triplets
+     * [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k,
+     * and nums[i] + nums[j] + nums[k] == 0.
+     * Notice that the solution set must not contain duplicate triplets.
      *
      * IDEA:
      * Sort array, fix one number, then use two pointers.
@@ -37,7 +48,7 @@ public class Main {
      * Output: [[-1,-1,2], [-1,0,1]]
      *
      * TIME COMPLEXITY: O(n^2)
-     * SPACE COMPLEXITY: O(k)
+     * SPACE COMPLEXITY: O(k) where k = number of triplets found
      */
     public static List<List<Integer>> threeSum(int[] arr) {
         List<List<Integer>> result = new ArrayList<>();
@@ -78,8 +89,16 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * FACTORIAL USING MEMOIZATION (Top-down DP factorial)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Factorial with Memoization
+     * PATTERN: Top-Down Dynamic Programming (Memoization)
+     * TAGS: Recursion, Memoization, Math
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a non-negative integer n, compute n! (n factorial).
+     * Use memoization to cache previously computed results so that
+     * repeated calls with the same input return in O(1).
      *
      * IDEA:
      * Break into subproblems and cache results.
@@ -106,8 +125,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * FIBONACCI USING MEMOIZATION (Top-down DP Fibonacci)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Fibonacci with Memoization
+     * PATTERN: Top-Down Dynamic Programming (Memoization)
+     * LEETCODE: #509 - Fibonacci Number
+     * DIFFICULTY: Easy
+     * TAGS: Recursion, Memoization, Dynamic Programming
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * The Fibonacci numbers form a sequence such that each number is the
+     * sum of the two preceding ones, starting from 0 and 1.
+     * Given n, calculate F(n).
+     * F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2) for n > 1.
      *
      * IDEA:
      * Store previous results to avoid recomputation.
@@ -134,8 +164,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * SUM OF UNIQUE ELEMENTS (HashMap frequency counting)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Sum of Unique Elements
+     * PATTERN: Hash Map Frequency Counting
+     * LEETCODE: #1748 - Sum of Unique Elements
+     * DIFFICULTY: Easy
+     * TAGS: Array, Hash Table, Counting
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are given an integer array nums. The unique elements of an array
+     * are the elements that appear exactly once in the array.
+     * Return the sum of all the unique elements of nums.
      *
      * IDEA:
      * Count occurrences and sum elements appearing once.
@@ -169,8 +209,16 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * REMOVE DUPLICATE CHARACTERS (Sorting + two pointers)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Remove Duplicate Characters
+     * PATTERN: Sorting + Two Pointers (In-Place Deduplication)
+     * TAGS: String, Sorting, Two Pointers
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a string, return an array of its unique characters in sorted
+     * order. Remove all duplicate characters so each character appears
+     * only once.
      *
      * IDEA:
      * Sort string so duplicates are adjacent, then filter.
@@ -205,8 +253,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MAJORITY ELEMENT (Frequency counting approach - suboptimal)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Majority Element (Hash Map approach)
+     * PATTERN: Hash Map Frequency Counting
+     * LEETCODE: #169 - Majority Element
+     * DIFFICULTY: Easy
+     * TAGS: Array, Hash Table, Counting
+     * NOTE: Optimal approach is Boyer-Moore Voting Algorithm (O(1) space)
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array nums of size n, return the majority element.
+     * The majority element is the element that appears more than ⌊n / 2⌋
+     * times. You may assume that the majority element always exists in
+     * the array.
      *
      * IDEA:
      * Count frequency of each element.
@@ -240,8 +300,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * REMOVE DUPLICATES FROM SORTED ARRAY (Two pointers in-place)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Remove Duplicates from Sorted Array
+     * PATTERN: Two Pointers (Slow/Fast In-Place)
+     * LEETCODE: #26 - Remove Duplicates from Sorted Array
+     * DIFFICULTY: Easy
+     * TAGS: Array, Two Pointers
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums sorted in non-decreasing order, remove
+     * the duplicates in-place such that each unique element appears only
+     * once. The relative order of the elements should be kept the same.
+     * Return k after placing the final result in the first k slots of nums.
      *
      * IDEA:
      * Overwrite duplicates using slow pointer.
@@ -271,8 +342,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * VALID ANAGRAM (Sorting comparison)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Valid Anagram
+     * PATTERN: Sorting Comparison
+     * LEETCODE: #242 - Valid Anagram
+     * DIFFICULTY: Easy
+     * TAGS: String, Sorting, Hash Table
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given two strings s and t, return true if t is an anagram of s,
+     * and false otherwise. An anagram is a word formed by rearranging
+     * the letters of a different word, using all the original letters
+     * exactly once.
      *
      * IDEA:
      * Sort both strings and compare.
@@ -301,8 +383,17 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * CHARACTER FREQUENCY ENCODING (HashMap counting)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Character Frequency Encoding (Run-Length Encoding variant)
+     * PATTERN: Hash Map Counting
+     * SIMILAR TO: #443 - String Compression (LeetCode)
+     * TAGS: String, Hash Table, Counting
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a string, return a new string where each character is followed
+     * by its frequency count. For example, "aab" becomes "a2b1".
+     * This is similar to run-length encoding used in data compression.
      *
      * IDEA:
      * Count characters and build encoded string.
@@ -315,7 +406,7 @@ public class Main {
      * Output: "a2b1"
      *
      * TIME COMPLEXITY: O(n)
-     * SPACE COMPLEXITY: O(k)
+     * SPACE COMPLEXITY: O(k) where k = unique characters
      */
     public static String getCharacterOccurrence(String str) {
 
@@ -334,8 +425,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MERGE TWO SORTED LISTS (Two pointers merge)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Merge Two Sorted Lists
+     * PATTERN: Two Pointers Merge
+     * LEETCODE: #21 - Merge Two Sorted Lists
+     * DIFFICULTY: Easy
+     * TAGS: Linked List, Two Pointers, Merge
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are given the heads of two sorted linked lists list1 and list2.
+     * Merge the two lists into one sorted list. The list should be made
+     * by splicing together the nodes of the first two lists.
+     * Return the head of the merged linked list.
      *
      * IDEA:
      * Compare elements and merge in order.
@@ -381,8 +483,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * TWO SUM (Two pointers on sorted array)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Two Sum II (Sorted Array - Two Pointers)
+     * PATTERN: Two Pointers (Left/Right Converging)
+     * LEETCODE: #167 - Two Sum II - Input Array Is Sorted
+     * DIFFICULTY: Medium
+     * TAGS: Array, Two Pointers, Binary Search
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a 1-indexed array of integers numbers that is already sorted
+     * in non-decreasing order, find two numbers such that they add up to
+     * a specific target number. Return the indices of the two numbers.
+     * You may not use the same element twice.
      *
      * IDEA:
      * Use left and right pointers to find target sum.
@@ -417,8 +530,22 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * TWO SUM (HashMap approach)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Two Sum (Hash Map approach)
+     * PATTERN: Hash Map Complement Lookup
+     * LEETCODE: #1 - Two Sum
+     * DIFFICULTY: Easy
+     * TAGS: Array, Hash Table
+     * NOTE: This is THE classic interview question. Amazon, Google, Meta
+     *       all ask this. Works on unsorted arrays unlike the two-pointer
+     *       version above.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array of integers nums and an integer target, return
+     * indices of the two numbers such that they add up to target.
+     * You may assume that each input would have exactly one solution,
+     * and you may not use the same element twice.
      *
      * IDEA:
      * Store visited elements and check complements.
@@ -451,8 +578,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * SORTED SQUARES (Two pointers)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Squares of a Sorted Array
+     * PATTERN: Two Pointers (Left/Right Converging)
+     * LEETCODE: #977 - Squares of a Sorted Array
+     * DIFFICULTY: Easy
+     * TAGS: Array, Two Pointers, Sorting
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums sorted in non-decreasing order, return
+     * an array of the squares of each number sorted in non-decreasing
+     * order. The array may contain negative numbers.
      *
      * IDEA:
      * Compare absolute values from both ends.
@@ -490,8 +627,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MERGE SORTED ARRAYS (Merge step of merge sort)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Merge Sorted Arrays
+     * PATTERN: Two Pointers Merge (Merge Sort building block)
+     * LEETCODE: #88 - Merge Sorted Array
+     * DIFFICULTY: Easy
+     * TAGS: Array, Two Pointers, Sorting
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are given two integer arrays nums1 and nums2, sorted in
+     * non-decreasing order. Merge nums1 and nums2 into a single array
+     * sorted in non-decreasing order.
      *
      * IDEA:
      * Compare both arrays and merge in sorted order.
@@ -542,8 +689,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (Sliding Window)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Longest Substring Without Repeating Characters
+     * PATTERN: Sliding Window (Variable Size) + Hash Set
+     * LEETCODE: #3 - Longest Substring Without Repeating Characters
+     * DIFFICULTY: Medium
+     * TAGS: String, Sliding Window, Hash Table
+     * NOTE: Very frequently asked at Amazon, Google, Meta, Microsoft.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a string s, find the length of the longest substring without
+     * repeating characters. A substring is a contiguous non-empty
+     * sequence of characters within a string.
      *
      * IDEA:
      * Expand window and shrink when duplicates appear.
@@ -553,10 +711,10 @@ public class Main {
      *
      * EXAMPLE:
      * Input: "abcabcbb"
-     * Output: 3
+     * Output: 3 (The answer is "abc")
      *
      * TIME COMPLEXITY: O(n)
-     * SPACE COMPLEXITY: O(k)
+     * SPACE COMPLEXITY: O(k) where k = charset size
      */
     public static int lengthOfLongestSubstring(String str) {
 
@@ -582,8 +740,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * REVERSE STRING (Two pointers swap)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Reverse String
+     * PATTERN: Two Pointers (Left/Right Swap)
+     * LEETCODE: #344 - Reverse String
+     * DIFFICULTY: Easy
+     * TAGS: String, Two Pointers
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Write a function that reverses a string. The input string is given
+     * as an array of characters s. You must do this by modifying the
+     * input array in-place with O(1) extra memory.
      *
      * IDEA:
      * Swap characters from both ends.
@@ -617,8 +785,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MAXIMUM SUM SUBARRAY (Fixed Sliding Window)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Maximum Sum Subarray of Size K
+     * PATTERN: Fixed-Size Sliding Window
+     * TAGS: Array, Sliding Window
+     * NOTE: Classic sliding window intro problem. Foundation for harder
+     *       window problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array of integers and a number k, find the maximum sum
+     * of a subarray of size k. A subarray is a contiguous part of an
+     * array.
      *
      * IDEA:
      * Maintain sum of window and slide efficiently.
@@ -653,8 +831,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MINIMUM SIZE SUBARRAY SUM (Sliding Window)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Minimum Size Subarray Sum
+     * PATTERN: Sliding Window (Variable Size)
+     * LEETCODE: #209 - Minimum Size Subarray Sum
+     * DIFFICULTY: Medium
+     * TAGS: Array, Sliding Window, Binary Search, Prefix Sum
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array of positive integers nums and a positive integer
+     * target, return the minimal length of a subarray whose sum is
+     * greater than or equal to target. If there is no such subarray,
+     * return 0 instead.
      *
      * IDEA:
      * Expand and shrink window to find minimum valid length.
@@ -664,7 +853,7 @@ public class Main {
      *
      * EXAMPLE:
      * Input: target=7, arr=[2,3,1,2,4,3]
-     * Output: 2
+     * Output: 2 (subarray [4,3])
      *
      * TIME COMPLEXITY: O(n)
      * SPACE COMPLEXITY: O(1)
@@ -689,8 +878,22 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * VALID PARENTHESES (Stack matching)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Valid Parentheses
+     * PATTERN: Stack (Bracket Matching)
+     * LEETCODE: #20 - Valid Parentheses
+     * DIFFICULTY: Easy
+     * TAGS: String, Stack
+     * NOTE: Classic stack problem. Asked at Amazon, Google, Bloomberg.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a string s containing just the characters '(', ')', '{', '}',
+     * '[' and ']', determine if the input string is valid.
+     * An input string is valid if:
+     * 1. Open brackets must be closed by the same type of brackets.
+     * 2. Open brackets must be closed in the correct order.
+     * 3. Every close bracket has a corresponding open bracket of the same type.
      *
      * IDEA:
      * Push opening brackets, match closing brackets using stack.
@@ -731,8 +934,24 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MIN STACK (Design stack with O(1) min retrieval)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Min Stack
+     * PATTERN: Stack Design (Auxiliary Stack)
+     * LEETCODE: #155 - Min Stack
+     * DIFFICULTY: Medium
+     * TAGS: Stack, Design
+     * NOTE: Asked at Amazon, Bloomberg, Microsoft. Key insight is
+     *       maintaining a parallel stack that tracks minimums.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Design a stack that supports push, pop, top, and retrieving the
+     * minimum element in constant time.
+     * - push(val): pushes the element val onto the stack.
+     * - pop(): removes the element on the top of the stack.
+     * - top(): gets the top element of the stack.
+     * - getMin(): retrieves the minimum element in the stack.
+     * You must implement a solution with O(1) time complexity for each function.
      *
      * IDEA:
      * Maintain normal stack and min stack in parallel.
@@ -778,8 +997,26 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * LRU CACHE (Least Recently Used Cache)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: LRU Cache (Least Recently Used)
+     * PATTERN: Hash Map + Doubly Linked List
+     * LEETCODE: #146 - LRU Cache
+     * DIFFICULTY: Medium
+     * TAGS: Hash Table, Linked List, Design, Doubly-Linked List
+     * NOTE: Very frequently asked at Amazon, Meta, Microsoft, Google.
+     *       One of the most important design problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Design a data structure that follows the constraints of a Least
+     * Recently Used (LRU) cache.
+     * Implement the LRUCache class:
+     * - LRUCache(int capacity): Initialize the cache with positive size capacity.
+     * - int get(int key): Return the value of the key if it exists, otherwise -1.
+     * - void put(int key, int value): Update the value of the key if it exists.
+     *   Otherwise, add the key-value pair to the cache. If the number of keys
+     *   exceeds the capacity, evict the least recently used key.
+     * The functions get and put must each run in O(1) average time complexity.
      *
      * IDEA:
      * Combine a HashMap for O(1) key lookup with a doubly-linked list for O(1)
@@ -871,8 +1108,21 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * LINKED LIST CYCLE DETECTION (Floyd's Tortoise and Hare)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Linked List Cycle Detection (Floyd's Cycle Detection)
+     * PATTERN: Fast & Slow Pointers (Tortoise and Hare)
+     * LEETCODE: #141 - Linked List Cycle
+     * DIFFICULTY: Easy
+     * TAGS: Linked List, Two Pointers, Hash Table
+     * NOTE: Floyd's algorithm is a fundamental technique. Also used in
+     *       finding duplicate numbers (LeetCode #287).
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given head, the head of a linked list, determine if the linked
+     * list has a cycle in it. There is a cycle if some node in the list
+     * can be reached again by continuously following the next pointer.
+     * Return true if there is a cycle, otherwise return false.
      *
      * IDEA:
      * Use slow and fast pointers.
@@ -904,8 +1154,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MIDDLE OF LINKED LIST (Two pointers)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Middle of the Linked List
+     * PATTERN: Fast & Slow Pointers
+     * LEETCODE: #876 - Middle of the Linked List
+     * DIFFICULTY: Easy
+     * TAGS: Linked List, Two Pointers
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given the head of a singly linked list, return the middle node
+     * of the linked list. If there are two middle nodes, return the
+     * second middle node.
      *
      * IDEA:
      * Slow moves 1 step, fast moves 2 steps.
@@ -934,8 +1194,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * REVERSE LINKED LIST (Linked List)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Reverse Linked List
+     * PATTERN: Iterative Pointer Reversal
+     * LEETCODE: #206 - Reverse Linked List
+     * DIFFICULTY: Easy
+     * TAGS: Linked List, Recursion
+     * NOTE: Fundamental linked list operation. Building block for many
+     *       harder problems (Reverse Nodes in k-Group, Palindrome LL).
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given the head of a singly linked list, reverse the list, and
+     * return the reversed list.
      *
      * IDEA:
      * Use three pointers (prev, current, next) to reverse links iteratively.
@@ -967,8 +1238,21 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * BINARY SEARCH (Divide and conquer search)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Binary Search
+     * PATTERN: Divide and Conquer (Iterative Binary Search)
+     * LEETCODE: #704 - Binary Search
+     * DIFFICULTY: Easy
+     * TAGS: Array, Binary Search
+     * NOTE: Foundation for all binary search variants (search rotated
+     *       array, find first/last position, search in 2D matrix).
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array of integers nums which is sorted in ascending order,
+     * and an integer target, write a function to search target in nums.
+     * If target exists, then return its index. Otherwise, return -1.
+     * You must write an algorithm with O(log n) runtime complexity.
      *
      * IDEA:
      * Repeatedly split array in half.
@@ -1005,8 +1289,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * LOWEST COMMON ANCESTOR (Binary Tree LCA)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Lowest Common Ancestor of a Binary Tree (LCA)
+     * PATTERN: Recursive Tree Traversal (DFS)
+     * LEETCODE: #236 - Lowest Common Ancestor of a Binary Tree
+     * DIFFICULTY: Medium
+     * TAGS: Tree, DFS, Binary Tree
+     * NOTE: Asked at Amazon, Meta, Microsoft. Key tree recursion pattern.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a binary tree, find the lowest common ancestor (LCA) of two
+     * given nodes in the tree. The LCA is defined as the lowest node in
+     * the tree that has both p and q as descendants (where we allow a
+     * node to be a descendant of itself).
      *
      * IDEA:
      * Recursively search left and right subtrees.
@@ -1019,7 +1315,7 @@ public class Main {
      * Output: LCA node
      *
      * TIME COMPLEXITY: O(n)
-     * SPACE COMPLEXITY: O(h)
+     * SPACE COMPLEXITY: O(h) where h = height of tree
      */
     public static TreeNode lca(TreeNode root, TreeNode target1, TreeNode target2) {
 
@@ -1034,8 +1330,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * BREADTH FIRST SEARCH (Graph traversal)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Breadth-First Search (BFS)
+     * PATTERN: Graph BFS (Level-Order Traversal)
+     * TAGS: Graph, BFS, Queue
+     * NOTE: Foundation for shortest path in unweighted graphs, level-order
+     *       tree traversal, and many grid problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a graph represented as an adjacency list and a starting node,
+     * traverse all reachable nodes in breadth-first order (visiting all
+     * neighbors at the current depth before moving to nodes at the next
+     * depth level).
      *
      * IDEA:
      * Use queue for level-order traversal.
@@ -1074,8 +1381,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * DEPTH FIRST SEARCH (DFS)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Depth-First Search (DFS)
+     * PATTERN: Graph DFS (Recursive)
+     * TAGS: Graph, DFS, Recursion
+     * NOTE: Foundation for cycle detection, topological sort, connected
+     *       components, and path-finding problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a graph represented as an adjacency list, a starting node,
+     * and a visited set, traverse all reachable nodes in depth-first
+     * order (exploring as far as possible along each branch before
+     * backtracking).
      *
      * IDEA:
      * Recursively visit each unvisited neighbor of the current node.
@@ -1105,8 +1423,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MAXIMUM SUBARRAY (Dynamic Programming)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Maximum Subarray (Kadane's Algorithm)
+     * PATTERN: Dynamic Programming (Greedy/DP hybrid)
+     * LEETCODE: #53 - Maximum Subarray
+     * DIFFICULTY: Medium
+     * TAGS: Array, Divide and Conquer, Dynamic Programming
+     * NOTE: Kadane's Algorithm is the classic name. Asked at Amazon,
+     *       Microsoft, Apple, LinkedIn.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums, find the subarray with the largest
+     * sum, and return its sum. A subarray is a contiguous non-empty
+     * sequence of elements within an array.
      *
      * IDEA:
      * Track the maximum sum ending at each position and update the global maximum.
@@ -1116,7 +1446,7 @@ public class Main {
      *
      * EXAMPLE:
      * Input: [-2,1,-3,4,-1,2,1,-5,4]
-     * Output: 6
+     * Output: 6 (subarray [4,-1,2,1])
      *
      * TIME COMPLEXITY: O(n)
      * SPACE COMPLEXITY: O(1)
@@ -1142,8 +1472,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MERGE SORT (Divide and Conquer)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Merge Sort
+     * PATTERN: Divide and Conquer
+     * LEETCODE: #912 - Sort an Array
+     * DIFFICULTY: Medium
+     * TAGS: Array, Divide and Conquer, Sorting, Merge Sort
+     * NOTE: Stable sort with guaranteed O(n log n). Foundation for
+     *       external sorting and merge-based problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array of integers nums, sort the array in ascending order
+     * and return it. You must solve the problem without using any
+     * built-in functions in O(n log n) time complexity.
      *
      * IDEA:
      * Recursively split array in half, sort each half, then merge sorted halves.
@@ -1212,8 +1554,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * TOP K FREQUENT ELEMENTS (Hashing)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Top K Frequent Elements
+     * PATTERN: Hash Map + Min Heap (Priority Queue)
+     * LEETCODE: #347 - Top K Frequent Elements
+     * DIFFICULTY: Medium
+     * TAGS: Array, Hash Table, Heap (Priority Queue), Sorting, Counting
+     * NOTE: Asked at Amazon, Meta, Google. Alternative: Bucket Sort O(n).
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums and an integer k, return the k most
+     * frequent elements. You may return the answer in any order.
+     * It is guaranteed that the answer is unique.
      *
      * IDEA:
      * Count element frequencies with a HashMap, then use a min-heap of size k
@@ -1262,8 +1615,22 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * CONTAINER WITH MOST WATER (Two Pointers)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Container With Most Water
+     * PATTERN: Two Pointers (Greedy Converging)
+     * LEETCODE: #11 - Container With Most Water
+     * DIFFICULTY: Medium
+     * TAGS: Array, Two Pointers, Greedy
+     * NOTE: Classic two-pointer problem. Asked at Amazon, Goldman Sachs,
+     *       Meta, Google.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are given an integer array height of length n. There are n
+     * vertical lines drawn such that the two endpoints of the ith line
+     * are (i, 0) and (i, height[i]). Find two lines that together with
+     * the x-axis form a container, such that the container contains the
+     * most water. Return the maximum amount of water a container can store.
      *
      * IDEA:
      * Use two pointers from both ends, move the shorter line inward.
@@ -1304,8 +1671,22 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * NUMBER OF ISLANDS (DFS)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Number of Islands
+     * PATTERN: DFS Grid Traversal (Flood Fill / Island Sinking)
+     * LEETCODE: #200 - Number of Islands
+     * DIFFICULTY: Medium
+     * TAGS: Array, DFS, BFS, Union Find, Matrix
+     * NOTE: Very frequently asked at Amazon, Meta, Google, Microsoft.
+     *       Foundation for all grid DFS/BFS problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an m x n 2D binary grid which represents a map of '1's (land)
+     * and '0's (water), return the number of islands. An island is
+     * surrounded by water and is formed by connecting adjacent lands
+     * horizontally or vertically. You may assume all four edges of the
+     * grid are surrounded by water.
      *
      * IDEA:
      * Iterate through the grid; when a '1' is found, increment count and sink the entire island using DFS.
@@ -1318,7 +1699,7 @@ public class Main {
      * Output: 3
      *
      * TIME COMPLEXITY: O(m * n)
-     * SPACE COMPLEXITY: O(m * n)
+     * SPACE COMPLEXITY: O(m * n) due to recursion stack
      */
     public static int numIslands(char[][] grid) {
 
@@ -1356,8 +1737,22 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * COIN CHANGE (Dynamic Programming)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Coin Change
+     * PATTERN: Bottom-Up Dynamic Programming (Unbounded Knapsack variant)
+     * LEETCODE: #322 - Coin Change
+     * DIFFICULTY: Medium
+     * TAGS: Array, Dynamic Programming, BFS
+     * NOTE: Classic DP problem. Asked at Amazon, Google, Apple, Microsoft.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are given an integer array coins representing coins of different
+     * denominations and an integer amount representing a total amount of
+     * money. Return the fewest number of coins that you need to make up
+     * that amount. If that amount of money cannot be made up by any
+     * combination of the coins, return -1. You may assume that you have
+     * an infinite number of each kind of coin.
      *
      * IDEA:
      * Build up minimum coins needed for each amount from 0 to target using bottom-up DP.
@@ -1369,9 +1764,9 @@ public class Main {
      *
      * EXAMPLE:
      * Input: coins = [1, 5, 10], amount = 12
-     * Output: 3
+     * Output: 3 (10 + 1 + 1)
      *
-     * TIME COMPLEXITY: O(amount * n)
+     * TIME COMPLEXITY: O(amount * n) where n = number of coin types
      * SPACE COMPLEXITY: O(amount)
      */
     public static int coinChange(int[] coins, int amount) {
@@ -1399,8 +1794,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * CLIMBING STAIRS (Dynamic Programming)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Climbing Stairs (Fibonacci DP)
+     * PATTERN: Bottom-Up Dynamic Programming
+     * LEETCODE: #70 - Climbing Stairs
+     * DIFFICULTY: Easy
+     * TAGS: Math, Dynamic Programming, Memoization
+     * NOTE: Classic intro DP problem. Same recurrence as Fibonacci.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are climbing a staircase. It takes n steps to reach the top.
+     * Each time you can either climb 1 or 2 steps. In how many distinct
+     * ways can you climb to the top?
      *
      * IDEA:
      * Use bottom-up DP to count the number of distinct ways to reach step n,
@@ -1434,8 +1840,21 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * PRODUCT EXCEPT SELF (Two Pointers)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Product of Array Except Self
+     * PATTERN: Prefix/Suffix Products (Left-Right Pass)
+     * LEETCODE: #238 - Product of Array Except Self
+     * DIFFICULTY: Medium
+     * TAGS: Array, Prefix Sum
+     * NOTE: Asked at Amazon, Meta, Apple. Must solve without division.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums, return an array answer such that
+     * answer[i] is equal to the product of all the elements of nums
+     * except nums[i]. The product of any prefix or suffix of nums is
+     * guaranteed to fit in a 32-bit integer. You must write an algorithm
+     * that runs in O(n) time and without using the division operation.
      *
      * IDEA:
      * Build left products and right products in two passes, then multiply them.
@@ -1478,8 +1897,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * ROTATE ARRAY (Two Pointers)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Rotate Array
+     * PATTERN: Three Reversals (In-Place Rotation)
+     * LEETCODE: #189 - Rotate Array
+     * DIFFICULTY: Medium
+     * TAGS: Array, Math, Two Pointers
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums, rotate the array to the right by k
+     * steps, where k is non-negative. Do it in-place with O(1) extra
+     * space.
      *
      * IDEA:
      * Reverse the entire array, then reverse the first k elements, then reverse the rest.
@@ -1520,8 +1949,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * BINARY TREE LEVEL ORDER TRAVERSAL (BFS)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Binary Tree Level Order Traversal
+     * PATTERN: BFS (Breadth-First Search with Queue)
+     * LEETCODE: #102 - Binary Tree Level Order Traversal
+     * DIFFICULTY: Medium
+     * TAGS: Tree, BFS, Binary Tree
+     * NOTE: Foundation for zigzag traversal, right side view, and
+     *       average of levels problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given the root of a binary tree, return the level order traversal
+     * of its nodes' values (i.e., from left to right, level by level).
      *
      * IDEA:
      * Use a queue to process nodes level by level, collecting each level's values into a sublist.
@@ -1571,8 +2011,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * GROUP ANAGRAMS (Hashing)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Group Anagrams
+     * PATTERN: Hash Map with Sorted Key
+     * LEETCODE: #49 - Group Anagrams
+     * DIFFICULTY: Medium
+     * TAGS: Array, Hash Table, String, Sorting
+     * NOTE: Asked at Amazon, Meta, Google, Bloomberg.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array of strings strs, group the anagrams together. You
+     * can return the answer in any order. An anagram is a word formed by
+     * rearranging the letters of a different word, using all the original
+     * letters exactly once.
      *
      * IDEA:
      * Sort each string to create a canonical key, then group strings with the same key.
@@ -1585,7 +2037,7 @@ public class Main {
      * Input: ["eat","tea","tan","ate","nat","bat"]
      * Output: [["eat","tea","ate"],["tan","nat"],["bat"]]
      *
-     * TIME COMPLEXITY: O(n * k log k)
+     * TIME COMPLEXITY: O(n * k log k) where k = max string length
      * SPACE COMPLEXITY: O(n * k)
      */
     public static List<List<String>> groupAnagrams(String[] strs) {
@@ -1608,8 +2060,21 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * WORD SEARCH (Backtracking)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Word Search
+     * PATTERN: Backtracking (DFS on Grid)
+     * LEETCODE: #79 - Word Search
+     * DIFFICULTY: Medium
+     * TAGS: Array, Backtracking, Matrix
+     * NOTE: Asked at Amazon, Meta, Microsoft. Classic backtracking problem.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an m x n grid of characters board and a string word, return
+     * true if word exists in the grid. The word can be constructed from
+     * letters of sequentially adjacent cells, where adjacent cells are
+     * horizontally or vertically neighboring. The same letter cell may
+     * not be used more than once.
      *
      * IDEA:
      * Try each cell as a starting point and recursively explore adjacent cells to match the word.
@@ -1622,8 +2087,8 @@ public class Main {
      * Input: board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
      * Output: true
      *
-     * TIME COMPLEXITY: O(m * n * 4^L)
-     * SPACE COMPLEXITY: O(L)
+     * TIME COMPLEXITY: O(m * n * 4^L) where L = word length
+     * SPACE COMPLEXITY: O(L) recursion stack
      */
     public static boolean wordSearch(char[][] board, String word) {
 
@@ -1663,8 +2128,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * TRAPPING RAIN WATER (Two Pointers)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Trapping Rain Water
+     * PATTERN: Two Pointers (Left/Right with Max Tracking)
+     * LEETCODE: #42 - Trapping Rain Water
+     * DIFFICULTY: Hard
+     * TAGS: Array, Two Pointers, Dynamic Programming, Stack
+     * NOTE: Classic hard problem. Asked at Amazon, Google, Goldman Sachs,
+     *       Meta. One of the most popular interview questions.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given n non-negative integers representing an elevation map where
+     * the width of each bar is 1, compute how much water it can trap
+     * after raining.
      *
      * IDEA:
      * Use two pointers converging inward while tracking the maximum height
@@ -1716,8 +2193,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * MERGE K SORTED LISTS (Divide and Conquer)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Merge K Sorted Lists
+     * PATTERN: Divide and Conquer (Pairwise Merge)
+     * LEETCODE: #23 - Merge k Sorted Lists
+     * DIFFICULTY: Hard
+     * TAGS: Linked List, Divide and Conquer, Heap, Merge Sort
+     * NOTE: Asked at Amazon, Meta, Google, Microsoft. Can also be solved
+     *       with a min-heap/priority queue approach.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are given an array of k linked-lists lists, each linked-list
+     * is sorted in ascending order. Merge all the linked-lists into one
+     * sorted linked-list and return it.
      *
      * IDEA:
      * Repeatedly merge pairs of lists in-place, doubling the interval each round,
@@ -1782,8 +2271,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * LONGEST PALINDROMIC SUBSTRING (Expand Around Center)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Longest Palindromic Substring (Expand Around Center)
+     * PATTERN: Expand Around Center
+     * LEETCODE: #5 - Longest Palindromic Substring
+     * DIFFICULTY: Medium
+     * TAGS: String, Dynamic Programming, Two Pointers
+     * NOTE: Asked at Amazon, Microsoft, Meta. Alternative: Manacher's
+     *       Algorithm for O(n) solution.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a string s, return the longest palindromic substring in s.
+     * A palindrome reads the same forward and backward.
      *
      * IDEA:
      * For each index in the string, treat it as the center of a potential
@@ -1798,7 +2298,7 @@ public class Main {
      *
      * EXAMPLE:
      * Input: "babad"
-     * Output: "bab"
+     * Output: "bab" (or "aba")
      *
      * TIME COMPLEXITY: O(n^2)
      * SPACE COMPLEXITY: O(1)
@@ -1838,8 +2338,20 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * SUBSETS (Power Set Generation using Backtracking)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Subsets (Power Set)
+     * PATTERN: Backtracking (Subset Generation)
+     * LEETCODE: #78 - Subsets
+     * DIFFICULTY: Medium
+     * TAGS: Array, Backtracking, Bit Manipulation
+     * NOTE: Classic backtracking template. Foundation for Subsets II,
+     *       Combination Sum, and other subset/combination problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums of unique elements, return all possible
+     * subsets (the power set). The solution set must not contain duplicate
+     * subsets. Return the solution in any order.
      *
      * IDEA:
      * Use backtracking to build subsets incrementally. At each position,
@@ -1884,8 +2396,19 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * PERMUTATIONS (Backtracking)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Permutations
+     * PATTERN: Backtracking (Permutation Generation)
+     * LEETCODE: #46 - Permutations
+     * DIFFICULTY: Medium
+     * TAGS: Array, Backtracking
+     * NOTE: Classic backtracking template. Foundation for Permutations II,
+     *       N-Queens, and other exhaustive search problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array nums of distinct integers, return all the possible
+     * permutations. You can return the answer in any order.
      *
      * IDEA:
      * Build each permutation one element at a time. At each position, try every
@@ -1939,8 +2462,22 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * LONGEST COMMON SUBSEQUENCE (Dynamic Programming)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Longest Common Subsequence (LCS)
+     * PATTERN: 2D Dynamic Programming (Bottom-Up)
+     * LEETCODE: #1143 - Longest Common Subsequence
+     * DIFFICULTY: Medium
+     * TAGS: String, Dynamic Programming
+     * NOTE: Classic DP problem. Foundation for diff algorithms, DNA
+     *       sequence alignment, and edit distance problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given two strings text1 and text2, return the length of their
+     * longest common subsequence. A subsequence is a sequence that can
+     * be derived from another sequence by deleting some or no elements
+     * without changing the order of the remaining elements. If there is
+     * no common subsequence, return 0.
      *
      * IDEA:
      * Build a 2D table where dp[i][j] represents the length of the longest
@@ -1984,8 +2521,22 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * SLIDING WINDOW MAXIMUM (Monotonic Deque)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Sliding Window Maximum (Monotonic Deque)
+     * PATTERN: Monotonic Deque (Decreasing)
+     * LEETCODE: #239 - Sliding Window Maximum
+     * DIFFICULTY: Hard
+     * TAGS: Array, Queue, Sliding Window, Heap, Monotonic Queue
+     * NOTE: Asked at Amazon, Google, Meta. Key data structure: monotonic
+     *       deque. Also useful for "next greater element" variants.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * You are given an array of integers nums, there is a sliding window
+     * of size k which is moving from the very left of the array to the
+     * very right. You can only see the k numbers in the window. Each time
+     * the sliding window moves right by one position. Return the max
+     * sliding window (the maximum value in each window position).
      *
      * IDEA:
      * Maintain a deque of indices whose corresponding values are in decreasing order.
@@ -2041,8 +2592,21 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * SERIALIZE BINARY TREE (Convert tree to string)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Serialize Binary Tree
+     * PATTERN: Preorder DFS Serialization
+     * LEETCODE: #297 - Serialize and Deserialize Binary Tree
+     * DIFFICULTY: Hard
+     * TAGS: Tree, DFS, BFS, String, Binary Tree, Design
+     * NOTE: Asked at Amazon, Meta, Google, Microsoft. Tests tree
+     *       traversal understanding and string manipulation.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Design an algorithm to serialize a binary tree into a string and
+     * deserialize that string back into the original tree structure.
+     * Serialization is the process of converting a data structure into a
+     * sequence of bits so that it can be stored or transmitted.
      *
      * IDEA:
      * Use preorder traversal to visit each node, recording its value or "null"
@@ -2092,8 +2656,18 @@ public class Main {
     }
 
     /**
-     * PROBLEM:
-     * DESERIALIZE BINARY TREE (Reconstruct tree from string)
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Deserialize Binary Tree
+     * PATTERN: Preorder DFS Reconstruction (Queue-based)
+     * LEETCODE: #297 - Serialize and Deserialize Binary Tree (Part 2)
+     * DIFFICULTY: Hard
+     * TAGS: Tree, DFS, String, Binary Tree, Design
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given a serialized string representation of a binary tree (produced
+     * by the serialize method above), reconstruct and return the original
+     * binary tree.
      *
      * IDEA:
      * Split the serialized string by commas into a queue, then reconstruct
