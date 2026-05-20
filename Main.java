@@ -2712,6 +2712,251 @@ public class Main {
         return node;
     }
 
+    /**
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Design Add and Search Words Data Structure (Trie + DFS)
+     * PATTERN: Trie (Prefix Tree) + Backtracking
+     * LEETCODE: #211 - Design Add and Search Words Data Structure
+     * DIFFICULTY: Medium
+     * TAGS: String, Trie, DFS, Design, Backtracking
+     * NOTE: Asked at Amazon, Meta, Google. Autocomplete and search
+     *       suggestions are core Amazon features. Also study #208
+     *       (Implement Trie) as a prerequisite.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Design a data structure that supports adding new words and finding
+     * if a string matches any previously added string. The search word
+     * can contain dots '.' where each dot can match any letter.
+     * - void addWord(word): Adds word to the data structure.
+     * - boolean search(word): Returns true if any added word matches.
+     *   A '.' means it can match any single character.
+     *
+     * IDEA:
+     * Use a Trie (prefix tree) where each node has 26 children (a-z).
+     * For addWord, traverse/create nodes character by character.
+     * For search, traverse normally for letters; for '.', recursively
+     * try all 26 children (backtracking).
+     *
+     * WHY IT WORKS:
+     * The Trie stores words character by character, enabling efficient
+     * prefix-based operations. The '.' wildcard is handled by exploring
+     * all possible branches at that level via DFS, which guarantees we
+     * find a match if one exists.
+     *
+     * EXAMPLE:
+     * addWord("bad"), addWord("dad"), addWord("mad")
+     * search("pad") -> false
+     * search("bad") -> true
+     * search(".ad") -> true
+     * search("b..") -> true
+     *
+     * TIME COMPLEXITY:
+     *   addWord: O(L) where L = word length
+     *   search: O(L) for exact match, O(26^L) worst case with all dots
+     * SPACE COMPLEXITY: O(N * L) where N = number of words
+     */
+    static class TrieNode {
+        TrieNode[] children;
+        boolean isEndOfWord;
+
+        TrieNode() {
+            children = new TrieNode[26];
+            isEndOfWord = false;
+        }
+    }
+
+    static class WordDictionary {
+
+        private TrieNode root;
+
+        public WordDictionary() {
+            root = new TrieNode();
+        }
+
+        public void addWord(String word) {
+            TrieNode current = root;
+
+            for (int i = 0; i < word.length(); i++) {
+                int index = word.charAt(i) - 'a';
+
+                if (current.children[index] == null) {
+                    current.children[index] = new TrieNode();
+                }
+
+                current = current.children[index];
+            }
+
+            current.isEndOfWord = true;
+        }
+
+        public boolean search(String word) {
+            return searchHelper(word, 0, root);
+        }
+
+        private boolean searchHelper(String word, int position, TrieNode node) {
+
+            if (node == null) return false;
+
+            if (position == word.length()) return node.isEndOfWord;
+
+            char c = word.charAt(position);
+
+            if (c == '.') {
+                // Wildcard: try all 26 possible children
+                for (int i = 0; i < 26; i++) {
+                    if (searchHelper(word, position + 1, node.children[i])) {
+                        return true;
+                    }
+                }
+                return false;
+            } else {
+                // Exact character: follow the specific child
+                int index = c - 'a';
+                return searchHelper(word, position + 1, node.children[index]);
+            }
+        }
+    }
+
+    /**
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Meeting Rooms II (Minimum Number of Conference Rooms)
+     * PATTERN: Sorting + Min Heap (Greedy Interval Scheduling)
+     * LEETCODE: #253 - Meeting Rooms II
+     * DIFFICULTY: Medium
+     * TAGS: Array, Sorting, Heap (Priority Queue), Greedy, Intervals
+     * NOTE: Very frequently asked at Amazon, Google, Meta, Bloomberg.
+     *       Core to scheduling/resource allocation problems. Amazon's
+     *       logistics and warehouse scheduling directly maps to this.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an array of meeting time intervals where intervals[i] =
+     * [start_i, end_i], return the minimum number of conference rooms
+     * required to hold all meetings.
+     *
+     * IDEA:
+     * Sort meetings by start time. Use a min-heap to track the earliest
+     * ending meeting among all rooms currently in use. For each new
+     * meeting, if it starts after the earliest ending meeting, reuse
+     * that room (poll from heap). Otherwise, allocate a new room.
+     * Always add the current meeting's end time to the heap.
+     *
+     * WHY IT WORKS:
+     * The min-heap always gives us the room that frees up earliest. If
+     * the next meeting can't fit into the earliest-freeing room, it
+     * can't fit into any room, so a new room is needed. The heap size
+     * at any point equals the number of concurrent meetings, which is
+     * the number of rooms needed.
+     *
+     * EXAMPLE:
+     * Input: [[0,30],[5,10],[15,20]]
+     * Output: 2 (meetings [0,30] and [5,10] overlap)
+     *
+     * Input: [[7,10],[2,4]]
+     * Output: 1 (no overlap)
+     *
+     * TIME COMPLEXITY: O(n log n) — sorting + heap operations
+     * SPACE COMPLEXITY: O(n) — heap can hold all meetings
+     */
+    public static int minMeetingRooms(int[][] intervals) {
+
+        if (intervals == null || intervals.length == 0) return 0;
+
+        // Sort by start time
+        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+
+        // Min-heap tracks end times of meetings currently using rooms
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+
+        // First meeting always needs a room
+        minHeap.offer(intervals[0][1]);
+
+        for (int i = 1; i < intervals.length; i++) {
+
+            // If current meeting starts after the earliest ending meeting,
+            // reuse that room
+            if (intervals[i][0] >= minHeap.peek()) {
+                minHeap.poll();
+            }
+
+            // Add current meeting's end time (either reusing a room or new room)
+            minHeap.offer(intervals[i][1]);
+        }
+
+        // Heap size = number of rooms needed
+        return minHeap.size();
+    }
+
+    /**
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Meeting Rooms II (Sweep Line / Chronological Ordering)
+     * PATTERN: Sweep Line (Event-Based)
+     * LEETCODE: #253 - Meeting Rooms II (Alternative Solution)
+     * DIFFICULTY: Medium
+     * TAGS: Array, Sorting, Sweep Line, Intervals
+     * NOTE: Alternative approach. Useful when you need to understand
+     *       the sweep line pattern for more complex interval problems.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Same as above — find minimum conference rooms needed.
+     *
+     * IDEA:
+     * Separate all start times and end times into two arrays. Sort both.
+     * Walk through events chronologically: each start means +1 room,
+     * each end means -1 room. Track the maximum concurrent rooms.
+     *
+     * WHY IT WORKS:
+     * By processing events in time order, we simulate the timeline.
+     * When a meeting starts before any ends, we need an additional room.
+     * The peak concurrent count is the answer.
+     *
+     * EXAMPLE:
+     * Input: [[0,30],[5,10],[15,20]]
+     * Starts: [0, 5, 15], Ends: [10, 20, 30]
+     * At time 0: 1 room, at time 5: 2 rooms, at time 10: 1 room...
+     * Output: 2
+     *
+     * TIME COMPLEXITY: O(n log n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int minMeetingRoomsSweepLine(int[][] intervals) {
+
+        if (intervals == null || intervals.length == 0) return 0;
+
+        int n = intervals.length;
+        int[] starts = new int[n];
+        int[] ends = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            starts[i] = intervals[i][0];
+            ends[i] = intervals[i][1];
+        }
+
+        Arrays.sort(starts);
+        Arrays.sort(ends);
+
+        int rooms = 0;
+        int maxRooms = 0;
+        int startPointer = 0;
+        int endPointer = 0;
+
+        while (startPointer < n) {
+            if (starts[startPointer] < ends[endPointer]) {
+                rooms = rooms + 1;
+                startPointer = startPointer + 1;
+            } else {
+                rooms = rooms - 1;
+                endPointer = endPointer + 1;
+            }
+
+            maxRooms = Math.max(maxRooms, rooms);
+        }
+
+        return maxRooms;
+    }
+
     public static void main(String[] args) {
 
         /*
@@ -3294,6 +3539,52 @@ public class Main {
         System.out.println("Serialized:   " + serialized);
         System.out.println("Round-trip:   " + serializedAgain);
         System.out.println("Match: " + serialized.equals(serializedAgain));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * WORD DICTIONARY (TRIE + DFS)
+         * =========================================
+         */
+        WordDictionary dict = new WordDictionary();
+        dict.addWord("bad");
+        dict.addWord("dad");
+        dict.addWord("mad");
+
+        System.out.println("WORD DICTIONARY (TRIE):");
+        System.out.println("search('pad'): " + dict.search("pad"));
+        System.out.println("search('bad'): " + dict.search("bad"));
+        System.out.println("search('.ad'): " + dict.search(".ad"));
+        System.out.println("search('b..'): " + dict.search("b.."));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MEETING ROOMS II (MIN HEAP)
+         * =========================================
+         */
+        int[][] meetings1 = {{0, 30}, {5, 10}, {15, 20}};
+        int[][] meetings2 = {{7, 10}, {2, 4}};
+
+        System.out.println("MEETING ROOMS II (Min Heap):");
+        System.out.println("[[0,30],[5,10],[15,20]] -> " + minMeetingRooms(meetings1));
+        System.out.println("[[7,10],[2,4]] -> " + minMeetingRooms(meetings2));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MEETING ROOMS II (SWEEP LINE)
+         * =========================================
+         */
+        int[][] meetings3 = {{0, 30}, {5, 10}, {15, 20}};
+        int[][] meetings4 = {{7, 10}, {2, 4}};
+
+        System.out.println("MEETING ROOMS II (Sweep Line):");
+        System.out.println("[[0,30],[5,10],[15,20]] -> " + minMeetingRoomsSweepLine(meetings3));
+        System.out.println("[[7,10],[2,4]] -> " + minMeetingRoomsSweepLine(meetings4));
         System.out.println();
     }
 }
