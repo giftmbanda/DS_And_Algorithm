@@ -14,11 +14,152 @@ class TreeNode {
 }
 
 /**
- * MAIN CLASS CONTAINING ALL DSA PATTERNS
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║              MAIN CLASS CONTAINING ALL DSA PATTERNS                      ║
+ * ║              Amazon SDE II Interview Preparation                         ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
  *
  * Purpose:
  * - Practice common interview algorithms
- * - Learn patterns (two pointers, sliding window, hashing, recursion)
+ * - Learn patterns (two pointers, sliding window, hashing, recursion, DP, etc.)
+ * - Build pattern recognition: read problem → identify pattern → code solution
+ *
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                    PATTERN RECOGNITION CHEAT SHEET                       │
+ * ├─────────────────────────────────────────────────────────────────────────┤
+ * │                                                                         │
+ * │  TRIGGER WORDS → PATTERN → DATA STRUCTURE                               │
+ * │                                                                         │
+ * │  "sorted array" + "find pair/target"                                    │
+ * │      → Two Pointers (left/right converging)                             │
+ * │                                                                         │
+ * │  "subarray" + "sum/length" + "contiguous"                               │
+ * │      → Sliding Window (fixed or variable size)                          │
+ * │                                                                         │
+ * │  "substring" + "unique/no repeating"                                    │
+ * │      → Sliding Window + HashSet                                         │
+ * │                                                                         │
+ * │  "frequency" / "count occurrences" / "anagram" / "group by"             │
+ * │      → HashMap frequency counting                                       │
+ * │                                                                         │
+ * │  "find complement" / "two sum" / "pair exists"                          │
+ * │      → HashMap complement lookup                                        │
+ * │                                                                         │
+ * │  "matching brackets" / "valid nesting" / "undo"                         │
+ * │      → Stack                                                            │
+ * │                                                                         │
+ * │  "k-th largest/smallest" / "top k" / "stream"                           │
+ * │      → Heap (PriorityQueue)                                             │
+ * │                                                                         │
+ * │  "minimum/maximum" + "subarray/subsequence" + "optimal"                 │
+ * │      → Dynamic Programming                                              │
+ * │                                                                         │
+ * │  "all combinations" / "all permutations" / "all subsets"                │
+ * │      → Backtracking                                                     │
+ * │                                                                         │
+ * │  "shortest path" / "level by level" / "minimum steps"                   │
+ * │      → BFS (Queue)                                                      │
+ * │                                                                         │
+ * │  "connected components" / "island" / "path exists"                      │
+ * │      → DFS (Recursion or Stack)                                         │
+ * │                                                                         │
+ * │  "sorted" + "O(log n)" / "search" + "rotated"                          │
+ * │      → Binary Search                                                    │
+ * │                                                                         │
+ * │  "linked list" + "cycle" / "middle" / "intersection"                    │
+ * │      → Fast & Slow Pointers                                             │
+ * │                                                                         │
+ * │  "prefix/autocomplete" / "word search" / "dictionary"                   │
+ * │      → Trie (Prefix Tree)                                               │
+ * │                                                                         │
+ * │  "intervals" / "overlapping" / "merge" / "schedule"                     │
+ * │      → Sort by start + Heap or Sweep Line                               │
+ * │                                                                         │
+ * │  "dependency order" / "prerequisites" / "build order"                   │
+ * │      → Topological Sort (BFS with indegree)                             │
+ * │                                                                         │
+ * │  "cache" / "recent" / "evict oldest"                                    │
+ * │      → HashMap + Doubly Linked List (LRU)                               │
+ * │                                                                         │
+ * │  "maximum in window" / "next greater element"                           │
+ * │      → Monotonic Deque/Stack                                            │
+ * │                                                                         │
+ * │  "product except self" / "running sum" / "range query"                  │
+ * │      → Prefix/Suffix arrays                                             │
+ * │                                                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                    HOW TO APPROACH A NEW PROBLEM                         │
+ * ├─────────────────────────────────────────────────────────────────────────┤
+ * │                                                                         │
+ * │  1. READ the problem → identify INPUT type (array, string, tree, graph) │
+ * │  2. SPOT trigger words (see above)                                      │
+ * │  3. ASK: What are the constraints? (size, sorted?, duplicates?)         │
+ * │  4. MATCH to a pattern                                                  │
+ * │  5. RECALL the template for that pattern                                │
+ * │  6. ADAPT the template to the specific problem                          │
+ * │  7. VERIFY with the example, then analyze time/space                    │
+ * │                                                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │                    ALGORITHMS IN THIS FILE (BY PATTERN)                  │
+ * ├─────────────────────────────────────────────────────────────────────────┤
+ * │                                                                         │
+ * │  TWO POINTERS:                                                          │
+ * │    - Three Sum, Two Sum II, Sorted Squares, Container With Most Water   │
+ * │    - Remove Duplicates, Reverse String, Trapping Rain Water             │
+ * │                                                                         │
+ * │  SLIDING WINDOW:                                                        │
+ * │    - Max Sum Subarray (fixed), Min Size Subarray (variable)             │
+ * │    - Longest Substring Without Repeating, Sliding Window Maximum        │
+ * │                                                                         │
+ * │  HASH MAP:                                                              │
+ * │    - Two Sum, Sum of Unique, Majority Element, Group Anagrams           │
+ * │    - Character Frequency, Valid Anagram                                 │
+ * │                                                                         │
+ * │  STACK:                                                                 │
+ * │    - Valid Parentheses, Min Stack                                        │
+ * │                                                                         │
+ * │  HEAP / PRIORITY QUEUE:                                                 │
+ * │    - Top K Frequent Elements, Meeting Rooms II                          │
+ * │                                                                         │
+ * │  LINKED LIST:                                                           │
+ * │    - Cycle Detection, Middle Node, Reverse, Merge Two/K Lists           │
+ * │                                                                         │
+ * │  BINARY SEARCH:                                                         │
+ * │    - Classic Binary Search                                              │
+ * │                                                                         │
+ * │  TREES:                                                                 │
+ * │    - LCA, Level Order, Serialize/Deserialize                            │
+ * │                                                                         │
+ * │  GRAPH:                                                                 │
+ * │    - BFS, DFS, Number of Islands                                        │
+ * │                                                                         │
+ * │  DYNAMIC PROGRAMMING:                                                   │
+ * │    - Fibonacci, Climbing Stairs, Coin Change, Max Subarray (Kadane)     │
+ * │    - LCS, Longest Palindromic Substring                                 │
+ * │                                                                         │
+ * │  BACKTRACKING:                                                          │
+ * │    - Subsets, Permutations, Word Search                                 │
+ * │                                                                         │
+ * │  TRIE:                                                                  │
+ * │    - Word Dictionary (Add and Search Words)                             │
+ * │                                                                         │
+ * │  INTERVALS:                                                             │
+ * │    - Meeting Rooms II (Min Heap + Sweep Line)                           │
+ * │                                                                         │
+ * │  DESIGN:                                                                │
+ * │    - LRU Cache, Min Stack, Word Dictionary                              │
+ * │                                                                         │
+ * │  DIVIDE AND CONQUER:                                                    │
+ * │    - Merge Sort, Merge K Sorted Lists                                   │
+ * │                                                                         │
+ * │  PREFIX/SUFFIX:                                                         │
+ * │    - Product of Array Except Self, Rotate Array                         │
+ * │                                                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
  */
 public class Main {
 
@@ -37,21 +178,43 @@ public class Main {
      * and nums[i] + nums[j] + nums[k] == 0.
      * Notice that the solution set must not contain duplicate triplets.
      *
-     * IDEA:
-     * Sort array, fix one number, then use two pointers.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "Find triplets/pairs that sum to X" → sort + two pointers
+     * - "No duplicate results" → skip duplicates after sorting
+     * - Reduces O(n^3) brute force to O(n^2)
+     *
+     * STEPS TO REMEMBER:
+     * 1. Sort the array
+     * 2. Fix one element (loop i from 0 to n-2)
+     * 3. Use two pointers (left=i+1, right=end) to find pairs
+     * 4. If sum == 0: record, skip duplicates on both sides
+     * 5. If sum < 0: move left right (need bigger)
+     * 6. If sum > 0: move right left (need smaller)
+     * 7. Skip duplicate values of i (if arr[i] == arr[i-1])
      *
      * WHY IT WORKS:
-     * Sorting enables efficient pair search and duplicate handling.
+     * Sorting enables directional movement. Fixing one element reduces
+     * 3Sum to 2Sum. Skipping duplicates ensures unique triplets.
+     *
+     * INTERVIEW TIP:
+     * Mention the sort first. Explain why you skip duplicates.
+     * Edge case: array length < 3 → return empty.
      *
      * EXAMPLE:
      * Input: [-1, 0, 1, 2, -1, -4]
+     * Sorted: [-4, -1, -1, 0, 1, 2]
+     * i=0 (-4): left=-1, right=2 → sum=-3 < 0, move left...
+     * i=1 (-1): left=-1, right=2 → sum=0 ✓ → [-1,-1,2]
+     *           left=0, right=1 → sum=0 ✓ → [-1,0,1]
      * Output: [[-1,-1,2], [-1,0,1]]
      *
-     * TIME COMPLEXITY: O(n^2)
+     * TIME COMPLEXITY: O(n^2) — sort is O(n log n), nested loop is O(n^2)
      * SPACE COMPLEXITY: O(k) where k = number of triplets found
      */
     public static List<List<Integer>> threeSum(int[] arr) {
         List<List<Integer>> result = new ArrayList<>();
+
+        Arrays.sort(arr); // Step 1: Sort the array
 
         for (int i = 0; i < arr.length - 2; i++) {
 
@@ -547,18 +710,37 @@ public class Main {
      * You may assume that each input would have exactly one solution,
      * and you may not use the same element twice.
      *
-     * IDEA:
-     * Store visited elements and check complements.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "find two elements that sum to target" + unsorted array → HashMap
+     * - "return indices" (not values) → need to store index in map
+     * - Can't sort (would lose original indices) → HashMap is the way
+     *
+     * STEPS TO REMEMBER:
+     * 1. Create HashMap<value, index>
+     * 2. For each element: compute complement = target - current
+     * 3. If complement exists in map → return [map.get(complement), i]
+     * 4. Otherwise, store current value and index in map
+     * 5. Return empty if no solution (shouldn't happen per constraints)
      *
      * WHY IT WORKS:
-     * HashMap allows O(1) lookup.
+     * For each number, we check if its "partner" (target - num) was
+     * already seen. HashMap gives O(1) lookup. Single pass suffices
+     * because when we reach the second number of the pair, the first
+     * is already in the map.
+     *
+     * INTERVIEW TIP:
+     * Start by mentioning brute force O(n^2), then optimize to O(n)
+     * with HashMap. Clarify: "Can I use the same element twice?" (No)
+     * "Are there duplicates?" "Is there always exactly one solution?"
      *
      * EXAMPLE:
      * Input: [2,7,11,15], target=9
+     * i=0: complement=9-2=7, map={} → not found, store {2:0}
+     * i=1: complement=9-7=2, map={2:0} → found! return [0,1]
      * Output: [0,1]
      *
-     * TIME COMPLEXITY: O(n)
-     * SPACE COMPLEXITY: O(n)
+     * TIME COMPLEXITY: O(n) — single pass
+     * SPACE COMPLEXITY: O(n) — HashMap stores up to n elements
      */
     public static int[] twoSum1(int[] arr, int target) {
 
@@ -703,18 +885,35 @@ public class Main {
      * repeating characters. A substring is a contiguous non-empty
      * sequence of characters within a string.
      *
-     * IDEA:
-     * Expand window and shrink when duplicates appear.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "longest/shortest substring" → sliding window
+     * - "without repeating" → HashSet to track what's in window
+     * - "contiguous" → confirms sliding window (not subsequence)
+     *
+     * STEPS TO REMEMBER:
+     * 1. Initialize: left=0, right=0, HashSet, maxLength=0
+     * 2. If char at right NOT in set → add it, update max, move right
+     * 3. If char at right IS in set → remove char at left, move left
+     * 4. Repeat until right reaches end
+     * 5. Return max
      *
      * WHY IT WORKS:
-     * Maintains a valid substring with unique characters.
+     * The window always contains unique characters. When a duplicate
+     * is found, we shrink from the left until the duplicate is removed.
+     * This guarantees we check every valid substring.
+     *
+     * INTERVIEW TIP:
+     * Explain the "expand right, shrink left" pattern clearly.
+     * Alternative: use HashMap<Character, Index> to jump left pointer
+     * directly to the position after the duplicate (slightly faster).
      *
      * EXAMPLE:
      * Input: "abcabcbb"
+     * Window: [a]→[ab]→[abc](max=3)→remove a→[bca]→remove b→[cab]...
      * Output: 3 (The answer is "abc")
      *
-     * TIME COMPLEXITY: O(n)
-     * SPACE COMPLEXITY: O(k) where k = charset size
+     * TIME COMPLEXITY: O(n) — each char is added/removed at most once
+     * SPACE COMPLEXITY: O(k) where k = charset size (at most 26 or 128)
      */
     public static int lengthOfLongestSubstring(String str) {
 
@@ -895,18 +1094,35 @@ public class Main {
      * 2. Open brackets must be closed in the correct order.
      * 3. Every close bracket has a corresponding open bracket of the same type.
      *
-     * IDEA:
-     * Push opening brackets, match closing brackets using stack.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "matching pairs" / "valid nesting" / "balanced" → Stack
+     * - LIFO nature: most recent opening must close first
+     * - Any problem where you need to "undo" or "match" in reverse order
+     *
+     * STEPS TO REMEMBER:
+     * 1. Create empty Stack
+     * 2. For each character:
+     *    - If opening bracket → push to stack
+     *    - If closing bracket → check stack is not empty, pop and verify match
+     * 3. At end: stack must be empty (all brackets matched)
      *
      * WHY IT WORKS:
-     * Stack preserves correct nesting order.
+     * Stack preserves correct nesting order (LIFO). The most recently
+     * opened bracket must be the first to close. If at any point the
+     * top of stack doesn't match the closing bracket, it's invalid.
+     *
+     * INTERVIEW TIP:
+     * Edge cases: empty string (valid), single bracket (invalid),
+     * only closing brackets (invalid — stack empty when trying to pop).
+     * Mention you could use a HashMap for bracket pairs to make it cleaner.
      *
      * EXAMPLE:
-     * Input: "()[]{}"
-     * Output: true
+     * Input: "([{}])"
+     * Stack: [(] → [([)] → [([ {] → pop { matches } → pop [ matches ] → pop ( matches )
+     * Stack empty → true
      *
-     * TIME COMPLEXITY: O(n)
-     * SPACE COMPLEXITY: O(n)
+     * TIME COMPLEXITY: O(n) — single pass through string
+     * SPACE COMPLEXITY: O(n) — stack holds at most n/2 opening brackets
      */
     public static boolean isValidParentheses(String str) {
 
@@ -1018,19 +1234,41 @@ public class Main {
      *   exceeds the capacity, evict the least recently used key.
      * The functions get and put must each run in O(1) average time complexity.
      *
-     * IDEA:
-     * Combine a HashMap for O(1) key lookup with a doubly-linked list for O(1)
-     * recency tracking. The head of the list is the most recently used; the tail
-     * is the least recently used.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "cache" + "evict least recently used" → LRU
+     * - "O(1) get and put" → need HashMap + something for ordering
+     * - "track recency" → Doubly Linked List (O(1) remove + insert)
+     * - Any problem needing both fast lookup AND ordering
+     *
+     * STEPS TO REMEMBER:
+     * 1. HashMap<key, Node> for O(1) lookup
+     * 2. Doubly Linked List for O(1) recency tracking
+     *    - Head = most recently used
+     *    - Tail = least recently used
+     * 3. GET: if key exists → move node to head, return value
+     * 4. PUT: if key exists → update value, move to head
+     *         if new key → create node, add to head, put in map
+     *         if over capacity → remove tail node, remove from map
+     * 5. Helper methods: remove(node), addToHead(node)
      *
      * WHY IT WORKS:
-     * The HashMap provides instant access to any node by key. The doubly-linked list
-     * allows O(1) removal and insertion, so moving a node to the head (most recent)
-     * or removing the tail (least recent) are both constant-time operations.
+     * HashMap provides O(1) access to any node by key. Doubly linked list
+     * allows O(1) removal (we have prev/next pointers) and O(1) insertion
+     * at head. Together they give O(1) for all operations.
+     *
+     * INTERVIEW TIP:
+     * Draw the data structure! Show dummy head/tail nodes (simplifies
+     * edge cases). Explain why singly-linked list won't work (can't
+     * remove in O(1) without prev pointer). Mention Java's LinkedHashMap
+     * as a built-in alternative, but implement from scratch.
      *
      * EXAMPLE:
-     * Input: capacity=2, put(1,1), put(2,2), get(1), put(3,3)
-     * Output: get(1)->1, get(2)->-1 (evicted), get(3)->3
+     * capacity=2
+     * put(1,1): cache={1:1}, list=[1]
+     * put(2,2): cache={1:1, 2:2}, list=[2,1]
+     * get(1):   move 1 to head, list=[1,2], return 1
+     * put(3,3): over capacity! evict tail (2), list=[3,1], cache={1:1, 3:3}
+     * get(2):   not found → return -1
      *
      * TIME COMPLEXITY: O(1) per get and put operation
      * SPACE COMPLEXITY: O(capacity)
@@ -1688,18 +1926,42 @@ public class Main {
      * horizontally or vertically. You may assume all four edges of the
      * grid are surrounded by water.
      *
-     * IDEA:
-     * Iterate through the grid; when a '1' is found, increment count and sink the entire island using DFS.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "grid" + "connected components" / "count groups" → DFS/BFS on grid
+     * - "adjacent horizontally or vertically" → 4-directional traversal
+     * - "island" / "region" / "area" → flood fill / sinking pattern
+     * - Similar problems: Max Area of Island, Surrounded Regions, Pacific Atlantic
+     *
+     * STEPS TO REMEMBER:
+     * 1. Loop through every cell in the grid
+     * 2. When you find a '1' (unvisited land):
+     *    a. Increment island count
+     *    b. DFS/BFS to mark ALL connected '1's as '0' (sink the island)
+     * 3. DFS helper: check bounds, check if '0', mark as '0', recurse 4 directions
+     * 4. Return count
      *
      * WHY IT WORKS:
-     * DFS marks all connected land cells as visited ('0'), so each island is counted exactly once.
+     * By "sinking" (marking as '0') all cells of an island when we first
+     * discover it, we ensure each island is counted exactly once. DFS
+     * explores all connected land cells from any starting point.
+     *
+     * INTERVIEW TIP:
+     * Mention BFS alternative (use queue instead of recursion — avoids
+     * stack overflow on large grids). Discuss Union-Find as O(1) space
+     * alternative. Ask: "Can I modify the input grid?" If not, use a
+     * visited[][] boolean array instead.
      *
      * EXAMPLE:
-     * Input: [["1","1","0","0","0"],["1","1","0","0","0"],["0","0","1","0","0"],["0","0","0","1","1"]]
+     * Grid:  1 1 0 0 0       After DFS from (0,0):  0 0 0 0 0
+     *         1 1 0 0 0       island 1 sunk           0 0 0 0 0
+     *         0 0 1 0 0                               0 0 1 0 0
+     *         0 0 0 1 1                               0 0 0 1 1
+     * Continue scanning → find '1' at (2,2) → island 2
+     * Continue scanning → find '1' at (3,3) → island 3
      * Output: 3
      *
-     * TIME COMPLEXITY: O(m * n)
-     * SPACE COMPLEXITY: O(m * n) due to recursion stack
+     * TIME COMPLEXITY: O(m * n) — visit each cell at most once
+     * SPACE COMPLEXITY: O(m * n) worst case recursion stack (all land)
      */
     public static int numIslands(char[][] grid) {
 
@@ -1754,16 +2016,36 @@ public class Main {
      * combination of the coins, return -1. You may assume that you have
      * an infinite number of each kind of coin.
      *
-     * IDEA:
-     * Build up minimum coins needed for each amount from 0 to target using bottom-up DP.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "minimum number of X to reach target" → DP
+     * - "unlimited supply" / "can reuse" → Unbounded Knapsack
+     * - "fewest coins" → bottom-up DP where dp[i] = min coins for amount i
+     * - Similar: Word Break, Perfect Squares, Minimum Cost Climbing Stairs
+     *
+     * STEPS TO REMEMBER:
+     * 1. Create dp[] array of size amount+1, fill with amount+1 (impossible)
+     * 2. dp[0] = 0 (base case: 0 coins needed for amount 0)
+     * 3. For each amount i from 1 to target:
+     *    For each coin:
+     *      If coin <= i AND dp[i - coin] + 1 < dp[i]:
+     *        dp[i] = dp[i - coin] + 1
+     * 4. If dp[amount] > amount → return -1 (impossible)
+     *    Otherwise return dp[amount]
      *
      * WHY IT WORKS:
-     * For each amount, the optimal solution uses one coin plus the optimal solution
-     * for the remaining amount. By solving smaller subproblems first, we guarantee
-     * each dp[i] holds the true minimum.
+     * For each amount i, we try every coin denomination. If we use that coin,
+     * we need 1 + the minimum coins for (i - coin). By building from 0 upward,
+     * all subproblems are solved before they're needed.
+     *
+     * INTERVIEW TIP:
+     * Explain the recurrence: dp[i] = min(dp[i - coin] + 1) for all valid coins.
+     * Mention greedy DOESN'T work (e.g., coins=[1,3,4], amount=6: greedy gives
+     * 4+1+1=3 coins, optimal is 3+3=2 coins). That's why DP is needed.
      *
      * EXAMPLE:
-     * Input: coins = [1, 5, 10], amount = 12
+     * coins = [1, 5, 10], amount = 12
+     * dp[0]=0, dp[1]=1, dp[2]=2, ..., dp[5]=1, ..., dp[10]=1, dp[11]=2, dp[12]=3
+     * dp[12]: try coin 10 → dp[2]+1=3, try coin 5 → dp[7]+1=4, try coin 1 → dp[11]+1=3
      * Output: 3 (10 + 1 + 1)
      *
      * TIME COMPLEXITY: O(amount * n) where n = number of coin types
@@ -2732,24 +3014,44 @@ public class Main {
      * - boolean search(word): Returns true if any added word matches.
      *   A '.' means it can match any single character.
      *
-     * IDEA:
-     * Use a Trie (prefix tree) where each node has 26 children (a-z).
-     * For addWord, traverse/create nodes character by character.
-     * For search, traverse normally for letters; for '.', recursively
-     * try all 26 children (backtracking).
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "prefix search" / "autocomplete" / "dictionary" → Trie
+     * - "wildcard matching" + "character by character" → Trie + DFS
+     * - "add words and search" → Trie design problem
+     * - Similar: Implement Trie (#208), Word Search II (#212), Replace Words
+     *
+     * STEPS TO REMEMBER:
+     * 1. TrieNode: children[26] array + isEndOfWord boolean
+     * 2. addWord: traverse/create nodes for each char, mark end
+     * 3. search: for each char:
+     *    - If letter → follow that child (return false if null)
+     *    - If '.' → try ALL 26 children recursively (backtracking)
+     * 4. At end of word: check isEndOfWord flag
      *
      * WHY IT WORKS:
-     * The Trie stores words character by character, enabling efficient
-     * prefix-based operations. The '.' wildcard is handled by exploring
-     * all possible branches at that level via DFS, which guarantees we
-     * find a match if one exists.
+     * The Trie stores words character by character in a tree structure.
+     * Each path from root to an end-of-word node represents a stored word.
+     * For wildcards, DFS explores all possible branches at that level,
+     * guaranteeing we find a match if one exists.
+     *
+     * INTERVIEW TIP:
+     * Draw the Trie! Show how "bad", "dad", "mad" share the "ad" suffix.
+     * Explain space tradeoff: Trie uses more memory than HashSet but
+     * enables prefix queries and wildcard matching. Mention that for
+     * pure exact-match, HashSet is simpler. Trie shines for prefix/wildcard.
      *
      * EXAMPLE:
-     * addWord("bad"), addWord("dad"), addWord("mad")
-     * search("pad") -> false
-     * search("bad") -> true
-     * search(".ad") -> true
-     * search("b..") -> true
+     * Trie after adding "bad", "dad", "mad":
+     *        root
+     *       / | \
+     *      b  d  m
+     *      |  |  |
+     *      a  a  a
+     *      |  |  |
+     *      d* d* d*    (* = isEndOfWord)
+     *
+     * search(".ad"): try b→a→d✓, found! return true
+     * search("b.."): b→try all→a found→try all→d found, isEnd=true ✓
      *
      * TIME COMPLEXITY:
      *   addWord: O(L) where L = word length
@@ -2835,26 +3137,41 @@ public class Main {
      * [start_i, end_i], return the minimum number of conference rooms
      * required to hold all meetings.
      *
-     * IDEA:
-     * Sort meetings by start time. Use a min-heap to track the earliest
-     * ending meeting among all rooms currently in use. For each new
-     * meeting, if it starts after the earliest ending meeting, reuse
-     * that room (poll from heap). Otherwise, allocate a new room.
-     * Always add the current meeting's end time to the heap.
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "intervals" + "minimum resources" / "how many rooms" → Interval scheduling
+     * - "overlapping" + "concurrent" → need to find max overlap
+     * - "schedule" / "allocate" / "assign" → sort + heap or sweep line
+     * - Similar: Merge Intervals, Insert Interval, Employee Free Time,
+     *   Car Pooling, Minimum Platforms (trains)
+     *
+     * STEPS TO REMEMBER (Min Heap approach):
+     * 1. Sort intervals by START time
+     * 2. Create min-heap (stores END times of active meetings)
+     * 3. Add first meeting's end time to heap
+     * 4. For each remaining meeting:
+     *    - If start >= heap.peek() → room freed up, poll from heap
+     *    - Always offer current end time to heap
+     * 5. Return heap.size() = number of rooms needed
      *
      * WHY IT WORKS:
      * The min-heap always gives us the room that frees up earliest. If
      * the next meeting can't fit into the earliest-freeing room, it
      * can't fit into any room, so a new room is needed. The heap size
-     * at any point equals the number of concurrent meetings, which is
-     * the number of rooms needed.
+     * at any point equals the number of concurrent meetings.
+     *
+     * INTERVIEW TIP:
+     * Clarify: "Can a meeting end and another start at the same time?"
+     * (Usually yes — use >= not >). Mention both approaches (heap vs
+     * sweep line). Heap is more intuitive; sweep line generalizes better.
+     * Amazon loves this because it maps to warehouse/delivery scheduling.
      *
      * EXAMPLE:
      * Input: [[0,30],[5,10],[15,20]]
-     * Output: 2 (meetings [0,30] and [5,10] overlap)
-     *
-     * Input: [[7,10],[2,4]]
-     * Output: 1 (no overlap)
+     * Sort by start: [[0,30],[5,10],[15,20]]
+     * heap=[30] → meeting [5,10]: 5 < 30, can't reuse → heap=[10,30]
+     *           → meeting [15,20]: 15 >= 10, reuse! poll 10 → heap=[20,30]
+     * heap.size() = 2
+     * Output: 2
      *
      * TIME COMPLEXITY: O(n log n) — sorting + heap operations
      * SPACE COMPLEXITY: O(n) — heap can hold all meetings
