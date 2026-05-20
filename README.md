@@ -387,19 +387,22 @@ Based on frequency data from LeetCode discuss, Blind, and interview reports:
 ### Week 3: Amazon Favorites
 13. LRU Cache (Design)
 14. Meeting Rooms II (Intervals)
-15. Group Anagrams (HashMap)
-16. Product of Array Except Self (Prefix/Suffix)
-17. Word Search (Backtracking)
-18. Trapping Rain Water (Two Pointers)
+15. Search in Rotated Sorted Array (Modified Binary Search)
+16. Minimum Window Substring (Advanced Sliding Window)
+17. Kth Largest Element (Quickselect / Heap)
+18. Group Anagrams (HashMap)
+19. Product of Array Except Self (Prefix/Suffix)
+20. Word Search (Backtracking)
+21. Trapping Rain Water (Two Pointers)
 
 ### Week 4: Advanced + Polish
-19. Merge K Sorted Lists (Divide & Conquer)
-20. Sliding Window Maximum (Monotonic Deque)
-21. Serialize/Deserialize Tree
-22. Subsets + Permutations (Backtracking)
-23. LCS (2D DP)
-24. Word Dictionary / Trie
-25. Longest Palindromic Substring
+22. Merge K Sorted Lists (Divide & Conquer)
+23. Sliding Window Maximum (Monotonic Deque)
+24. Serialize/Deserialize Tree
+25. Subsets + Permutations (Backtracking)
+26. LCS (2D DP)
+27. Word Dictionary / Trie
+28. Longest Palindromic Substring
 
 ---
 
@@ -448,7 +451,11 @@ Let me code this up..."
 | Coin Change | "What if we need the actual coins used?" (backtrack from dp array) |
 | BFS | "What if edges have weights?" (Dijkstra's algorithm) |
 | Sliding Window | "What about the minimum window substring?" (#76, harder variant) |
+| Minimum Window Substring | "What if we need all minimum windows?" (collect all with same length) |
 | Trie | "How would you implement autocomplete with ranking?" (Trie + frequency) |
+| Search in Rotated Sorted Array | "What if there are duplicates?" (#81, worst case O(n)) |
+| Kth Largest Element | "What if data is streaming?" (Use heap, can't use Quickselect) |
+| Kth Largest Element | "Quickselect vs Heap tradeoffs?" (QS: O(n) avg but O(n²) worst; Heap: O(n log k) guaranteed) |
 
 ---
 
@@ -461,7 +468,9 @@ Let me code this up..."
 | HashMap Lookup | O(n) | O(n) |
 | Stack | O(n) | O(n) |
 | Heap (Top K) | O(n log k) | O(k) |
+| Quickselect (Kth) | O(n) avg, O(n²) worst | O(1) |
 | Binary Search | O(log n) | O(1) |
+| Modified Binary Search | O(log n) | O(1) |
 | DFS/BFS (graph) | O(V + E) | O(V) |
 | DFS (grid) | O(m × n) | O(m × n) |
 | DP (1D) | O(n) or O(n × m) | O(n) |
