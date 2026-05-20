@@ -42,7 +42,7 @@ public class Main {
     public static List<List<Integer>> threeSum(int[] arr) {
         List<List<Integer>> result = new ArrayList<>();
 
-        for (int i = 0; i < arr.length - 2; i = i + 1) {
+        for (int i = 0; i < arr.length - 2; i++) {
 
             if (i > 0 && arr[i] == arr[i - 1]) continue;
 
@@ -194,7 +194,7 @@ public class Main {
 
         int j = 1;
 
-        for (int i = 1; i < arr.length; i = i + 1) {
+        for (int i = 1; i < arr.length; i++) {
             if (arr[i] != arr[i - 1]) {
                 arr[j] = arr[i];
                 j = j + 1;
@@ -260,7 +260,7 @@ public class Main {
 
         int j = 1;
 
-        for (int i = 1; i < arr.length; i = i + 1) {
+        for (int i = 1; i < arr.length; i++) {
             if (arr[i] != arr[i - 1]) {
                 arr[j] = arr[i];
                 j = j + 1;
@@ -437,7 +437,7 @@ public class Main {
 
         Map<Integer, Integer> map = new HashMap<>();
 
-        for (int i = 0; i < arr.length; i = i + 1) {
+        for (int i = 0; i < arr.length; i++) {
             int complement = target - arr[i];
 
             if (map.containsKey(complement)) {
@@ -638,13 +638,13 @@ public class Main {
         int windowSum = 0;
         int maxSum = 0;
 
-        for (int i = 0; i < windowSize; i = i + 1) {
+        for (int i = 0; i < windowSize; i++) {
             windowSum = windowSum + arr[i];
         }
 
         maxSum = windowSum;
 
-        for (int i = windowSize; i < arr.length; i = i + 1) {
+        for (int i = windowSize; i < arr.length; i++) {
             windowSum = windowSum + arr[i] - arr[i - windowSize];
             maxSum = Math.max(maxSum, windowSum);
         }
@@ -675,7 +675,7 @@ public class Main {
         int sum = 0;
         int minLen = Integer.MAX_VALUE;
 
-        for (int right = 0; right < arr.length; right = right + 1) {
+        for (int right = 0; right < arr.length; right++) {
             sum = sum + arr[right];
 
             while (sum >= target) {
@@ -1033,7 +1033,7 @@ public class Main {
         int currentMax = nums[0];
         int globalMax = nums[0];
 
-        for (int i = 1; i < nums.length; i = i + 1) {
+        for (int i = 1; i < nums.length; i++) {
             if (currentMax + nums[i] > nums[i]) {
                 currentMax = currentMax + nums[i];
             } else {
@@ -1233,8 +1233,8 @@ public class Main {
 
         int count = 0;
 
-        for (int row = 0; row < grid.length; row = row + 1) {
-            for (int col = 0; col < grid[0].length; col = col + 1) {
+        for (int row = 0; row < grid.length; row++) {
+            for (int col = 0; col < grid[0].length; col++) {
                 if (grid[row][col] == '1') {
                     count = count + 1;
                     dfsIsland(grid, row, col);
@@ -1288,7 +1288,7 @@ public class Main {
         Arrays.fill(dp, amount + 1);
         dp[0] = 0;
 
-        for (int i = 1; i <= amount; i = i + 1) {
+        for (int i = 1; i <= amount; i++) {
             for (int coin : coins) {
                 if (coin <= i) {
                     if (dp[i - coin] + 1 < dp[i]) {
@@ -1331,7 +1331,7 @@ public class Main {
         int prev2 = 1;
         int prev1 = 2;
 
-        for (int i = 3; i <= n; i = i + 1) {
+        for (int i = 3; i <= n; i++) {
             int current = prev1 + prev2;
             prev2 = prev1;
             prev1 = current;
@@ -1367,17 +1367,17 @@ public class Main {
 
         leftProducts[0] = 1;
 
-        for (int i = 1; i < length; i = i + 1) {
+        for (int i = 1; i < length; i++) {
             leftProducts[i] = leftProducts[i - 1] * nums[i - 1];
         }
 
         rightProducts[length - 1] = 1;
 
-        for (int i = length - 2; i >= 0; i = i - 1) {
+        for (int i = length - 2; i >= 0; i--) {
             rightProducts[i] = rightProducts[i + 1] * nums[i + 1];
         }
 
-        for (int i = 0; i < length; i = i + 1) {
+        for (int i = 0; i < length; i++) {
             result[i] = leftProducts[i] * rightProducts[i];
         }
 
@@ -1458,7 +1458,7 @@ public class Main {
             int levelSize = queue.size();
             List<Integer> currentLevel = new ArrayList<>();
 
-            for (int i = 0; i < levelSize; i = i + 1) {
+            for (int i = 0; i < levelSize; i++) {
                 TreeNode node = queue.poll();
                 currentLevel.add(node.val);
 
@@ -1499,7 +1499,7 @@ public class Main {
 
         Map<String, List<String>> anagramMap = new HashMap<>();
 
-        for (int i = 0; i < strs.length; i = i + 1) {
+        for (int i = 0; i < strs.length; i++) {
             char[] chars = strs[i].toCharArray();
             Arrays.sort(chars);
             String sortedKey = new String(chars);
@@ -1534,8 +1534,8 @@ public class Main {
      */
     public static boolean wordSearch(char[][] board, String word) {
 
-        for (int i = 0; i < board.length; i = i + 1) {
-            for (int j = 0; j < board[0].length; j = j + 1) {
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[0].length; j++) {
                 if (searchWord(board, word, i, j, 0)) {
                     return true;
                 }
