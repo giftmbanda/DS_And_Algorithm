@@ -143,6 +143,132 @@ public class MainPropertyTest {
     }
 
     // =========================================================================
+    // Property 3: Trapping Rain Water Correctness
+    // Validates: Requirements 2.1
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-3-Trapping-Rain-Water-Correctness")
+    void trapMatchesNaiveReference(@ForAll("nonNegativeHeightArrays") int[] height) {
+        int mainResult = Main.trap(height);
+        int refResult = naiveTrap(height);
+
+        assert mainResult == refResult :
+            "trap returned " + mainResult + " but naive reference returned " + refResult +
+            " for height=" + Arrays.toString(height);
+    }
+
+    @Provide
+    Arbitrary<int[]> nonNegativeHeightArrays() {
+        return Arbitraries.integers().between(0, 100)
+            .array(int[].class).ofMinSize(0).ofMaxSize(100);
+    }
+
+    private int naiveTrap(int[] height) {
+        if (height == null || height.length < 3) return 0;
+
+        int n = height.length;
+        int[] maxLeft = new int[n];
+        int[] maxRight = new int[n];
+
+        maxLeft[0] = height[0];
+        for (int i = 1; i < n; i++) {
+            maxLeft[i] = Math.max(maxLeft[i - 1], height[i]);
+        }
+
+        maxRight[n - 1] = height[n - 1];
+        for (int i = n - 2; i >= 0; i--) {
+            maxRight[i] = Math.max(maxRight[i + 1], height[i]);
+        }
+
+        int water = 0;
+        for (int i = 0; i < n; i++) {
+            water = water + Math.max(0, Math.min(maxLeft[i], maxRight[i]) - height[i]);
+        }
+
+        return water;
+    }
+
+    // =========================================================================
+    // Property 4: Merge K Sorted Lists Correctness
+    // Validates: Requirements 3.1, 3.4
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-4-Merge-K-Sorted-Lists-Correctness")
+    void mergeKSortedListsCorrectness(@ForAll("kSortedListsArrays") ListNode[] lists) {
+        // Collect all values from input lists before merging (since merge modifies nodes)
+        List<Integer> allInputValues = new ArrayList<>();
+        for (ListNode head : lists) {
+            ListNode current = head;
+            while (current != null) {
+                allInputValues.add(current.val);
+                current = current.next;
+            }
+        }
+        Collections.sort(allInputValues);
+
+        // Merge the lists
+        ListNode merged = Main.mergeKLists(lists);
+
+        // Collect all values from merged result
+        List<Integer> mergedValues = new ArrayList<>();
+        ListNode current = merged;
+        while (current != null) {
+            mergedValues.add(current.val);
+            current = current.next;
+        }
+
+        // Verify result is sorted
+        for (int i = 0; i < mergedValues.size() - 1; i++) {
+            assert mergedValues.get(i) <= mergedValues.get(i + 1) :
+                "Merged list is not sorted at index " + i + ": " +
+                mergedValues.get(i) + " > " + mergedValues.get(i + 1);
+        }
+
+        // Verify multiset of values equals the union of input multisets
+        List<Integer> sortedMergedValues = new ArrayList<>(mergedValues);
+        Collections.sort(sortedMergedValues);
+        assert allInputValues.equals(sortedMergedValues) :
+            "Merged list values " + sortedMergedValues +
+            " do not match input values " + allInputValues;
+    }
+
+    @Provide
+    Arbitrary<ListNode[]> kSortedListsArrays() {
+        return Arbitraries.integers().between(1, 10).flatMap(numLists ->
+            Arbitraries.randomValue(random -> {
+                ListNode[] lists = new ListNode[numLists];
+                for (int i = 0; i < numLists; i++) {
+                    int length = random.nextInt(21); // 0 to 20
+                    if (length == 0) {
+                        lists[i] = null;
+                    } else {
+                        // Generate sorted values between -100 and 100
+                        int[] values = new int[length];
+                        for (int j = 0; j < length; j++) {
+                            values[j] = random.nextInt(201) - 100; // -100 to 100
+                        }
+                        Arrays.sort(values);
+
+                        // Build linked list from sorted values
+                        ListNode head = new ListNode(values[0]);
+                        ListNode curr = head;
+                        for (int j = 1; j < length; j++) {
+                            curr.next = new ListNode(values[j]);
+                            curr = curr.next;
+                        }
+                        lists[i] = head;
+                    }
+                }
+                return lists;
+            })
+        );
+    }
+
+    // =========================================================================
     // Property 3: Maximum Subarray matches brute force
     // Validates: Requirements 1.3
     // =========================================================================
@@ -699,6 +825,206 @@ public class MainPropertyTest {
     }
 
     // =========================================================================
+    // Property 15: LRU Cache Get Correctness
+    // Validates: Requirements 1.2, 1.3
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-15-LRU-Cache-Get-Correctness")
+    void lruCacheGetCorrectness(@ForAll("lruCacheOperationSequences") LRUCacheTestInput input) {
+        // Create the LRU Cache under test
+        Main main = new Main();
+        Main.LRUCache cache = main.new LRUCache(input.capacity);
+
+        // Create a reference implementation using LinkedHashMap with removeEldestEntry
+        final int cap = input.capacity;
+        LinkedHashMap<Integer, Integer> reference = new LinkedHashMap<Integer, Integer>(cap, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<Integer, Integer> eldest) {
+                return size() > cap;
+            }
+        };
+
+        // Replay operations and verify get results
+        for (int[] op : input.operations) {
+            if (op[0] == 0) {
+                // put operation: op[1] = key, op[2] = value
+                cache.put(op[1], op[2]);
+                reference.put(op[1], op[2]);
+            } else {
+                // get operation: op[1] = key
+                int actual = cache.get(op[1]);
+                Integer refValue = reference.get(op[1]);
+                int expected = (refValue == null) ? -1 : refValue;
+
+                assert actual == expected :
+                    "get(" + op[1] + ") returned " + actual + " but expected " + expected +
+                    " (capacity=" + input.capacity + ")";
+            }
+        }
+    }
+
+    @Provide
+    Arbitrary<LRUCacheTestInput> lruCacheOperationSequences() {
+        return Arbitraries.integers().between(1, 20).flatMap(capacity ->
+            Arbitraries.integers().between(5, 50).flatMap(numOps ->
+                Arbitraries.randomValue(random -> {
+                    int[][] operations = new int[numOps][];
+                    for (int i = 0; i < numOps; i++) {
+                        int opType = random.nextInt(2); // 0 = put, 1 = get
+                        int key = random.nextInt(51); // keys 0-50
+                        if (opType == 0) {
+                            int value = random.nextInt(1000); // values 0-999
+                            operations[i] = new int[]{0, key, value};
+                        } else {
+                            operations[i] = new int[]{1, key, 0};
+                        }
+                    }
+                    return new LRUCacheTestInput(capacity, operations);
+                })
+            )
+        );
+    }
+
+    static class LRUCacheTestInput {
+        int capacity;
+        int[][] operations;
+
+        LRUCacheTestInput(int capacity, int[][] operations) {
+            this.capacity = capacity;
+            this.operations = operations;
+        }
+
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("LRUCacheTestInput{capacity=").append(capacity).append(", ops=[");
+            for (int i = 0; i < Math.min(operations.length, 10); i++) {
+                if (i > 0) sb.append(", ");
+                if (operations[i][0] == 0) {
+                    sb.append("put(").append(operations[i][1]).append(",").append(operations[i][2]).append(")");
+                } else {
+                    sb.append("get(").append(operations[i][1]).append(")");
+                }
+            }
+            if (operations.length > 10) sb.append(", ...(").append(operations.length - 10).append(" more)");
+            sb.append("]}");
+            return sb.toString();
+        }
+    }
+
+    // =========================================================================
+    // Property 15: LRU Cache Eviction Policy
+    // Validates: Requirements 1.4, 1.5
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-2-LRU-Cache-Eviction-Policy")
+    void lruCacheEvictionPolicy(@ForAll("evictionOperationSequences") LRUEvictionInput input) {
+        // Create the LRU Cache under test
+        Main main = new Main();
+        Main.LRUCache cache = main.new LRUCache(input.capacity);
+
+        // Create a reference implementation using LinkedHashMap with accessOrder=true
+        final int cap = input.capacity;
+        LinkedHashMap<Integer, Integer> reference = new LinkedHashMap<Integer, Integer>(cap, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<Integer, Integer> eldest) {
+                return size() > cap;
+            }
+        };
+
+        // Replay operations on both implementations
+        for (int[] op : input.operations) {
+            if (op[0] == 0) {
+                // get operation
+                int key = op[1];
+                int cacheResult = cache.get(key);
+                Integer refResult = reference.get(key);
+                int expectedResult = (refResult == null) ? -1 : refResult;
+
+                assert cacheResult == expectedResult :
+                    "After get(" + key + "): cache returned " + cacheResult +
+                    " but reference returned " + expectedResult;
+            } else {
+                // put operation
+                int key = op[1];
+                int value = op[2];
+                cache.put(key, value);
+                reference.put(key, value);
+            }
+        }
+
+        // After all operations, verify both have the same keys
+        for (int[] op : input.operations) {
+            if (op[0] == 1) {
+                int key = op[1];
+                int cacheResult = cache.get(key);
+                Integer refResult = reference.get(key);
+                int expectedResult = (refResult == null) ? -1 : refResult;
+
+                assert cacheResult == expectedResult :
+                    "Final verification - get(" + key + "): cache returned " + cacheResult +
+                    " but reference returned " + expectedResult;
+            }
+        }
+    }
+
+    @Provide
+    Arbitrary<LRUEvictionInput> evictionOperationSequences() {
+        return Arbitraries.integers().between(1, 10).flatMap(capacity -> {
+            // Generate operations that force evictions: use more unique keys than capacity
+            int maxKey = capacity + 5; // Ensure more unique keys than capacity to force evictions
+            return Arbitraries.randomValue(random -> {
+                int numOps = 10 + random.nextInt(41); // 10 to 50 operations
+                List<int[]> operations = new ArrayList<>();
+
+                for (int i = 0; i < numOps; i++) {
+                    if (random.nextInt(3) == 0 && !operations.isEmpty()) {
+                        // 1/3 chance of get operation
+                        int key = random.nextInt(maxKey);
+                        operations.add(new int[]{0, key, 0}); // op=0 means get
+                    } else {
+                        // 2/3 chance of put operation
+                        int key = random.nextInt(maxKey);
+                        int value = random.nextInt(100);
+                        operations.add(new int[]{1, key, value}); // op=1 means put
+                    }
+                }
+
+                return new LRUEvictionInput(capacity, operations.toArray(new int[0][]));
+            });
+        });
+    }
+
+    static class LRUEvictionInput {
+        int capacity;
+        int[][] operations;
+        LRUEvictionInput(int capacity, int[][] operations) {
+            this.capacity = capacity;
+            this.operations = operations;
+        }
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("LRUEvictionInput{capacity=").append(capacity).append(", ops=[");
+            for (int i = 0; i < Math.min(operations.length, 10); i++) {
+                if (i > 0) sb.append(", ");
+                if (operations[i][0] == 0) {
+                    sb.append("get(").append(operations[i][1]).append(")");
+                } else {
+                    sb.append("put(").append(operations[i][1]).append(",").append(operations[i][2]).append(")");
+                }
+            }
+            if (operations.length > 10) sb.append(", ...(").append(operations.length - 10).append(" more)");
+            sb.append("]}");
+            return sb.toString();
+        }
+    }
+
+    // =========================================================================
     // Property 14: Rotate Array round-trip
     // Validates: Requirements 1.14
     // =========================================================================
@@ -744,5 +1070,385 @@ public class MainPropertyTest {
         public String toString() {
             return "RotateInput{nums=" + Arrays.toString(nums) + ", k=" + k + "}";
         }
+    }
+
+    // =========================================================================
+    // Property 5: Longest Palindromic Substring Correctness
+    // Validates: Requirements 4.1, 4.4
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-5-Longest-Palindromic-Substring-Correctness")
+    void longestPalindromicSubstringCorrectness(@ForAll("palindromeStrings") String s) {
+        String result = Main.longestPalindrome(s);
+
+        // (1) Result is a substring of the input
+        assert s.contains(result) :
+            "Result \"" + result + "\" is not a substring of input \"" + s + "\"";
+
+        // (2) Result is a palindrome
+        assert isPalindrome(result) :
+            "Result \"" + result + "\" is not a palindrome for input \"" + s + "\"";
+
+        // (3) Result has length >= any other palindromic substring (naive O(n³) check)
+        int longestPalindromeLength = naiveLongestPalindromeLength(s);
+        assert result.length() >= longestPalindromeLength :
+            "Result \"" + result + "\" has length " + result.length() +
+            " but longest palindromic substring has length " + longestPalindromeLength +
+            " for input \"" + s + "\"";
+    }
+
+    @Provide
+    Arbitrary<String> palindromeStrings() {
+        return Arbitraries.strings().withCharRange('a', 'z').ofMinLength(1).ofMaxLength(50);
+    }
+
+    private boolean isPalindrome(String s) {
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left = left + 1;
+            right = right - 1;
+        }
+        return true;
+    }
+
+    private int naiveLongestPalindromeLength(String s) {
+        int maxLen = 0;
+        for (int i = 0; i < s.length(); i++) {
+            for (int j = i + 1; j <= s.length(); j++) {
+                String sub = s.substring(i, j);
+                if (isPalindrome(sub) && sub.length() > maxLen) {
+                    maxLen = sub.length();
+                }
+            }
+        }
+        return maxLen;
+    }
+
+    // =========================================================================
+    // Property 7: Permutations Completeness
+    // Validates: Requirements 5.2, 5.4
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-7-Permutations-Completeness")
+    void permutationsCompleteness(@ForAll("distinctIntArraysForPermutations") int[] nums) {
+        List<List<Integer>> result = Main.permute(nums);
+
+        int n = nums.length;
+        int expectedCount = factorial(n);
+
+        // (1) Verify count equals n!
+        assert result.size() == expectedCount :
+            "permute returned " + result.size() + " permutations but expected " + expectedCount +
+            " (n!=" + expectedCount + ") for input " + Arrays.toString(nums);
+
+        // Build sorted input elements for comparison
+        List<Integer> sortedInput = new ArrayList<>();
+        for (int num : nums) {
+            sortedInput.add(num);
+        }
+        Collections.sort(sortedInput);
+
+        // (2) Each permutation contains exactly the same elements as the input
+        for (int i = 0; i < result.size(); i++) {
+            List<Integer> perm = result.get(i);
+            assert perm.size() == n :
+                "Permutation at index " + i + " has size " + perm.size() + " but expected " + n;
+
+            List<Integer> sortedPerm = new ArrayList<>(perm);
+            Collections.sort(sortedPerm);
+            assert sortedPerm.equals(sortedInput) :
+                "Permutation " + perm + " does not contain the same elements as input " +
+                Arrays.toString(nums);
+        }
+
+        // (3) No two permutations are identical as sequences
+        Set<List<Integer>> uniquePermutations = new HashSet<>(result);
+        assert uniquePermutations.size() == result.size() :
+            "Found duplicate permutations: " + result.size() + " total but only " +
+            uniquePermutations.size() + " unique for input " + Arrays.toString(nums);
+    }
+
+    @Provide
+    Arbitrary<int[]> distinctIntArraysForPermutations() {
+        return Arbitraries.integers().between(0, 6).flatMap(length ->
+            Arbitraries.randomValue(random -> {
+                // Generate distinct integers in range -50 to 50
+                Set<Integer> chosen = new HashSet<>();
+                while (chosen.size() < length) {
+                    chosen.add(random.nextInt(101) - 50); // -50 to 50
+                }
+                int[] arr = new int[length];
+                int idx = 0;
+                for (int val : chosen) {
+                    arr[idx] = val;
+                    idx = idx + 1;
+                }
+                return arr;
+            })
+        );
+    }
+
+    private int factorial(int n) {
+        int result = 1;
+        for (int i = 2; i <= n; i++) {
+            result = result * i;
+        }
+        return result;
+    }
+
+    // =========================================================================
+    // Property 8: Longest Common Subsequence Correctness
+    // Validates: Requirements 6.1
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("interview-prep-algorithms")
+    @Tag("Property-8-Longest-Common-Subsequence-Correctness")
+    void longestCommonSubsequenceCorrectness(
+            @ForAll("lcsStrings") String text1,
+            @ForAll("lcsStrings") String text2) {
+
+        int mainResult = Main.longestCommonSubsequence(text1, text2);
+        int refResult = naiveLCS(text1, text2);
+
+        // Verify result matches naive recursive LCS reference
+        assert mainResult == refResult :
+            "longestCommonSubsequence returned " + mainResult + " but reference returned " + refResult +
+            " for text1=\"" + text1 + "\", text2=\"" + text2 + "\"";
+
+        // Verify result is between 0 and min(len1, len2) inclusive
+        int minLen = Math.min(text1.length(), text2.length());
+        assert mainResult >= 0 :
+            "longestCommonSubsequence returned negative value " + mainResult;
+        assert mainResult <= minLen :
+            "longestCommonSubsequence returned " + mainResult + " which exceeds min(len1, len2) = " + minLen;
+    }
+
+    @Provide
+    Arbitrary<String> lcsStrings() {
+        return Arbitraries.strings().withCharRange('a', 'z').ofMinLength(0).ofMaxLength(20);
+    }
+
+    /**
+     * Naive recursive LCS with memoization for performance.
+     */
+    private int naiveLCS(String text1, String text2) {
+        if (text1 == null || text2 == null || text1.isEmpty() || text2.isEmpty()) {
+            return 0;
+        }
+        Map<Long, Integer> memo = new HashMap<>();
+        return naiveLCSHelper(text1, text2, text1.length(), text2.length(), memo);
+    }
+
+    private int naiveLCSHelper(String text1, String text2, int i, int j, Map<Long, Integer> memo) {
+        if (i == 0 || j == 0) {
+            return 0;
+        }
+
+        long key = (long) i * 10000 + j;
+        if (memo.containsKey(key)) {
+            return memo.get(key);
+        }
+
+        int result;
+        if (text1.charAt(i - 1) == text2.charAt(j - 1)) {
+            result = 1 + naiveLCSHelper(text1, text2, i - 1, j - 1, memo);
+        } else {
+            result = Math.max(
+                naiveLCSHelper(text1, text2, i - 1, j, memo),
+                naiveLCSHelper(text1, text2, i, j - 1, memo)
+            );
+        }
+
+        memo.put(key, result);
+        return result;
+    }
+
+    // =========================================================================
+    // Property 6: Subsets Completeness
+    // Validates: Requirements 5.1, 5.3
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-6-Subsets-Completeness")
+    void subsetsCompleteness(@ForAll("distinctIntArrays") int[] nums) {
+        List<List<Integer>> result = Main.subsets(nums);
+        int n = nums.length;
+
+        // (1) Verify count equals 2^n
+        int expectedCount = 1 << n; // 2^n
+        assert result.size() == expectedCount :
+            "subsets returned " + result.size() + " subsets but expected " + expectedCount +
+            " for input of length " + n;
+
+        // Build a set of input elements for validation
+        Set<Integer> inputElements = new HashSet<>();
+        for (int num : nums) {
+            inputElements.add(num);
+        }
+
+        // (2) Each subset contains only elements from the input without duplicates
+        for (List<Integer> subset : result) {
+            Set<Integer> seen = new HashSet<>();
+            for (int elem : subset) {
+                assert inputElements.contains(elem) :
+                    "Subset " + subset + " contains element " + elem +
+                    " which is not in input " + Arrays.toString(nums);
+                assert !seen.contains(elem) :
+                    "Subset " + subset + " contains duplicate element " + elem;
+                seen.add(elem);
+            }
+        }
+
+        // (3) No two subsets are identical when compared as sets
+        Set<Set<Integer>> uniqueSubsets = new HashSet<>();
+        for (List<Integer> subset : result) {
+            Set<Integer> subsetAsSet = new HashSet<>(subset);
+            assert !uniqueSubsets.contains(subsetAsSet) :
+                "Duplicate subset found: " + subset + " for input " + Arrays.toString(nums);
+            uniqueSubsets.add(subsetAsSet);
+        }
+    }
+
+    @Provide
+    Arbitrary<int[]> distinctIntArrays() {
+        return Arbitraries.integers().between(0, 8).flatMap(length -> {
+            if (length == 0) {
+                return Arbitraries.just(new int[0]);
+            }
+            return Arbitraries.integers().between(-50, 50)
+                .set().ofSize(length)
+                .map(set -> set.stream().mapToInt(Integer::intValue).toArray());
+        });
+    }
+
+    // =========================================================================
+    // Property 9: Sliding Window Maximum Correctness
+    // Validates: Requirements 7.1, 7.4
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-9-Sliding-Window-Maximum-Correctness")
+    void slidingWindowMaximumCorrectness(@ForAll("slidingWindowInputs") SlidingWindowInput input) {
+
+        int[] result = Main.maxSlidingWindow(input.nums, input.k);
+
+        int n = input.nums.length;
+        int expectedLength = n - input.k + 1;
+
+        // Verify result length is (n - k + 1)
+        assert result.length == expectedLength :
+            "maxSlidingWindow returned array of length " + result.length +
+            " but expected " + expectedLength +
+            " for n=" + n + ", k=" + input.k;
+
+        // Verify each element equals the max in its window (naive O(n*k) reference)
+        for (int i = 0; i < expectedLength; i++) {
+            int windowMax = naiveWindowMax(input.nums, i, input.k);
+            assert result[i] == windowMax :
+                "maxSlidingWindow[" + i + "] = " + result[i] +
+                " but expected window max = " + windowMax +
+                " for nums=" + Arrays.toString(input.nums) + ", k=" + input.k;
+        }
+    }
+
+    @Provide
+    Arbitrary<SlidingWindowInput> slidingWindowInputs() {
+        return Arbitraries.integers().between(1, 50).flatMap(n ->
+            Arbitraries.integers().between(1, n).flatMap(k ->
+                Arbitraries.integers().between(-100, 100)
+                    .array(int[].class).ofSize(n)
+                    .map(nums -> new SlidingWindowInput(nums, k))
+            )
+        );
+    }
+
+    static class SlidingWindowInput {
+        int[] nums;
+        int k;
+
+        SlidingWindowInput(int[] nums, int k) {
+            this.nums = nums;
+            this.k = k;
+        }
+
+        @Override
+        public String toString() {
+            return "SlidingWindowInput{nums=" + Arrays.toString(nums) + ", k=" + k + "}";
+        }
+    }
+
+    /**
+     * Naive O(n*k) reference: iterate each window and find the max.
+     */
+    private int naiveWindowMax(int[] nums, int windowStart, int k) {
+        int max = nums[windowStart];
+        for (int i = windowStart + 1; i < windowStart + k; i++) {
+            if (nums[i] > max) {
+                max = nums[i];
+            }
+        }
+        return max;
+    }
+
+    // =========================================================================
+    // Property 10: Serialize/Deserialize Binary Tree Round Trip
+    // Validates: Requirements 8.5
+    // =========================================================================
+
+    @Property(tries = 100)
+    @Tag("additional-amazon-algorithms")
+    @Tag("Property-10-Serialize-Deserialize-Round-Trip")
+    void serializeDeserializeRoundTrip(@ForAll("randomBinaryTrees") TreeNode root) {
+        String serialized = Main.serialize(root);
+        TreeNode deserialized = Main.deserialize(serialized);
+
+        assert treesAreEqual(root, deserialized) :
+            "deserialize(serialize(tree)) did not produce a structurally identical tree. " +
+            "Serialized form: \"" + serialized + "\"";
+    }
+
+    @Provide
+    Arbitrary<TreeNode> randomBinaryTrees() {
+        return Arbitraries.integers().between(0, 5).flatMap(maxDepth ->
+            Arbitraries.randomValue(random -> buildRandomBinaryTree(maxDepth, random))
+        );
+    }
+
+    private TreeNode buildRandomBinaryTree(int maxDepth, Random random) {
+        if (maxDepth == 0) {
+            // At depth 0, 50% chance of a leaf node, 50% chance of null
+            if (random.nextBoolean()) {
+                return new TreeNode(random.nextInt(201) - 100); // -100 to 100
+            }
+            return null;
+        }
+
+        // 20% chance of null at any level to create varied structures
+        if (random.nextInt(5) == 0) {
+            return null;
+        }
+
+        TreeNode node = new TreeNode(random.nextInt(201) - 100); // -100 to 100
+        node.left = buildRandomBinaryTree(maxDepth - 1, random);
+        node.right = buildRandomBinaryTree(maxDepth - 1, random);
+        return node;
+    }
+
+    private boolean treesAreEqual(TreeNode t1, TreeNode t2) {
+        if (t1 == null && t2 == null) return true;
+        if (t1 == null || t2 == null) return false;
+        if (t1.val != t2.val) return false;
+        return treesAreEqual(t1.left, t2.left) && treesAreEqual(t1.right, t2.right);
     }
 }

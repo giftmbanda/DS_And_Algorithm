@@ -779,6 +779,99 @@ public class Main {
 
     /**
      * PROBLEM:
+     * LRU CACHE (Least Recently Used Cache)
+     *
+     * IDEA:
+     * Combine a HashMap for O(1) key lookup with a doubly-linked list for O(1)
+     * recency tracking. The head of the list is the most recently used; the tail
+     * is the least recently used.
+     *
+     * WHY IT WORKS:
+     * The HashMap provides instant access to any node by key. The doubly-linked list
+     * allows O(1) removal and insertion, so moving a node to the head (most recent)
+     * or removing the tail (least recent) are both constant-time operations.
+     *
+     * EXAMPLE:
+     * Input: capacity=2, put(1,1), put(2,2), get(1), put(3,3)
+     * Output: get(1)->1, get(2)->-1 (evicted), get(3)->3
+     *
+     * TIME COMPLEXITY: O(1) per get and put operation
+     * SPACE COMPLEXITY: O(capacity)
+     */
+    class LRUCache {
+
+        private class Node {
+            int key;
+            int value;
+            Node prev;
+            Node next;
+
+            Node(int key, int value) {
+                this.key = key;
+                this.value = value;
+            }
+        }
+
+        private int capacity;
+        private Map<Integer, Node> map;
+        private Node head;
+        private Node tail;
+
+        public LRUCache(int capacity) {
+            this.capacity = capacity;
+            this.map = new HashMap<>();
+            this.head = new Node(0, 0);
+            this.tail = new Node(0, 0);
+            head.next = tail;
+            tail.prev = head;
+        }
+
+        public int get(int key) {
+            if (!map.containsKey(key)) {
+                return -1;
+            }
+
+            Node node = map.get(key);
+            remove(node);
+            addToHead(node);
+
+            return node.value;
+        }
+
+        public void put(int key, int value) {
+            if (map.containsKey(key)) {
+                Node node = map.get(key);
+                node.value = value;
+                remove(node);
+                addToHead(node);
+            } else {
+                if (map.size() == capacity) {
+                    Node lru = tail.prev;
+                    remove(lru);
+                    map.remove(lru.key);
+                }
+
+                Node newNode = new Node(key, value);
+                map.put(key, newNode);
+                addToHead(newNode);
+            }
+        }
+
+        private void remove(Node node) {
+            node.prev.next = node.next;
+            node.next.prev = node.prev;
+        }
+
+        private void addToHead(Node node) {
+            node.next = head.next;
+            node.prev = head;
+            head.next.prev = node;
+            head.next = node;
+        }
+    }
+
+    /**
+     * PROBLEM:
      * LINKED LIST CYCLE DETECTION (Floyd's Tortoise and Hare)
      *
      * IDEA:
@@ -1569,6 +1662,482 @@ public class Main {
         return found;
     }
 
+    /**
+     * PROBLEM:
+     * TRAPPING RAIN WATER (Two Pointers)
+     *
+     * IDEA:
+     * Use two pointers converging inward while tracking the maximum height
+     * seen from the left and right. Water trapped at each position depends
+     * on the minimum of leftMax and rightMax minus the current height.
+     *
+     * WHY IT WORKS:
+     * At any position, water is bounded by the shorter of the two tallest
+     * walls on either side. By always advancing the pointer on the shorter
+     * side, we guarantee that the water calculation for that side is correct
+     * because the other side has an equal or taller wall.
+     *
+     * EXAMPLE:
+     * Input: [0,1,0,2,1,0,1,3,2,1,2,1]
+     * Output: 6
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int trap(int[] height) {
+
+        if (height == null || height.length < 3) return 0;
+
+        int left = 0;
+        int right = height.length - 1;
+        int leftMax = 0;
+        int rightMax = 0;
+        int water = 0;
+
+        while (left < right) {
+            if (height[left] < height[right]) {
+                if (height[left] >= leftMax) {
+                    leftMax = height[left];
+                } else {
+                    water = water + (leftMax - height[left]);
+                }
+                left = left + 1;
+            } else {
+                if (height[right] >= rightMax) {
+                    rightMax = height[right];
+                } else {
+                    water = water + (rightMax - height[right]);
+                }
+                right = right - 1;
+            }
+        }
+
+        return water;
+    }
+
+    /**
+     * PROBLEM:
+     * MERGE K SORTED LISTS (Divide and Conquer)
+     *
+     * IDEA:
+     * Repeatedly merge pairs of lists in-place, doubling the interval each round,
+     * until only one merged list remains at index 0.
+     *
+     * WHY IT WORKS:
+     * Each round halves the number of lists by merging adjacent pairs. After
+     * log(k) rounds every list has been folded into lists[0]. The mergeTwoLists
+     * helper preserves sorted order, so the final result is fully sorted.
+     *
+     * EXAMPLE:
+     * Input: [[1,4,5],[1,3,4],[2,6]]
+     * Output: [1,1,2,3,4,4,5,6]
+     *
+     * TIME COMPLEXITY: O(N log k) where N is total number of nodes, k is number of lists
+     * SPACE COMPLEXITY: O(1) extra (nodes are re-linked in place)
+     */
+    public static ListNode mergeKLists(ListNode[] lists) {
+
+        if (lists == null || lists.length == 0) {
+            return null;
+        }
+
+        int interval = 1;
+
+        while (interval < lists.length) {
+            for (int i = 0; i + interval < lists.length; i = i + interval * 2) {
+                lists[i] = mergeTwoLists(lists[i], lists[i + interval]);
+            }
+            interval = interval * 2;
+        }
+
+        return lists[0];
+    }
+
+    /**
+     * Helper method to merge two sorted linked lists into one sorted linked list.
+     */
+    private static ListNode mergeTwoLists(ListNode l1, ListNode l2) {
+
+        ListNode dummy = new ListNode(0);
+        ListNode current = dummy;
+
+        while (l1 != null && l2 != null) {
+            if (l1.val <= l2.val) {
+                current.next = l1;
+                l1 = l1.next;
+            } else {
+                current.next = l2;
+                l2 = l2.next;
+            }
+            current = current.next;
+        }
+
+        if (l1 != null) {
+            current.next = l1;
+        } else {
+            current.next = l2;
+        }
+
+        return dummy.next;
+    }
+
+    /**
+     * PROBLEM:
+     * LONGEST PALINDROMIC SUBSTRING (Expand Around Center)
+     *
+     * IDEA:
+     * For each index in the string, treat it as the center of a potential
+     * palindrome and expand outward while characters on both sides match.
+     * Check both odd-length (single center) and even-length (two-character center)
+     * palindromes at every position.
+     *
+     * WHY IT WORKS:
+     * Every palindrome has a center (one character for odd length, two for even).
+     * By expanding from every possible center, we examine all palindromic substrings.
+     * Tracking the longest found guarantees the optimal answer.
+     *
+     * EXAMPLE:
+     * Input: "babad"
+     * Output: "bab"
+     *
+     * TIME COMPLEXITY: O(n^2)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static String longestPalindrome(String s) {
+
+        if (s == null || s.isEmpty()) return "";
+
+        int start = 0;
+        int end = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            int len1 = expandAroundCenter(s, i, i);
+            int len2 = expandAroundCenter(s, i, i + 1);
+            int len = Math.max(len1, len2);
+
+            if (len > end - start + 1) {
+                start = i - (len - 1) / 2;
+                end = i + len / 2;
+            }
+        }
+
+        return s.substring(start, end + 1);
+    }
+
+    /**
+     * Helper method to expand around a center and return the length of the palindrome.
+     */
+    private static int expandAroundCenter(String s, int left, int right) {
+
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+            left = left - 1;
+            right = right + 1;
+        }
+
+        return right - left - 1;
+    }
+
+    /**
+     * PROBLEM:
+     * SUBSETS (Power Set Generation using Backtracking)
+     *
+     * IDEA:
+     * Use backtracking to build subsets incrementally. At each position,
+     * choose to include the current element or skip it, then recurse on
+     * the remaining elements starting from the next index.
+     *
+     * WHY IT WORKS:
+     * By iterating from a start index forward, each element is either included
+     * or excluded exactly once per branch, generating all 2^n possible subsets
+     * without duplicates. The start index prevents revisiting earlier elements.
+     *
+     * EXAMPLE:
+     * Input: [1, 2, 3]
+     * Output: [[], [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3]]
+     *
+     * TIME COMPLEXITY: O(n * 2^n)
+     * SPACE COMPLEXITY: O(n * 2^n)
+     */
+    public static List<List<Integer>> subsets(int[] nums) {
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        if (nums == null) return result;
+
+        backtrackSubsets(result, new ArrayList<>(), nums, 0);
+
+        return result;
+    }
+
+    /**
+     * Helper method to build subsets using backtracking.
+     */
+    private static void backtrackSubsets(List<List<Integer>> result, List<Integer> current, int[] nums, int start) {
+
+        result.add(new ArrayList<>(current));
+
+        for (int i = start; i < nums.length; i++) {
+            current.add(nums[i]);
+            backtrackSubsets(result, current, nums, i + 1);
+            current.remove(current.size() - 1);
+        }
+    }
+
+    /**
+     * PROBLEM:
+     * PERMUTATIONS (Backtracking)
+     *
+     * IDEA:
+     * Build each permutation one element at a time. At each position, try every
+     * element that has not been used yet, recurse to fill the next position, then
+     * undo the choice (backtrack) to explore other possibilities.
+     *
+     * WHY IT WORKS:
+     * The boolean[] used array ensures each element appears exactly once per
+     * permutation. Backtracking systematically explores all n! orderings by
+     * trying every unused element at every unfilled position.
+     *
+     * EXAMPLE:
+     * Input: [1, 2, 3]
+     * Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
+     *
+     * TIME COMPLEXITY: O(n * n!)
+     * SPACE COMPLEXITY: O(n * n!)
+     */
+    public static List<List<Integer>> permute(int[] nums) {
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        if (nums == null) return result;
+
+        backtrackPermute(result, new ArrayList<>(), nums, new boolean[nums.length]);
+
+        return result;
+    }
+
+    /**
+     * Helper method to build permutations via backtracking.
+     */
+    private static void backtrackPermute(List<List<Integer>> result, List<Integer> current, int[] nums, boolean[] used) {
+
+        if (current.size() == nums.length) {
+            result.add(new ArrayList<>(current));
+            return;
+        }
+
+        for (int i = 0; i < nums.length; i++) {
+            if (used[i]) continue;
+
+            current.add(nums[i]);
+            used[i] = true;
+
+            backtrackPermute(result, current, nums, used);
+
+            current.remove(current.size() - 1);
+            used[i] = false;
+        }
+    }
+
+    /**
+     * PROBLEM:
+     * LONGEST COMMON SUBSEQUENCE (Dynamic Programming)
+     *
+     * IDEA:
+     * Build a 2D table where dp[i][j] represents the length of the longest
+     * common subsequence of text1[0..i-1] and text2[0..j-1]. Fill the table
+     * bottom-up by comparing characters.
+     *
+     * WHY IT WORKS:
+     * If characters match, the LCS extends by one from the diagonal cell.
+     * If they don't match, the LCS is the better of skipping a character
+     * from either string. The table captures all subproblem solutions,
+     * guaranteeing an optimal answer at dp[m][n].
+     *
+     * EXAMPLE:
+     * Input: text1 = "abcde", text2 = "ace"
+     * Output: 3 (LCS is "ace")
+     *
+     * TIME COMPLEXITY: O(m * n)
+     * SPACE COMPLEXITY: O(m * n)
+     */
+    public static int longestCommonSubsequence(String text1, String text2) {
+
+        if (text1 == null || text2 == null || text1.isEmpty() || text2.isEmpty()) {
+            return 0;
+        }
+
+        int m = text1.length();
+        int n = text2.length();
+        int[][] dp = new int[m + 1][n + 1];
+
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (text1.charAt(i - 1) == text2.charAt(j - 1)) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                } else {
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+
+        return dp[m][n];
+    }
+
+    /**
+     * PROBLEM:
+     * SLIDING WINDOW MAXIMUM (Monotonic Deque)
+     *
+     * IDEA:
+     * Maintain a deque of indices whose corresponding values are in decreasing order.
+     * The front of the deque always holds the index of the maximum for the current window.
+     * As the window slides, remove indices that fall outside the window from the front,
+     * and remove indices of smaller elements from the back before adding the new index.
+     *
+     * WHY IT WORKS:
+     * Elements smaller than the current element can never be the maximum for any future
+     * window that includes the current element, so they are safely discarded. The deque
+     * front is always the maximum because we maintain decreasing order.
+     *
+     * EXAMPLE:
+     * Input: nums = [1,3,-1,-3,5,3,6,7], k = 3
+     * Output: [3,3,5,5,6,7]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(k)
+     */
+    public static int[] maxSlidingWindow(int[] nums, int k) {
+
+        if (nums == null || nums.length == 0) {
+            return new int[]{};
+        }
+
+        int n = nums.length;
+        int[] result = new int[n - k + 1];
+        Deque<Integer> deque = new ArrayDeque<>();
+        int resultIndex = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            // Remove indices that are outside the current window
+            while (!deque.isEmpty() && deque.peekFirst() < i - k + 1) {
+                deque.pollFirst();
+            }
+
+            // Remove indices of elements smaller than the current element
+            while (!deque.isEmpty() && nums[deque.peekLast()] < nums[i]) {
+                deque.pollLast();
+            }
+
+            deque.offerLast(i);
+
+            // Once we have processed at least k elements, record the window maximum
+            if (i >= k - 1) {
+                result[resultIndex] = nums[deque.peekFirst()];
+                resultIndex = resultIndex + 1;
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * SERIALIZE BINARY TREE (Convert tree to string)
+     *
+     * IDEA:
+     * Use preorder traversal to visit each node, recording its value or "null"
+     * for absent children, separated by commas.
+     *
+     * WHY IT WORKS:
+     * Preorder traversal with explicit null markers uniquely encodes the tree
+     * structure. Each node's position is unambiguous because nulls mark where
+     * subtrees end, allowing exact reconstruction.
+     *
+     * EXAMPLE:
+     * Input:     1
+     *           / \
+     *          2   3
+     *             / \
+     *            4   5
+     * Output: "1,2,null,null,3,4,null,null,5,null,null"
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static String serialize(TreeNode root) {
+
+        StringBuilder sb = new StringBuilder();
+        serializeHelper(root, sb);
+
+        return sb.toString();
+    }
+
+    private static void serializeHelper(TreeNode node, StringBuilder sb) {
+
+        if (node == null) {
+            if (sb.length() > 0) {
+                sb.append(",");
+            }
+            sb.append("null");
+            return;
+        }
+
+        if (sb.length() > 0) {
+            sb.append(",");
+        }
+        sb.append(node.val);
+
+        serializeHelper(node.left, sb);
+        serializeHelper(node.right, sb);
+    }
+
+    /**
+     * PROBLEM:
+     * DESERIALIZE BINARY TREE (Reconstruct tree from string)
+     *
+     * IDEA:
+     * Split the serialized string by commas into a queue, then reconstruct
+     * the tree by consuming tokens in preorder sequence.
+     *
+     * WHY IT WORKS:
+     * The queue preserves the exact preorder visitation order. Each recursive
+     * call consumes one token: if it is "null", a null child is returned;
+     * otherwise a new node is created and its left and right subtrees are
+     * built recursively from subsequent tokens.
+     *
+     * EXAMPLE:
+     * Input: "1,2,null,null,3,4,null,null,5,null,null"
+     * Output:    1
+     *           / \
+     *          2   3
+     *             / \
+     *            4   5
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static TreeNode deserialize(String data) {
+
+        Queue<String> queue = new LinkedList<>(Arrays.asList(data.split(",")));
+
+        return deserializeHelper(queue);
+    }
+
+    private static TreeNode deserializeHelper(Queue<String> queue) {
+
+        String val = queue.poll();
+
+        if (val == null || val.equals("null")) {
+            return null;
+        }
+
+        TreeNode node = new TreeNode(Integer.parseInt(val));
+        node.left = deserializeHelper(queue);
+        node.right = deserializeHelper(queue);
+
+        return node;
+    }
+
     public static void main(String[] args) {
 
         /*
@@ -2009,6 +2578,148 @@ public class Main {
         System.out.println("ROTATE ARRAY:");
         rotateArray(rotateArr, 3);
         System.out.println(Arrays.toString(rotateArr));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * LRU CACHE
+         * =========================================
+         */
+        Main mainInstance = new Main();
+        LRUCache lruCache = mainInstance.new LRUCache(2);
+        lruCache.put(1, 1);
+        lruCache.put(2, 2);
+
+        System.out.println("LRU CACHE:");
+        System.out.println("get(1): " + lruCache.get(1));
+        lruCache.put(3, 3);
+        System.out.println("get(2) after eviction: " + lruCache.get(2));
+        System.out.println("get(3): " + lruCache.get(3));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * TRAPPING RAIN WATER
+         * =========================================
+         */
+        int[] trapHeight = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+
+        System.out.println("TRAPPING RAIN WATER:");
+        System.out.println(trap(trapHeight));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MERGE K SORTED LISTS
+         * =========================================
+         */
+        ListNode list1 = new ListNode(1);
+        list1.next = new ListNode(4);
+        list1.next.next = new ListNode(5);
+
+        ListNode list2 = new ListNode(1);
+        list2.next = new ListNode(3);
+        list2.next.next = new ListNode(4);
+
+        ListNode list3 = new ListNode(2);
+        list3.next = new ListNode(6);
+
+        ListNode[] kLists = {list1, list2, list3};
+        ListNode mergedList = mergeKLists(kLists);
+
+        StringBuilder mergedStr = new StringBuilder();
+        ListNode mergedCurrent = mergedList;
+        while (mergedCurrent != null) {
+            mergedStr.append(mergedCurrent.val);
+            if (mergedCurrent.next != null) {
+                mergedStr.append("->");
+            }
+            mergedCurrent = mergedCurrent.next;
+        }
+
+        System.out.println("MERGE K SORTED LISTS:");
+        System.out.println(mergedStr.toString());
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * LONGEST PALINDROMIC SUBSTRING
+         * =========================================
+         */
+        System.out.println("LONGEST PALINDROMIC SUBSTRING:");
+        System.out.println(longestPalindrome("babad"));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * SUBSETS
+         * =========================================
+         */
+        int[] subsetsArr = {1, 2, 3};
+
+        System.out.println("SUBSETS:");
+        System.out.println(subsets(subsetsArr));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * PERMUTATIONS
+         * =========================================
+         */
+        int[] permuteArr = {1, 2, 3};
+
+        System.out.println("PERMUTATIONS:");
+        System.out.println(permute(permuteArr));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * LONGEST COMMON SUBSEQUENCE
+         * =========================================
+         */
+        System.out.println("LONGEST COMMON SUBSEQUENCE:");
+        System.out.println(longestCommonSubsequence("abcde", "ace"));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * SLIDING WINDOW MAXIMUM
+         * =========================================
+         */
+        int[] slidingArr = {1, 3, -1, -3, 5, 3, 6, 7};
+
+        System.out.println("SLIDING WINDOW MAXIMUM:");
+        System.out.println(Arrays.toString(maxSlidingWindow(slidingArr, 3)));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * SERIALIZE / DESERIALIZE BINARY TREE
+         * =========================================
+         */
+        TreeNode serTree = new TreeNode(1);
+        serTree.left = new TreeNode(2);
+        serTree.right = new TreeNode(3);
+        serTree.right.left = new TreeNode(4);
+        serTree.right.right = new TreeNode(5);
+
+        String serialized = serialize(serTree);
+        TreeNode deserialized = deserialize(serialized);
+        String serializedAgain = serialize(deserialized);
+
+        System.out.println("SERIALIZE / DESERIALIZE BINARY TREE:");
+        System.out.println("Serialized:   " + serialized);
+        System.out.println("Round-trip:   " + serializedAgain);
+        System.out.println("Match: " + serialized.equals(serializedAgain));
         System.out.println();
     }
 }

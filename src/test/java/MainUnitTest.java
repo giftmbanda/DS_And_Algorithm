@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.regex.*;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Tag;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -179,6 +180,133 @@ public class MainUnitTest {
         Main.rotateArray(nums, 3);
         int[] expected = {5, 6, 7, 1, 2, 3, 4};
         assertArrayEquals(expected, nums);
+    }
+
+    // =========================================================================
+    // SECTION 1b: Longest Palindromic Substring unit tests
+    // =========================================================================
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("longestPalindrome: 'babad' returns 'bab'")
+    void testLongestPalindromeBabad() {
+        assertEquals("bab", Main.longestPalindrome("babad"));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("longestPalindrome: 'cbbd' returns 'bb' (even-length)")
+    void testLongestPalindromeCbbd() {
+        assertEquals("bb", Main.longestPalindrome("cbbd"));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("longestPalindrome: empty string returns ''")
+    void testLongestPalindromeEmpty() {
+        assertEquals("", Main.longestPalindrome(""));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("longestPalindrome: null returns ''")
+    void testLongestPalindromeNull() {
+        assertEquals("", Main.longestPalindrome(null));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("longestPalindrome: single char 'a' returns 'a'")
+    void testLongestPalindromeSingleChar() {
+        assertEquals("a", Main.longestPalindrome("a"));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("longestPalindrome: all same 'aaaa' returns 'aaaa'")
+    void testLongestPalindromeAllSame() {
+        assertEquals("aaaa", Main.longestPalindrome("aaaa"));
+    }
+
+    // =========================================================================
+    // SECTION 1c: Subsets unit tests
+    // =========================================================================
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("subsets: [1,2,3] returns 8 subsets containing [] and [1,2,3]")
+    void testSubsetsThreeElements() {
+        List<List<Integer>> result = Main.subsets(new int[]{1, 2, 3});
+        assertEquals(8, result.size());
+        assertTrue(result.contains(Collections.emptyList()));
+        assertTrue(result.contains(Arrays.asList(1, 2, 3)));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("subsets: [] returns [[]]")
+    void testSubsetsEmpty() {
+        List<List<Integer>> result = Main.subsets(new int[]{});
+        assertEquals(1, result.size());
+        assertTrue(result.contains(Collections.emptyList()));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("subsets: null returns []")
+    void testSubsetsNull() {
+        List<List<Integer>> result = Main.subsets(null);
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("subsets: [1] returns [[], [1]]")
+    void testSubsetsSingleElement() {
+        List<List<Integer>> result = Main.subsets(new int[]{1});
+        assertEquals(2, result.size());
+        assertTrue(result.contains(Collections.emptyList()));
+        assertTrue(result.contains(Arrays.asList(1)));
+    }
+
+    // =========================================================================
+    // SECTION 1d: Permutations unit tests
+    // =========================================================================
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("permute: [1,2,3] returns 6 permutations containing [1,2,3] and [3,2,1]")
+    void testPermuteThreeElements() {
+        List<List<Integer>> result = Main.permute(new int[]{1, 2, 3});
+        assertEquals(6, result.size());
+        assertTrue(result.contains(Arrays.asList(1, 2, 3)));
+        assertTrue(result.contains(Arrays.asList(3, 2, 1)));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("permute: [] returns [[]]")
+    void testPermuteEmpty() {
+        List<List<Integer>> result = Main.permute(new int[]{});
+        assertEquals(1, result.size());
+        assertTrue(result.contains(Collections.emptyList()));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("permute: null returns []")
+    void testPermuteNull() {
+        List<List<Integer>> result = Main.permute(null);
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("permute: [1] returns [[1]]")
+    void testPermuteSingleElement() {
+        List<List<Integer>> result = Main.permute(new int[]{1});
+        assertEquals(1, result.size());
+        assertTrue(result.contains(Arrays.asList(1)));
     }
 
     // =========================================================================
@@ -360,6 +488,165 @@ public class MainUnitTest {
         }
     }
 
+    // =========================================================================
+    // SECTION 5: LCS, Sliding Window Maximum, Serialize/Deserialize unit tests
+    // =========================================================================
+
+    // --- Longest Common Subsequence ---
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LCS: 'abcde' and 'ace' → 3")
+    void testLCSClassicExample() {
+        assertEquals(3, Main.longestCommonSubsequence("abcde", "ace"));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LCS: empty string and 'abc' → 0")
+    void testLCSEmptyString() {
+        assertEquals(0, Main.longestCommonSubsequence("", "abc"));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LCS: null and 'abc' → 0")
+    void testLCSNullInput() {
+        assertEquals(0, Main.longestCommonSubsequence(null, "abc"));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LCS: 'abc' and 'abc' → 3")
+    void testLCSIdenticalStrings() {
+        assertEquals(3, Main.longestCommonSubsequence("abc", "abc"));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LCS: 'abc' and 'xyz' → 0")
+    void testLCSNoCommon() {
+        assertEquals(0, Main.longestCommonSubsequence("abc", "xyz"));
+    }
+
+    // --- Sliding Window Maximum ---
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("maxSlidingWindow: [1,3,-1,-3,5,3,6,7], k=3 → [3,3,5,5,6,7]")
+    void testMaxSlidingWindowClassic() {
+        int[] nums = {1, 3, -1, -3, 5, 3, 6, 7};
+        int[] expected = {3, 3, 5, 5, 6, 7};
+        assertArrayEquals(expected, Main.maxSlidingWindow(nums, 3));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("maxSlidingWindow: [1,2,3], k=3 → [3]")
+    void testMaxSlidingWindowKEqualsN() {
+        int[] nums = {1, 2, 3};
+        int[] expected = {3};
+        assertArrayEquals(expected, Main.maxSlidingWindow(nums, 3));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("maxSlidingWindow: [1,2,3], k=1 → [1,2,3]")
+    void testMaxSlidingWindowKEquals1() {
+        int[] nums = {1, 2, 3};
+        int[] expected = {1, 2, 3};
+        assertArrayEquals(expected, Main.maxSlidingWindow(nums, 1));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("maxSlidingWindow: null, k=3 → []")
+    void testMaxSlidingWindowNull() {
+        assertArrayEquals(new int[]{}, Main.maxSlidingWindow(null, 3));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("maxSlidingWindow: [5,5,5,5], k=2 → [5,5,5]")
+    void testMaxSlidingWindowAllSame() {
+        int[] nums = {5, 5, 5, 5};
+        int[] expected = {5, 5, 5};
+        assertArrayEquals(expected, Main.maxSlidingWindow(nums, 2));
+    }
+
+    // --- Serialize / Deserialize Binary Tree ---
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Serialize/Deserialize: null → 'null' → null")
+    void testSerializeDeserializeNull() {
+        String serialized = Main.serialize(null);
+        assertEquals("null", serialized);
+        TreeNode deserialized = Main.deserialize(serialized);
+        assertNull(deserialized);
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Serialize/Deserialize: single node round trip")
+    void testSerializeDeserializeSingleNode() {
+        TreeNode root = new TreeNode(42);
+        String serialized = Main.serialize(root);
+        TreeNode deserialized = Main.deserialize(serialized);
+        assertNotNull(deserialized);
+        assertEquals(42, deserialized.val);
+        assertNull(deserialized.left);
+        assertNull(deserialized.right);
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Serialize/Deserialize: full tree 1→(2,3→(4,5)) round trip")
+    void testSerializeDeserializeFullTree() {
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.right.left = new TreeNode(4);
+        root.right.right = new TreeNode(5);
+
+        String serialized = Main.serialize(root);
+        TreeNode deserialized = Main.deserialize(serialized);
+
+        assertNotNull(deserialized);
+        assertEquals(1, deserialized.val);
+        assertEquals(2, deserialized.left.val);
+        assertNull(deserialized.left.left);
+        assertNull(deserialized.left.right);
+        assertEquals(3, deserialized.right.val);
+        assertEquals(4, deserialized.right.left.val);
+        assertEquals(5, deserialized.right.right.val);
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Serialize/Deserialize: left-skewed tree 1→2→3 round trip")
+    void testSerializeDeserializeLeftSkewed() {
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.left.left = new TreeNode(3);
+
+        String serialized = Main.serialize(root);
+        TreeNode deserialized = Main.deserialize(serialized);
+
+        assertNotNull(deserialized);
+        assertEquals(1, deserialized.val);
+        assertEquals(2, deserialized.left.val);
+        assertEquals(3, deserialized.left.left.val);
+        assertNull(deserialized.left.left.left);
+        assertNull(deserialized.left.left.right);
+        assertNull(deserialized.left.right);
+        assertNull(deserialized.right);
+    }
+
+    // =========================================================================
+    // SECTION 6: Structural tests (continued)
+    // =========================================================================
+
     @Test
     @DisplayName("Structure: each main() test has separator block with 40+ '=' characters")
     void testSeparatorBlocks() throws IOException {
@@ -385,5 +672,182 @@ public class MainUnitTest {
         // existing algorithms. Just verify there are enough separators.
         assertTrue(separatorCount >= 28,
             "Expected at least 28 separator lines (14 new algorithms * 2 lines each), found " + separatorCount);
+    }
+
+    // =========================================================================
+    // SECTION 5: LRU Cache unit tests
+    // Validates: Requirements 1.2, 1.3, 1.4, 1.5
+    // =========================================================================
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LRU Cache: basic get and put with eviction")
+    void testLRUCacheBasicGetPut() {
+        Main main = new Main();
+        Main.LRUCache cache = main.new LRUCache(2);
+
+        cache.put(1, 1);
+        cache.put(2, 2);
+        assertEquals(1, cache.get(1));   // returns 1, marks key 1 as recently used
+        cache.put(3, 3);                 // evicts key 2 (least recently used)
+        assertEquals(-1, cache.get(2));  // key 2 was evicted
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LRU Cache: capacity=1 evicts immediately on second put")
+    void testLRUCacheCapacityOne() {
+        Main main = new Main();
+        Main.LRUCache cache = main.new LRUCache(1);
+
+        cache.put(1, 1);
+        cache.put(2, 2);                 // evicts key 1
+        assertEquals(-1, cache.get(1));  // key 1 was evicted
+        assertEquals(2, cache.get(2));   // key 2 exists
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LRU Cache: updating existing key overwrites value")
+    void testLRUCacheUpdateExisting() {
+        Main main = new Main();
+        Main.LRUCache cache = main.new LRUCache(2);
+
+        cache.put(1, 1);
+        cache.put(1, 2);                 // update value for key 1
+        assertEquals(2, cache.get(1));   // returns updated value
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("LRU Cache: get on non-existent key returns -1")
+    void testLRUCacheGetNonExistent() {
+        Main main = new Main();
+        Main.LRUCache cache = main.new LRUCache(2);
+
+        assertEquals(-1, cache.get(99)); // key never inserted
+    }
+
+    // =========================================================================
+    // SECTION 6: Trapping Rain Water unit tests
+    // Validates: Requirements 2.1, 2.2
+    // =========================================================================
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Trap: classic example [0,1,0,2,1,0,1,3,2,1,2,1] returns 6")
+    void testTrapClassicExample() {
+        int[] height = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+        assertEquals(6, Main.trap(height));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Trap: null input returns 0")
+    void testTrapNullInput() {
+        assertEquals(0, Main.trap(null));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Trap: empty array returns 0")
+    void testTrapEmptyArray() {
+        assertEquals(0, Main.trap(new int[]{}));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Trap: two elements [1,2] returns 0")
+    void testTrapTwoElements() {
+        assertEquals(0, Main.trap(new int[]{1, 2}));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("Trap: flat surface [3,3,3,3] returns 0")
+    void testTrapFlat() {
+        assertEquals(0, Main.trap(new int[]{3, 3, 3, 3}));
+    }
+
+    // =========================================================================
+    // SECTION 7: Merge K Sorted Lists unit tests
+    // Validates: Requirements 3.1, 3.3, 3.4
+    // =========================================================================
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("MergeKLists: [[1,4,5],[1,3,4],[2,6]] returns [1,1,2,3,4,4,5,6]")
+    void testMergeKListsClassicExample() {
+        ListNode l1 = buildList(new int[]{1, 4, 5});
+        ListNode l2 = buildList(new int[]{1, 3, 4});
+        ListNode l3 = buildList(new int[]{2, 6});
+
+        ListNode result = Main.mergeKLists(new ListNode[]{l1, l2, l3});
+
+        int[] expected = {1, 1, 2, 3, 4, 4, 5, 6};
+        assertListEquals(expected, result);
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("MergeKLists: null input returns null")
+    void testMergeKListsNull() {
+        assertNull(Main.mergeKLists(null));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("MergeKLists: empty array returns null")
+    void testMergeKListsEmpty() {
+        assertNull(Main.mergeKLists(new ListNode[]{}));
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("MergeKLists: single list [[1,2,3]] returns [1,2,3]")
+    void testMergeKListsSingleList() {
+        ListNode l1 = buildList(new int[]{1, 2, 3});
+
+        ListNode result = Main.mergeKLists(new ListNode[]{l1});
+
+        int[] expected = {1, 2, 3};
+        assertListEquals(expected, result);
+    }
+
+    @Test
+    @Tag("additional-amazon-algorithms")
+    @DisplayName("MergeKLists: [null, [1,2], null] returns [1,2]")
+    void testMergeKListsWithNullLists() {
+        ListNode l2 = buildList(new int[]{1, 2});
+
+        ListNode result = Main.mergeKLists(new ListNode[]{null, l2, null});
+
+        int[] expected = {1, 2};
+        assertListEquals(expected, result);
+    }
+
+    // =========================================================================
+    // Helper methods for Merge K Sorted Lists tests
+    // =========================================================================
+
+    private ListNode buildList(int[] values) {
+        if (values == null || values.length == 0) return null;
+        ListNode head = new ListNode(values[0]);
+        ListNode current = head;
+        for (int i = 1; i < values.length; i++) {
+            current.next = new ListNode(values[i]);
+            current = current.next;
+        }
+        return head;
+    }
+
+    private void assertListEquals(int[] expected, ListNode head) {
+        ListNode current = head;
+        for (int i = 0; i < expected.length; i++) {
+            assertNotNull(current, "List ended early at index " + i);
+            assertEquals(expected[i], current.val, "Mismatch at index " + i);
+            current = current.next;
+        }
+        assertNull(current, "List has extra elements beyond expected length");
     }
 }
