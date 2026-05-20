@@ -109,9 +109,10 @@ while left < right:
 | Max Sum Subarray of Size K | — | Fixed window, slide and track max |
 | Min Size Subarray Sum | #209 | Variable window, shrink when sum >= target |
 | Longest Substring Without Repeating | #3 | Variable window + HashSet for uniqueness |
+| Minimum Window Substring | #76 | Variable window + two HashMaps, shrink when valid |
 | Sliding Window Maximum | #239 | Monotonic deque for O(1) max lookup |
 
-**Amazon frequency:** Very High. Especially #3 and #209.
+**Amazon frequency:** Very High. Especially #3, #76, and #209.
 
 ---
 
@@ -154,10 +155,11 @@ while left < right:
 | Problem | LeetCode | Key Insight |
 |---|---|---|
 | Top K Frequent Elements | #347 | Count freq + min-heap of size k |
+| Kth Largest Element | #215 | Min-heap of size k OR Quickselect O(n) avg |
 | Meeting Rooms II | #253 | Min-heap of end times = active rooms |
 | Merge K Sorted Lists | #23 | Can also use min-heap of k list heads |
 
-**Amazon frequency:** Very High. Meeting Rooms II maps directly to Amazon logistics.
+**Amazon frequency:** Very High. Meeting Rooms II and Kth Largest map directly to Amazon systems.
 
 ---
 
@@ -201,8 +203,9 @@ while left <= right:
 | Problem | LeetCode | Key Insight |
 |---|---|---|
 | Binary Search | #704 | Classic template |
+| Search in Rotated Sorted Array | #33 | Identify sorted half, check if target is in range |
 
-**Amazon frequency:** High. Often combined with rotated arrays (#33) or search conditions.
+**Amazon frequency:** High. Rotated array (#33) is a top Amazon pick — tests true understanding.
 
 ---
 
@@ -349,17 +352,17 @@ Based on frequency data from LeetCode discuss, Blind, and interview reports:
 | 2 | LRU Cache (#146) | Design | Core to caching systems at scale |
 | 3 | Two Sum (#1) | HashMap | Warm-up, tests basic problem solving |
 | 4 | Meeting Rooms II (#253) | Intervals + Heap | Scheduling = Amazon's business |
-| 5 | Merge Intervals (#56) | Sort + Greedy | Calendar/logistics scheduling |
-| 6 | Word Ladder (#127) | BFS | Shortest transformation path |
+| 5 | Search in Rotated Sorted Array (#33) | Modified Binary Search | Tests deep understanding beyond templates |
+| 6 | Minimum Window Substring (#76) | Sliding Window + HashMap | Hardest sliding window, proves pattern mastery |
 | 7 | Longest Substring Without Repeating (#3) | Sliding Window | String processing at scale |
-| 8 | Top K Frequent Elements (#347) | Heap | Data analytics, recommendations |
-| 9 | Coin Change (#322) | DP | Optimization problems |
-| 10 | Trapping Rain Water (#42) | Two Pointers | Tests algorithmic thinking |
-| 11 | Product of Array Except Self (#238) | Prefix/Suffix | Tests clever O(n) thinking |
-| 12 | Group Anagrams (#49) | HashMap | String grouping/categorization |
-| 13 | Word Search (#79) | Backtracking | Grid exploration |
-| 14 | Serialize/Deserialize Tree (#297) | Tree DFS | Data serialization (APIs, storage) |
-| 15 | Design Add/Search Words (#211) | Trie | Search/autocomplete features |
+| 8 | Kth Largest Element (#215) | Quickselect / Heap | Streaming analytics, partial sorting |
+| 9 | Top K Frequent Elements (#347) | Heap | Data analytics, recommendations |
+| 10 | Coin Change (#322) | DP | Optimization problems |
+| 11 | Trapping Rain Water (#42) | Two Pointers | Tests algorithmic thinking |
+| 12 | Product of Array Except Self (#238) | Prefix/Suffix | Tests clever O(n) thinking |
+| 13 | Group Anagrams (#49) | HashMap | String grouping/categorization |
+| 14 | Word Search (#79) | Backtracking | Grid exploration |
+| 15 | Serialize/Deserialize Tree (#297) | Tree DFS | Data serialization (APIs, storage) |
 
 ---
 
