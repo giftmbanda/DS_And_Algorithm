@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="MainPropertyTest" time="0.149" tests="14" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="26"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/gift.banda/Desktop/DS_And_Algorithm/target/test-classes:/Users/gift.banda/Desktop/DS_And_Algorithm/target/classes:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/Users/gift.banda/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/gift.banda/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik/1.8.2/jqwik-1.8.2.jar:/Users/gift.banda/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-api/1.8.2/jqwik-api-1.8.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-web/1.8.2/jqwik-web-1.8.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-time/1.8.2/jqwik-time-1.8.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-engine/1.8.2/jqwik-engine-1.8.2.jar:/Users/gift.banda/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:"/>
+    <property name="java.vm.vendor" value="Homebrew"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="user.timezone" value="Africa/Johannesburg"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="26"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk/26.0.1/libexec/openjdk.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/gift.banda/Desktop/DS_And_Algorithm/target/surefire/surefirebooter-20260520144012968_3.jar /Users/gift.banda/Desktop/DS_And_Algorithm/target/surefire 2026-05-20T14-40-12_930-jvmRun1 surefire-20260520144012968_1tmp surefire_0-20260520144012968_2tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/gift.banda/Desktop/DS_And_Algorithm/target/test-classes:/Users/gift.banda/Desktop/DS_And_Algorithm/target/classes:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/Users/gift.banda/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/gift.banda/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik/1.8.2/jqwik-1.8.2.jar:/Users/gift.banda/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-api/1.8.2/jqwik-api-1.8.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-web/1.8.2/jqwik-web-1.8.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-time/1.8.2/jqwik-time-1.8.2.jar:/Users/gift.banda/.m2/repository/net/jqwik/jqwik-engine/1.8.2/jqwik-engine-1.8.2.jar:/Users/gift.banda/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.jar:/Users/gift.banda/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/gift.banda"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="/opt/homebrew/Cellar/openjdk/26.0.1/libexec/openjdk.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/gift.banda/Desktop/DS_And_Algorithm"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/gift.banda/Desktop/DS_And_Algorithm/target/surefire/surefirebooter-20260520144012968_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="26.0.1"/>
+    <property name="user.name" value="gift.banda"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="26.4.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Homebrew"/>
+    <property name="localRepository" value="/Users/gift.banda/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/9v/jm1zj64d0r9c45z6525zkvq80000gp/T/"/>
+    <property name="java.version" value="26.0.1"/>
+    <property name="user.dir" value="/Users/gift.banda/Desktop/DS_And_Algorithm"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/gift.banda/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Homebrew"/>
+    <property name="java.vm.version" value="26.0.1"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.class.version" value="70.0"/>
+  </properties>
+  <testcase name="dfsVisitsAllReachableNodesExactlyOnce" classname="MainPropertyTest" time="0.06">
+    <system-out><![CDATA[0
+1
+2
+0
+1
+2
+3
+4
+5
+0
+1
+4
+3
+2
+5
+0
+1
+2
+7
+4
+3
+5
+6
+8
+9
+0
+1
+6
+2
+3
+4
+5
+8
+7
+0
+1
+2
+3
+4
+5
+6
+0
+1
+2
+3
+0
+1
+3
+4
+2
+0
+1
+0
+1
+5
+4
+8
+7
+3
+6
+2
+0
+1
+2
+3
+4
+0
+1
+2
+3
+0
+1
+3
+4
+2
+5
+0
+1
+2
+4
+5
+6
+3
+0
+1
+2
+0
+1
+2
+3
+4
+0
+1
+2
+0
+1
+2
+3
+4
+5
+0
+1
+3
+4
+2
+0
+1
+2
+4
+5
+3
+0
+1
+2
+3
+4
+5
+0
+1
+2
+0
+1
+3
+4
+5
+8
+7
+2
+9
+6
+0
+1
+3
+5
+2
+4
+6
+0
+1
+2
+3
+0
+1
+2
+0
+1
+3
+5
+4
+2
+0
+1
+2
+4
+9
+6
+7
+8
+5
+3
+0
+1
+2
+5
+3
+4
+6
+0
+1
+2
+5
+7
+4
+6
+3
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+1
+3
+2
+0
+1
+2
+5
+7
+8
+3
+4
+6
+0
+1
+2
+3
+4
+5
+0
+1
+3
+7
+4
+8
+6
+9
+2
+5
+0
+1
+7
+4
+3
+2
+5
+6
+8
+0
+1
+3
+2
+0
+1
+0
+1
+4
+5
+2
+3
+0
+1
+2
+0
+1
+4
+5
+2
+3
+7
+8
+9
+6
+0
+1
+2
+5
+3
+4
+0
+1
+2
+0
+1
+2
+3
+0
+1
+2
+3
+4
+5
+0
+1
+2
+3
+4
+5
+6
+0
+1
+2
+0
+1
+5
+3
+2
+4
+0
+1
+2
+5
+3
+4
+0
+1
+2
+3
+4
+0
+1
+5
+6
+3
+2
+4
+7
+9
+8
+0
+1
+4
+7
+2
+5
+3
+6
+0
+1
+3
+4
+5
+2
+0
+1
+2
+3
+0
+1
+2
+7
+5
+3
+6
+8
+4
+0
+1
+2
+3
+5
+4
+6
+0
+1
+7
+3
+2
+4
+5
+6
+0
+1
+2
+3
+4
+0
+1
+2
+3
+4
+5
+6
+0
+1
+2
+4
+5
+7
+3
+6
+0
+1
+0
+1
+3
+5
+7
+2
+4
+6
+0
+1
+2
+4
+5
+3
+6
+0
+1
+3
+5
+4
+6
+2
+0
+1
+2
+3
+0
+1
+2
+3
+0
+1
+3
+5
+4
+6
+2
+0
+1
+3
+2
+0
+1
+2
+3
+0
+1
+3
+4
+7
+5
+6
+8
+2
+0
+1
+2
+5
+3
+4
+6
+0
+1
+0
+1
+6
+4
+3
+5
+7
+2
+0
+1
+2
+3
+0
+1
+2
+3
+4
+7
+6
+8
+5
+9
+0
+1
+2
+4
+5
+3
+6
+0
+1
+0
+1
+6
+3
+4
+5
+2
+0
+1
+3
+4
+8
+5
+6
+2
+7
+0
+1
+2
+3
+5
+6
+7
+4
+0
+1
+8
+3
+5
+4
+2
+6
+7
+0
+1
+2
+3
+4
+5
+6
+0
+1
+2
+4
+3
+0
+1
+0
+1
+2
+3
+4
+5
+0
+1
+3
+4
+2
+6
+5
+0
+1
+8
+5
+4
+7
+2
+6
+3
+0
+1
+2
+0
+1
+5
+3
+2
+4
+0
+1
+2
+4
+6
+3
+5
+0
+1
+2
+4
+6
+8
+5
+7
+9
+3
+0
+1
+2
+0
+1
+3
+4
+7
+8
+6
+2
+5
+0
+1
+0
+1
+2
+4
+6
+5
+3
+0
+1
+3
+8
+7
+4
+5
+6
+2
+0
+1
+2
+3
+0
+1
+2
+3
+4
+5
+6
+0
+1
+2
+3
+4
+5
+6
+8
+7
+0
+1
+2
+3
+4
+timestamp = 2026-05-20T14:40:13.652478, [interview-prep-algorithms, Property-1-DFS-visits-all-reachable-nodes-exactly-once] MainPropertyTest:dfsVisitsAllReachableNodesExactlyOnce = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = -6067463314090895785   | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="topKFrequentElementsCorrectness" classname="MainPropertyTest" time="0.007">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.660111, [interview-prep-algorithms, Property-8-Top-K-Frequent-Elements-correctness] MainPropertyTest:topKFrequentElementsCorrectness = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = -7412407747601559640   | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="reverseLinkedListRoundTrip" classname="MainPropertyTest" time="0.011">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.670961, [interview-prep-algorithms, Property-6-Reverse-Linked-List-round-trip] MainPropertyTest:reverseLinkedListRoundTrip = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 10         | # of all combined edge cases
+edge-cases#tried = 7          | # of edge cases tried in current run
+seed = 399036407849166777     | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="mergeSortProducesSortedPermutation" classname="MainPropertyTest" time="0.006">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.677490, [interview-prep-algorithms, Property-4-Merge-Sort-produces-a-sorted-permutation] MainPropertyTest:mergeSortProducesSortedPermutation = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 10         | # of all combined edge cases
+edge-cases#tried = 9          | # of edge cases tried in current run
+seed = 1727659875556636450    | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="rotateArrayRoundTrip" classname="MainPropertyTest" time="0.02">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.697149, [interview-prep-algorithms, Property-14-Rotate-Array-round-trip] MainPropertyTest:rotateArrayRoundTrip = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 100        | # of all combined edge cases
+edge-cases#tried = 19         | # of edge cases tried in current run
+seed = 5342948882759686028    | random seed to reproduce generated values
+
+
+]]></system-out>
+    <system-err><![CDATA[May 20, 2026 2:40:13 PM net.jqwik.engine.properties.RandomizedShrinkablesGenerator logEdgeCasesOutnumberTriesIfApplicable
+INFO: Edge case generation exceeds number of tries. Stopped after 100 generated cases.
+]]></system-err>
+  </testcase>
+  <testcase name="coinChangeMatchesReference" classname="MainPropertyTest" time="0.003">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.700484, [interview-prep-algorithms, Property-10-Coin-Change-matches-reference-solution] MainPropertyTest:coinChangeMatchesReference = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = -3706625172288931183   | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="maxSubArrayMatchesBruteForce" classname="MainPropertyTest" time="0.003">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.703603, [interview-prep-algorithms, Property-3-Maximum-Subarray-matches-brute-force] MainPropertyTest:maxSubArrayMatchesBruteForce = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 9          | # of all combined edge cases
+edge-cases#tried = 7          | # of edge cases tried in current run
+seed = 7937341518135822906    | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="numIslandsMatchesReferenceBFS" classname="MainPropertyTest" time="0.006">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.709469, [interview-prep-algorithms, Property-2-Number-of-Islands-correctness] MainPropertyTest:numIslandsMatchesReferenceBFS = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 2677504246207428894    | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="productExceptSelfInvariant" classname="MainPropertyTest" time="0.002">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.711868, [interview-prep-algorithms, Property-5-Product-Except-Self-invariant] MainPropertyTest:productExceptSelfInvariant = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 3869921819903274000    | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="maxAreaMatchesBruteForce" classname="MainPropertyTest" time="0.002">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.714107, [interview-prep-algorithms, Property-12-Container-With-Most-Water-matches-brute-force] MainPropertyTest:maxAreaMatchesBruteForce = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 3305999531559152059    | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="groupAnagramsCorrectness" classname="MainPropertyTest" time="0.009">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.723767, [interview-prep-algorithms, Property-9-Group-Anagrams-correctness] MainPropertyTest:groupAnagramsCorrectness = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = -7816399854153489891   | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="climbStairsEqualsFibonacci" classname="MainPropertyTest" time="0.007">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.731171, [interview-prep-algorithms, Property-11-Climbing-Stairs-equals-Fibonacci] MainPropertyTest:climbStairsEqualsFibonacci = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = EXHAUSTIVE       | parameters are exhaustively generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = -827766289945807067    | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="wordSearchFindsPlantedWord" classname="MainPropertyTest" time="0.002">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.733751, [interview-prep-algorithms, Property-13-Word-Search-planted-word-detection] MainPropertyTest:wordSearchFindsPlantedWord = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = -5922537495312885839   | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="levelOrderGroupsNodesByDepth" classname="MainPropertyTest" time="0.006">
+    <system-out><![CDATA[timestamp = 2026-05-20T14:40:13.739717, [interview-prep-algorithms, Property-7-Level-Order-Traversal-groups-nodes-by-depth] MainPropertyTest:levelOrderGroupsNodesByDepth = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 1          | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = 8253944872170126384    | random seed to reproduce generated values
+
+
+]]></system-out>
+  </testcase>
+</testsuite>

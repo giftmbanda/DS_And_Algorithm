@@ -8,7 +8,8 @@ class ListNode {
 
 class TreeNode {
     int val;
-    TreeNode left, right;
+    TreeNode left;
+    TreeNode right;
     TreeNode(int val) { this.val = val; }
 }
 
@@ -41,7 +42,7 @@ public class Main {
     public static List<List<Integer>> threeSum(int[] arr) {
         List<List<Integer>> result = new ArrayList<>();
 
-        for (int i = 0; i < arr.length - 2; i++) {
+        for (int i = 0; i < arr.length - 2; i = i + 1) {
 
             if (i > 0 && arr[i] == arr[i - 1]) continue;
 
@@ -55,16 +56,20 @@ public class Main {
                 if (sum == 0) {
                     result.add(Arrays.asList(arr[i], arr[left], arr[right]));
 
-                    while (left < right && arr[left] == arr[left + 1]) left++;
-                    while (left < right && arr[right] == arr[right - 1]) right--;
+                    while (left < right && arr[left] == arr[left + 1]) {
+                        left = left + 1;
+                    }
+                    while (left < right && arr[right] == arr[right - 1]) {
+                        right = right - 1;
+                    }
 
-                    left++;
-                    right--;
+                    left = left + 1;
+                    right = right - 1;
 
                 } else if (sum < 0) {
-                    left++;
+                    left = left + 1;
                 } else {
-                    right--;
+                    right = right - 1;
                 }
             }
         }
@@ -89,15 +94,15 @@ public class Main {
      * TIME COMPLEXITY: O(n)
      * SPACE COMPLEXITY: O(n)
      */
-    public static long factorial(int n, Map<Integer, Long> memo) {
-        if (n <= 1) return 1;
+    public static long factorial(int number, Map<Integer, Long> memo) {
+        if (number <= 1) return 1;
 
-        if (memo.containsKey(n)) return memo.get(n);
+        if (memo.containsKey(number)) return memo.get(number);
 
-        long res = n * factorial(n - 1, memo);
-        memo.put(n, res);
+        long result = number * factorial(number - 1, memo);
+        memo.put(number, result);
 
-        return res;
+        return result;
     }
 
     /**
@@ -122,10 +127,10 @@ public class Main {
 
         if (memo.containsKey(num)) return memo.get(num);
 
-        int res = fibonacci(num - 1, memo) + fibonacci(num - 2, memo);
-        memo.put(num, res);
+        int result = fibonacci(num - 1, memo) + fibonacci(num - 2, memo);
+        memo.put(num, result);
 
-        return res;
+        return result;
     }
 
     /**
@@ -155,7 +160,9 @@ public class Main {
         }
 
         for (int key : map.keySet()) {
-            if (map.get(key) == 1) sum += key;
+            if (map.get(key) == 1) {
+                sum = sum + key;
+            }
         }
 
         return sum;
@@ -187,9 +194,10 @@ public class Main {
 
         int j = 1;
 
-        for (int i = 1; i < arr.length; i++) {
+        for (int i = 1; i < arr.length; i = i + 1) {
             if (arr[i] != arr[i - 1]) {
-                arr[j++] = arr[i];
+                arr[j] = arr[i];
+                j = j + 1;
             }
         }
 
@@ -252,9 +260,10 @@ public class Main {
 
         int j = 1;
 
-        for (int i = 1; i < arr.length; i++) {
+        for (int i = 1; i < arr.length; i = i + 1) {
             if (arr[i] != arr[i - 1]) {
-                arr[j++] = arr[i];
+                arr[j] = arr[i];
+                j = j + 1;
             }
         }
 
@@ -282,13 +291,13 @@ public class Main {
 
         if (str1.length() != str2.length()) return false;
 
-        char[] a = str1.toCharArray();
-        char[] b = str2.toCharArray();
+        char[] sortedChars1 = str1.toCharArray();
+        char[] sortedChars2 = str2.toCharArray();
 
-        Arrays.sort(a);
-        Arrays.sort(b);
+        Arrays.sort(sortedChars1);
+        Arrays.sort(sortedChars2);
 
-        return Arrays.equals(a, b);
+        return Arrays.equals(sortedChars1, sortedChars2);
     }
 
     /**
@@ -345,18 +354,28 @@ public class Main {
 
         List<Integer> result = new ArrayList<>();
 
-        int i = 0, j = 0;
+        int i = 0;
+        int j = 0;
 
         while (i < l1.size() && j < l2.size()) {
             if (l1.get(i) <= l2.get(j)) {
-                result.add(l1.get(i++));
+                result.add(l1.get(i));
+                i = i + 1;
             } else {
-                result.add(l2.get(j++));
+                result.add(l2.get(j));
+                j = j + 1;
             }
         }
 
-        while (i < l1.size()) result.add(l1.get(i++));
-        while (j < l2.size()) result.add(l2.get(j++));
+        while (i < l1.size()) {
+            result.add(l1.get(i));
+            i = i + 1;
+        }
+
+        while (j < l2.size()) {
+            result.add(l2.get(j));
+            j = j + 1;
+        }
 
         return result;
     }
@@ -380,14 +399,18 @@ public class Main {
      */
     public static int[] twoSum(int[] arr, int target) {
 
-        int left = 0, right = arr.length - 1;
+        int left = 0;
+        int right = arr.length - 1;
 
         while (left < right) {
             int sum = arr[left] + arr[right];
 
             if (sum == target) return new int[]{left, right};
-            if (sum < target) left++;
-            else right--;
+            if (sum < target) {
+                left = left + 1;
+            } else {
+                right = right - 1;
+            }
         }
 
         return new int[]{};
@@ -414,7 +437,7 @@ public class Main {
 
         Map<Integer, Integer> map = new HashMap<>();
 
-        for (int i = 0; i < arr.length; i++) {
+        for (int i = 0; i < arr.length; i = i + 1) {
             int complement = target - arr[i];
 
             if (map.containsKey(complement)) {
@@ -446,17 +469,20 @@ public class Main {
      */
     public static int[] sortedSquares(int[] arr) {
 
-        int left = 0, right = arr.length - 1;
+        int left = 0;
+        int right = arr.length - 1;
         int[] result = new int[arr.length];
         int index = arr.length - 1;
 
         while (left <= right) {
             if (Math.abs(arr[left]) > Math.abs(arr[right])) {
-                result[index--] = arr[left] * arr[left];
-                left++;
+                result[index] = arr[left] * arr[left];
+                index = index - 1;
+                left = left + 1;
             } else {
-                result[index--] = arr[right] * arr[right];
-                right--;
+                result[index] = arr[right] * arr[right];
+                index = index - 1;
+                right = right - 1;
             }
         }
 
@@ -480,24 +506,39 @@ public class Main {
      * TIME COMPLEXITY: O(n + m)
      * SPACE COMPLEXITY: O(n + m)
      */
-    public static int[] mergeSortedArrays(int[] a, int[] b) {
+    public static int[] mergeSortedArrays(int[] firstArray, int[] secondArray) {
 
-        int[] res = new int[a.length + b.length];
+        int[] merged = new int[firstArray.length + secondArray.length];
 
-        int i = 0, j = 0, k = 0;
+        int i = 0;
+        int j = 0;
+        int k = 0;
 
-        while (i < a.length && j < b.length) {
-            if (a[i] <= b[j]) {
-                res[k++] = a[i++];
+        while (i < firstArray.length && j < secondArray.length) {
+            if (firstArray[i] <= secondArray[j]) {
+                merged[k] = firstArray[i];
+                k = k + 1;
+                i = i + 1;
             } else {
-                res[k++] = b[j++];
+                merged[k] = secondArray[j];
+                k = k + 1;
+                j = j + 1;
             }
         }
 
-        while (i < a.length) res[k++] = a[i++];
-        while (j < b.length) res[k++] = b[j++];
+        while (i < firstArray.length) {
+            merged[k] = firstArray[i];
+            k = k + 1;
+            i = i + 1;
+        }
 
-        return res;
+        while (j < secondArray.length) {
+            merged[k] = secondArray[j];
+            k = k + 1;
+            j = j + 1;
+        }
+
+        return merged;
     }
 
     /**
@@ -521,16 +562,19 @@ public class Main {
 
         Set<Character> set = new HashSet<>();
 
-        int left = 0, right = 0, max = 0;
+        int left = 0;
+        int right = 0;
+        int max = 0;
 
         while (right < str.length()) {
 
             if (!set.contains(str.charAt(right))) {
                 set.add(str.charAt(right));
                 max = Math.max(max, set.size());
-                right++;
+                right = right + 1;
             } else {
-                set.remove(str.charAt(left++));
+                set.remove(str.charAt(left));
+                left = left + 1;
             }
         }
 
@@ -558,12 +602,15 @@ public class Main {
 
         char[] arr = str.toCharArray();
 
-        int left = 0, right = arr.length - 1;
+        int left = 0;
+        int right = arr.length - 1;
 
         while (left < right) {
             char temp = arr[left];
-            arr[left++] = arr[right];
-            arr[right--] = temp;
+            arr[left] = arr[right];
+            arr[right] = temp;
+            left = left + 1;
+            right = right - 1;
         }
 
         return new String(arr);
@@ -580,25 +627,25 @@ public class Main {
      * Avoids recomputation for each subarray.
      *
      * EXAMPLE:
-     * Input: [2,1,5,1,3,2], k=3
+     * Input: [2,1,5,1,3,2], windowSize=3
      * Output: 9
      *
      * TIME COMPLEXITY: O(n)
      * SPACE COMPLEXITY: O(1)
      */
-    public static int maxSumSubarray(int[] arr, int k) {
+    public static int maxSumSubarray(int[] arr, int windowSize) {
 
         int windowSum = 0;
         int maxSum = 0;
 
-        for (int i = 0; i < k; i++) {
-            windowSum += arr[i];
+        for (int i = 0; i < windowSize; i = i + 1) {
+            windowSum = windowSum + arr[i];
         }
 
         maxSum = windowSum;
 
-        for (int i = k; i < arr.length; i++) {
-            windowSum += arr[i] - arr[i - k];
+        for (int i = windowSize; i < arr.length; i = i + 1) {
+            windowSum = windowSum + arr[i] - arr[i - windowSize];
             maxSum = Math.max(maxSum, windowSum);
         }
 
@@ -624,14 +671,17 @@ public class Main {
      */
     public static int minSubArrayLen(int target, int[] arr) {
 
-        int left = 0, sum = 0, minLen = Integer.MAX_VALUE;
+        int left = 0;
+        int sum = 0;
+        int minLen = Integer.MAX_VALUE;
 
-        for (int right = 0; right < arr.length; right++) {
-            sum += arr[right];
+        for (int right = 0; right < arr.length; right = right + 1) {
+            sum = sum + arr[right];
 
             while (sum >= target) {
                 minLen = Math.min(minLen, right - left + 1);
-                sum -= arr[left++];
+                sum = sum - arr[left];
+                left = left + 1;
             }
         }
 
@@ -655,11 +705,11 @@ public class Main {
      * TIME COMPLEXITY: O(n)
      * SPACE COMPLEXITY: O(n)
      */
-    public static boolean isValidParentheses(String s) {
+    public static boolean isValidParentheses(String str) {
 
         Stack<Character> stack = new Stack<>();
 
-        for (char c : s.toCharArray()) {
+        for (char c : str.toCharArray()) {
 
             if (c == '(' || c == '{' || c == '[') {
                 stack.push(c);
@@ -691,10 +741,11 @@ public class Main {
      * Min stack tracks smallest value at each state.
      *
      * EXAMPLE:
-     * push(3), push(1), push(2)
-     * getMin() -> 1
+     * Input: push(3), push(1), push(2)
+     * Output: getMin() -> 1
      *
      * TIME COMPLEXITY: O(1) per operation
+     * SPACE COMPLEXITY: O(n)
      */
     class MinStack {
 
@@ -728,7 +779,7 @@ public class Main {
 
     /**
      * PROBLEM:
-     * LINKED LIST CYCLE DETECTION (Floyd’s Tortoise and Hare)
+     * LINKED LIST CYCLE DETECTION (Floyd's Tortoise and Hare)
      *
      * IDEA:
      * Use slow and fast pointers.
@@ -791,6 +842,39 @@ public class Main {
 
     /**
      * PROBLEM:
+     * REVERSE LINKED LIST (Linked List)
+     *
+     * IDEA:
+     * Use three pointers (prev, current, next) to reverse links iteratively.
+     *
+     * WHY IT WORKS:
+     * Each node's next pointer is redirected to the previous node,
+     * effectively reversing the direction of the entire list.
+     *
+     * EXAMPLE:
+     * Input: 1->2->3->4->5
+     * Output: 5->4->3->2->1
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static ListNode reverseLinkedList(ListNode head) {
+
+        ListNode prev = null;
+        ListNode current = head;
+
+        while (current != null) {
+            ListNode next = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+        }
+
+        return prev;
+    }
+
+    /**
+     * PROBLEM:
      * BINARY SEARCH (Divide and conquer search)
      *
      * IDEA:
@@ -808,7 +892,8 @@ public class Main {
      */
     public static int binarySearch(int[] arr, int target) {
 
-        int left = 0, right = arr.length - 1;
+        int left = 0;
+        int right = arr.length - 1;
 
         while (left <= right) {
 
@@ -816,8 +901,11 @@ public class Main {
 
             if (arr[mid] == target) return mid;
 
-            if (arr[mid] < target) left = mid + 1;
-            else right = mid - 1;
+            if (arr[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
         }
 
         return -1;
@@ -834,18 +922,18 @@ public class Main {
      * First node where paths diverge is LCA.
      *
      * EXAMPLE:
-     * Input: tree, nodes p and q
+     * Input: tree, target1=5, target2=1
      * Output: LCA node
      *
      * TIME COMPLEXITY: O(n)
      * SPACE COMPLEXITY: O(h)
      */
-    public static TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
+    public static TreeNode lca(TreeNode root, TreeNode target1, TreeNode target2) {
 
-        if (root == null || root == p || root == q) return root;
+        if (root == null || root == target1 || root == target2) return root;
 
-        TreeNode left = lca(root.left, p, q);
-        TreeNode right = lca(root.right, p, q);
+        TreeNode left = lca(root.left, target1, target2);
+        TreeNode right = lca(root.right, target1, target2);
 
         if (left != null && right != null) return root;
 
@@ -892,247 +980,1035 @@ public class Main {
         }
     }
 
+    /**
+     * PROBLEM:
+     * DEPTH FIRST SEARCH (DFS)
+     *
+     * IDEA:
+     * Recursively visit each unvisited neighbor of the current node.
+     *
+     * WHY IT WORKS:
+     * Recursion naturally explores as deep as possible before backtracking,
+     * and the visited set prevents revisiting nodes.
+     *
+     * EXAMPLE:
+     * Input: graph={0:[1,2], 1:[0,3], 2:[0], 3:[1]}, start=0
+     * Output: visits 0, 1, 3, 2
+     *
+     * TIME COMPLEXITY: O(V + E)
+     * SPACE COMPLEXITY: O(V)
+     */
+    public static void dfs(Map<Integer, List<Integer>> graph, int node, Set<Integer> visited) {
+
+        visited.add(node);
+        System.out.println(node);
+
+        for (int neighbor : graph.getOrDefault(node, new ArrayList<>())) {
+
+            if (!visited.contains(neighbor)) {
+                dfs(graph, neighbor, visited);
+            }
+        }
+    }
+
+    /**
+     * PROBLEM:
+     * MAXIMUM SUBARRAY (Dynamic Programming)
+     *
+     * IDEA:
+     * Track the maximum sum ending at each position and update the global maximum.
+     *
+     * WHY IT WORKS:
+     * At each element, the best subarray either extends the previous best or starts fresh.
+     *
+     * EXAMPLE:
+     * Input: [-2,1,-3,4,-1,2,1,-5,4]
+     * Output: 6
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int maxSubArray(int[] nums) {
+
+        int currentMax = nums[0];
+        int globalMax = nums[0];
+
+        for (int i = 1; i < nums.length; i = i + 1) {
+            if (currentMax + nums[i] > nums[i]) {
+                currentMax = currentMax + nums[i];
+            } else {
+                currentMax = nums[i];
+            }
+
+            if (currentMax > globalMax) {
+                globalMax = currentMax;
+            }
+        }
+
+        return globalMax;
+    }
+
+    /**
+     * PROBLEM:
+     * MERGE SORT (Divide and Conquer)
+     *
+     * IDEA:
+     * Recursively split array in half, sort each half, then merge sorted halves.
+     *
+     * WHY IT WORKS:
+     * Dividing reduces problem size logarithmically; merging two sorted arrays is linear.
+     *
+     * EXAMPLE:
+     * Input: [5, 2, 8, 1, 9]
+     * Output: [1, 2, 5, 8, 9]
+     *
+     * TIME COMPLEXITY: O(n log n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int[] mergeSort(int[] arr) {
+
+        if (arr.length <= 1) return arr;
+
+        int mid = arr.length / 2;
+
+        int[] left = Arrays.copyOfRange(arr, 0, mid);
+        int[] right = Arrays.copyOfRange(arr, mid, arr.length);
+
+        int[] sortedLeft = mergeSort(left);
+        int[] sortedRight = mergeSort(right);
+
+        return merge(sortedLeft, sortedRight);
+    }
+
+    /**
+     * Helper method to merge two sorted arrays into one sorted array.
+     */
+    public static int[] merge(int[] left, int[] right) {
+
+        int[] result = new int[left.length + right.length];
+
+        int i = 0;
+        int j = 0;
+        int k = 0;
+
+        while (i < left.length && j < right.length) {
+            if (left[i] <= right[j]) {
+                result[k] = left[i];
+                k = k + 1;
+                i = i + 1;
+            } else {
+                result[k] = right[j];
+                k = k + 1;
+                j = j + 1;
+            }
+        }
+
+        while (i < left.length) {
+            result[k] = left[i];
+            k = k + 1;
+            i = i + 1;
+        }
+
+        while (j < right.length) {
+            result[k] = right[j];
+            k = k + 1;
+            j = j + 1;
+        }
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * TOP K FREQUENT ELEMENTS (Hashing)
+     *
+     * IDEA:
+     * Count element frequencies with a HashMap, then use a min-heap of size k
+     * to efficiently track the k most frequent elements.
+     *
+     * WHY IT WORKS:
+     * The min-heap evicts the least frequent element whenever its size exceeds k,
+     * so only the top k frequent elements remain after processing all entries.
+     *
+     * EXAMPLE:
+     * Input: nums = [1,1,1,2,2,3], k = 2
+     * Output: [1, 2]
+     *
+     * TIME COMPLEXITY: O(n log k)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int[] topKFrequent(int[] nums, int k) {
+
+        Map<Integer, Integer> frequencyMap = new HashMap<>();
+
+        for (int num : nums) {
+            frequencyMap.put(num, frequencyMap.getOrDefault(num, 0) + 1);
+        }
+
+        PriorityQueue<Map.Entry<Integer, Integer>> minHeap = new PriorityQueue<>(
+            (a, b) -> a.getValue() - b.getValue()
+        );
+
+        for (Map.Entry<Integer, Integer> entry : frequencyMap.entrySet()) {
+            minHeap.offer(entry);
+
+            if (minHeap.size() > k) {
+                minHeap.poll();
+            }
+        }
+
+        int[] result = new int[k];
+        int i = 0;
+
+        while (!minHeap.isEmpty()) {
+            result[i] = minHeap.poll().getKey();
+            i = i + 1;
+        }
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * CONTAINER WITH MOST WATER (Two Pointers)
+     *
+     * IDEA:
+     * Use two pointers from both ends, move the shorter line inward.
+     *
+     * WHY IT WORKS:
+     * Moving the shorter line inward is the only way to potentially find
+     * a larger area, since width decreases and only a taller line can compensate.
+     *
+     * EXAMPLE:
+     * Input: [1,8,6,2,5,4,8,3,7]
+     * Output: 49
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int maxArea(int[] height) {
+
+        int left = 0;
+        int right = height.length - 1;
+        int maxWater = 0;
+
+        while (left < right) {
+
+            int width = right - left;
+            int currentHeight = Math.min(height[left], height[right]);
+            int area = width * currentHeight;
+
+            maxWater = Math.max(maxWater, area);
+
+            if (height[left] < height[right]) {
+                left = left + 1;
+            } else {
+                right = right - 1;
+            }
+        }
+
+        return maxWater;
+    }
+
+    /**
+     * PROBLEM:
+     * NUMBER OF ISLANDS (DFS)
+     *
+     * IDEA:
+     * Iterate through the grid; when a '1' is found, increment count and sink the entire island using DFS.
+     *
+     * WHY IT WORKS:
+     * DFS marks all connected land cells as visited ('0'), so each island is counted exactly once.
+     *
+     * EXAMPLE:
+     * Input: [["1","1","0","0","0"],["1","1","0","0","0"],["0","0","1","0","0"],["0","0","0","1","1"]]
+     * Output: 3
+     *
+     * TIME COMPLEXITY: O(m * n)
+     * SPACE COMPLEXITY: O(m * n)
+     */
+    public static int numIslands(char[][] grid) {
+
+        if (grid == null || grid.length == 0) return 0;
+
+        int count = 0;
+
+        for (int row = 0; row < grid.length; row = row + 1) {
+            for (int col = 0; col < grid[0].length; col = col + 1) {
+                if (grid[row][col] == '1') {
+                    count = count + 1;
+                    dfsIsland(grid, row, col);
+                }
+            }
+        }
+
+        return count;
+    }
+
+    /**
+     * Helper method to sink all connected land cells starting from (row, col).
+     */
+    public static void dfsIsland(char[][] grid, int row, int col) {
+
+        if (row < 0 || row >= grid.length || col < 0 || col >= grid[0].length) return;
+
+        if (grid[row][col] == '0') return;
+
+        grid[row][col] = '0';
+
+        dfsIsland(grid, row - 1, col);
+        dfsIsland(grid, row + 1, col);
+        dfsIsland(grid, row, col - 1);
+        dfsIsland(grid, row, col + 1);
+    }
+
+    /**
+     * PROBLEM:
+     * COIN CHANGE (Dynamic Programming)
+     *
+     * IDEA:
+     * Build up minimum coins needed for each amount from 0 to target using bottom-up DP.
+     *
+     * WHY IT WORKS:
+     * For each amount, the optimal solution uses one coin plus the optimal solution
+     * for the remaining amount. By solving smaller subproblems first, we guarantee
+     * each dp[i] holds the true minimum.
+     *
+     * EXAMPLE:
+     * Input: coins = [1, 5, 10], amount = 12
+     * Output: 3
+     *
+     * TIME COMPLEXITY: O(amount * n)
+     * SPACE COMPLEXITY: O(amount)
+     */
+    public static int coinChange(int[] coins, int amount) {
+
+        int[] dp = new int[amount + 1];
+
+        Arrays.fill(dp, amount + 1);
+        dp[0] = 0;
+
+        for (int i = 1; i <= amount; i = i + 1) {
+            for (int coin : coins) {
+                if (coin <= i) {
+                    if (dp[i - coin] + 1 < dp[i]) {
+                        dp[i] = dp[i - coin] + 1;
+                    }
+                }
+            }
+        }
+
+        if (dp[amount] > amount) {
+            return -1;
+        }
+
+        return dp[amount];
+    }
+
+    /**
+     * PROBLEM:
+     * CLIMBING STAIRS (Dynamic Programming)
+     *
+     * IDEA:
+     * Use bottom-up DP to count the number of distinct ways to reach step n,
+     * where each step you can climb 1 or 2 stairs.
+     *
+     * WHY IT WORKS:
+     * The number of ways to reach step i equals the sum of ways to reach step i-1
+     * and step i-2, since you can arrive from either. This is the Fibonacci recurrence.
+     *
+     * EXAMPLE:
+     * Input: n = 5
+     * Output: 8
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int climbStairs(int n) {
+
+        if (n <= 2) return n;
+
+        int prev2 = 1;
+        int prev1 = 2;
+
+        for (int i = 3; i <= n; i = i + 1) {
+            int current = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = current;
+        }
+
+        return prev1;
+    }
+
+    /**
+     * PROBLEM:
+     * PRODUCT EXCEPT SELF (Two Pointers)
+     *
+     * IDEA:
+     * Build left products and right products in two passes, then multiply them.
+     *
+     * WHY IT WORKS:
+     * The product of all elements except index i equals the product of all elements
+     * to the left of i multiplied by the product of all elements to the right of i.
+     *
+     * EXAMPLE:
+     * Input: [1, 2, 3, 4]
+     * Output: [24, 12, 8, 6]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static int[] productExceptSelf(int[] nums) {
+
+        int length = nums.length;
+        int[] result = new int[length];
+        int[] leftProducts = new int[length];
+        int[] rightProducts = new int[length];
+
+        leftProducts[0] = 1;
+
+        for (int i = 1; i < length; i = i + 1) {
+            leftProducts[i] = leftProducts[i - 1] * nums[i - 1];
+        }
+
+        rightProducts[length - 1] = 1;
+
+        for (int i = length - 2; i >= 0; i = i - 1) {
+            rightProducts[i] = rightProducts[i + 1] * nums[i + 1];
+        }
+
+        for (int i = 0; i < length; i = i + 1) {
+            result[i] = leftProducts[i] * rightProducts[i];
+        }
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * ROTATE ARRAY (Two Pointers)
+     *
+     * IDEA:
+     * Reverse the entire array, then reverse the first k elements, then reverse the rest.
+     *
+     * WHY IT WORKS:
+     * Three reversals rearrange elements so that the last k elements move to the front,
+     * achieving a right rotation without extra space.
+     *
+     * EXAMPLE:
+     * Input: nums = [1,2,3,4,5,6,7], k = 3
+     * Output: [5,6,7,1,2,3,4]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static void rotateArray(int[] nums, int k) {
+
+        int n = nums.length;
+        k = k % n;
+
+        reverseSection(nums, 0, n - 1);
+        reverseSection(nums, 0, k - 1);
+        reverseSection(nums, k, n - 1);
+    }
+
+    /**
+     * Helper method to reverse a subarray in-place from start to end (inclusive).
+     */
+    public static void reverseSection(int[] nums, int start, int end) {
+
+        while (start < end) {
+            int temp = nums[start];
+            nums[start] = nums[end];
+            nums[end] = temp;
+            start = start + 1;
+            end = end - 1;
+        }
+    }
+
+    /**
+     * PROBLEM:
+     * BINARY TREE LEVEL ORDER TRAVERSAL (BFS)
+     *
+     * IDEA:
+     * Use a queue to process nodes level by level, collecting each level's values into a sublist.
+     *
+     * WHY IT WORKS:
+     * BFS with a queue naturally visits nodes in level order. By tracking the number of nodes
+     * at each level (queue size at the start of each iteration), we can group nodes by depth.
+     *
+     * EXAMPLE:
+     * Input: [3,9,20,null,null,15,7]
+     * Output: [[3],[9,20],[15,7]]
+     *
+     * TIME COMPLEXITY: O(n)
+     * SPACE COMPLEXITY: O(n)
+     */
+    public static List<List<Integer>> levelOrder(TreeNode root) {
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        if (root == null) return result;
+
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+
+            int levelSize = queue.size();
+            List<Integer> currentLevel = new ArrayList<>();
+
+            for (int i = 0; i < levelSize; i = i + 1) {
+                TreeNode node = queue.poll();
+                currentLevel.add(node.val);
+
+                if (node.left != null) {
+                    queue.add(node.left);
+                }
+
+                if (node.right != null) {
+                    queue.add(node.right);
+                }
+            }
+
+            result.add(currentLevel);
+        }
+
+        return result;
+    }
+
+    /**
+     * PROBLEM:
+     * GROUP ANAGRAMS (Hashing)
+     *
+     * IDEA:
+     * Sort each string to create a canonical key, then group strings with the same key.
+     *
+     * WHY IT WORKS:
+     * Anagrams have identical characters in different orders, so sorting produces the same
+     * key for all anagrams. Using a HashMap with sorted keys groups them efficiently.
+     *
+     * EXAMPLE:
+     * Input: ["eat","tea","tan","ate","nat","bat"]
+     * Output: [["eat","tea","ate"],["tan","nat"],["bat"]]
+     *
+     * TIME COMPLEXITY: O(n * k log k)
+     * SPACE COMPLEXITY: O(n * k)
+     */
+    public static List<List<String>> groupAnagrams(String[] strs) {
+
+        Map<String, List<String>> anagramMap = new HashMap<>();
+
+        for (int i = 0; i < strs.length; i = i + 1) {
+            char[] chars = strs[i].toCharArray();
+            Arrays.sort(chars);
+            String sortedKey = new String(chars);
+
+            if (!anagramMap.containsKey(sortedKey)) {
+                anagramMap.put(sortedKey, new ArrayList<>());
+            }
+
+            anagramMap.get(sortedKey).add(strs[i]);
+        }
+
+        return new ArrayList<>(anagramMap.values());
+    }
+
+    /**
+     * PROBLEM:
+     * WORD SEARCH (Backtracking)
+     *
+     * IDEA:
+     * Try each cell as a starting point and recursively explore adjacent cells to match the word.
+     *
+     * WHY IT WORKS:
+     * Backtracking explores all possible paths while marking cells as visited to prevent reuse,
+     * and unmarks them when backtracking to allow other paths to use those cells.
+     *
+     * EXAMPLE:
+     * Input: board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
+     * Output: true
+     *
+     * TIME COMPLEXITY: O(m * n * 4^L)
+     * SPACE COMPLEXITY: O(L)
+     */
+    public static boolean wordSearch(char[][] board, String word) {
+
+        for (int i = 0; i < board.length; i = i + 1) {
+            for (int j = 0; j < board[0].length; j = j + 1) {
+                if (searchWord(board, word, i, j, 0)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Helper method to recursively search for the word starting from cell (i, j) at character index.
+     */
+    public static boolean searchWord(char[][] board, String word, int i, int j, int index) {
+
+        if (index == word.length()) return true;
+
+        if (i < 0 || i >= board.length || j < 0 || j >= board[0].length) return false;
+
+        if (board[i][j] != word.charAt(index)) return false;
+
+        char temp = board[i][j];
+        board[i][j] = '#';
+
+        boolean found = searchWord(board, word, i - 1, j, index + 1)
+            || searchWord(board, word, i + 1, j, index + 1)
+            || searchWord(board, word, i, j - 1, index + 1)
+            || searchWord(board, word, i, j + 1, index + 1);
+
+        board[i][j] = temp;
+
+        return found;
+    }
+
     public static void main(String[] args) {
 
-    /*
-     * =========================================
-     * THREE SUM
-     * =========================================
-     */
-    int[] threeSumArr = {-1, 0, 1, 2, -1, -4};
-    System.out.println("THREE SUM:");
-    System.out.println(threeSum(threeSumArr));
-    System.out.println();
+        /*
+         * =========================================
+         * THREE SUM
+         * =========================================
+         */
+        int[] threeSumArr = {-1, 0, 1, 2, -1, -4};
+        System.out.println("THREE SUM:");
+        System.out.println(threeSum(threeSumArr));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * FACTORIAL
-     * =========================================
-     */
-    System.out.println("FACTORIAL:");
-    System.out.println(factorial(5, new HashMap<>()));
-    System.out.println();
+        /*
+         * =========================================
+         * FACTORIAL
+         * =========================================
+         */
+        System.out.println("FACTORIAL:");
+        System.out.println(factorial(5, new HashMap<>()));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * FIBONACCI
-     * =========================================
-     */
-    System.out.println("FIBONACCI:");
-    System.out.println(fibonacci(6, new HashMap<>()));
-    System.out.println();
+        /*
+         * =========================================
+         * FIBONACCI
+         * =========================================
+         */
+        System.out.println("FIBONACCI:");
+        System.out.println(fibonacci(6, new HashMap<>()));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * SUM OF UNIQUE ELEMENTS
-     * =========================================
-     */
-    int[] uniqueArr = {1, 2, 2, 3, 4, 4};
+        /*
+         * =========================================
+         * SUM OF UNIQUE ELEMENTS
+         * =========================================
+         */
+        int[] uniqueArr = {1, 2, 2, 3, 4, 4};
 
-    System.out.println("SUM OF UNIQUE ELEMENTS:");
-    System.out.println(sumOfUniqueElements(uniqueArr));
-    System.out.println();
-
-
-    /*
-     * =========================================
-     * REMOVE DUPLICATE CHARACTERS
-     * =========================================
-     */
-    System.out.println("REMOVE DUPLICATE CHARACTERS:");
-    System.out.println(Arrays.toString(removeDuplicateCharacters("banana")));
-    System.out.println();
+        System.out.println("SUM OF UNIQUE ELEMENTS:");
+        System.out.println(sumOfUniqueElements(uniqueArr));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * MAJORITY ELEMENT
-     * =========================================
-     */
-    int[] majorityArr = {2, 2, 1, 2, 3, 2, 2};
-
-    System.out.println("MAJORITY ELEMENT:");
-    System.out.println(getMajorityElement(majorityArr));
-    System.out.println();
+        /*
+         * =========================================
+         * REMOVE DUPLICATE CHARACTERS
+         * =========================================
+         */
+        System.out.println("REMOVE DUPLICATE CHARACTERS:");
+        System.out.println(Arrays.toString(removeDuplicateCharacters("banana")));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * REMOVE DUPLICATES FROM SORTED ARRAY
-     * =========================================
-     */
-    int[] duplicateArr = {1, 1, 2, 2, 3, 4, 4};
+        /*
+         * =========================================
+         * MAJORITY ELEMENT
+         * =========================================
+         */
+        int[] majorityArr = {2, 2, 1, 2, 3, 2, 2};
 
-    System.out.println("REMOVE DUPLICATES:");
-    System.out.println(Arrays.toString(removeDuplicates(duplicateArr)));
-    System.out.println();
-
-
-    /*
-     * =========================================
-     * VALID ANAGRAM
-     * =========================================
-     */
-    System.out.println("VALID ANAGRAM:");
-    System.out.println(isAnagram("listen", "silent"));
-    System.out.println();
+        System.out.println("MAJORITY ELEMENT:");
+        System.out.println(getMajorityElement(majorityArr));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * CHARACTER OCCURRENCES
-     * =========================================
-     */
-    System.out.println("CHARACTER OCCURRENCES:");
-    System.out.println(getCharacterOccurrence("aabbbc"));
-    System.out.println();
+        /*
+         * =========================================
+         * REMOVE DUPLICATES FROM SORTED ARRAY
+         * =========================================
+         */
+        int[] duplicateArr = {1, 1, 2, 2, 3, 4, 4};
+
+        System.out.println("REMOVE DUPLICATES:");
+        System.out.println(Arrays.toString(removeDuplicates(duplicateArr)));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * MERGE SORTED LISTS
-     * =========================================
-     */
-    List<Integer> l1 = Arrays.asList(1, 3, 5);
-    List<Integer> l2 = Arrays.asList(2, 4, 6);
-
-    System.out.println("MERGE SORTED LISTS:");
-    System.out.println(mergeSortedLists(l1, l2));
-    System.out.println();
+        /*
+         * =========================================
+         * VALID ANAGRAM
+         * =========================================
+         */
+        System.out.println("VALID ANAGRAM:");
+        System.out.println(isAnagram("listen", "silent"));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * TWO SUM (TWO POINTERS)
-     * =========================================
-     */
-    int[] twoSumArr = {1, 2, 3, 4, 6};
-
-    System.out.println("TWO SUM (TWO POINTERS):");
-    System.out.println(Arrays.toString(twoSum(twoSumArr, 6)));
-    System.out.println();
+        /*
+         * =========================================
+         * CHARACTER OCCURRENCES
+         * =========================================
+         */
+        System.out.println("CHARACTER OCCURRENCES:");
+        System.out.println(getCharacterOccurrence("aabbbc"));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * TWO SUM (HASHMAP)
-     * =========================================
-     */
-    int[] twoSumHashArr = {2, 7, 11, 15};
+        /*
+         * =========================================
+         * MERGE SORTED LISTS
+         * =========================================
+         */
+        List<Integer> l1 = Arrays.asList(1, 3, 5);
+        List<Integer> l2 = Arrays.asList(2, 4, 6);
 
-    System.out.println("TWO SUM (HASHMAP):");
-    System.out.println(Arrays.toString(twoSum1(twoSumHashArr, 9)));
-    System.out.println();
-
-
-    /*
-     * =========================================
-     * SORTED SQUARES
-     * =========================================
-     */
-    int[] squaresArr = {-4, -1, 0, 3, 10};
-
-    System.out.println("SORTED SQUARES:");
-    System.out.println(Arrays.toString(sortedSquares(squaresArr)));
-    System.out.println();
+        System.out.println("MERGE SORTED LISTS:");
+        System.out.println(mergeSortedLists(l1, l2));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * MERGE SORTED ARRAYS
-     * =========================================
-     */
-    int[] mergeA = {1, 3, 5};
-    int[] mergeB = {2, 4, 6};
+        /*
+         * =========================================
+         * TWO SUM (TWO POINTERS)
+         * =========================================
+         */
+        int[] twoSumArr = {1, 2, 3, 4, 6};
 
-    System.out.println("MERGE SORTED ARRAYS:");
-    System.out.println(Arrays.toString(mergeSortedArrays(mergeA, mergeB)));
-    System.out.println();
-
-
-    /*
-     * =========================================
-     * LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
-     * =========================================
-     */
-    System.out.println("LONGEST SUBSTRING:");
-    System.out.println(lengthOfLongestSubstring("abcabcbb"));
-    System.out.println();
+        System.out.println("TWO SUM (TWO POINTERS):");
+        System.out.println(Arrays.toString(twoSum(twoSumArr, 6)));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * REVERSE STRING
-     * =========================================
-     */
-    System.out.println("REVERSE STRING:");
-    System.out.println(reverseString("hello"));
-    System.out.println();
+        /*
+         * =========================================
+         * TWO SUM (HASHMAP)
+         * =========================================
+         */
+        int[] twoSumHashArr = {2, 7, 11, 15};
+
+        System.out.println("TWO SUM (HASHMAP):");
+        System.out.println(Arrays.toString(twoSum1(twoSumHashArr, 9)));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * MAXIMUM SUM SUBARRAY
-     * =========================================
-     */
-    int[] maxSubArr = {2, 1, 5, 1, 3, 2};
+        /*
+         * =========================================
+         * SORTED SQUARES
+         * =========================================
+         */
+        int[] squaresArr = {-4, -1, 0, 3, 10};
 
-    System.out.println("MAXIMUM SUM SUBARRAY:");
-    System.out.println(maxSumSubarray(maxSubArr, 3));
-    System.out.println();
-
-
-    /*
-     * =========================================
-     * MINIMUM SIZE SUBARRAY SUM
-     * =========================================
-     */
-    int[] minSubArr = {2, 3, 1, 2, 4, 3};
-
-    System.out.println("MINIMUM SIZE SUBARRAY:");
-    System.out.println(minSubArrayLen(7, minSubArr));
-    System.out.println();
+        System.out.println("SORTED SQUARES:");
+        System.out.println(Arrays.toString(sortedSquares(squaresArr)));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * VALID PARENTHESES
-     * =========================================
-     */
-    System.out.println("VALID PARENTHESES:");
-    System.out.println(isValidParentheses("()[]{}"));
-    System.out.println();
+        /*
+         * =========================================
+         * MERGE SORTED ARRAYS
+         * =========================================
+         */
+        int[] mergeA = {1, 3, 5};
+        int[] mergeB = {2, 4, 6};
+
+        System.out.println("MERGE SORTED ARRAYS:");
+        System.out.println(Arrays.toString(mergeSortedArrays(mergeA, mergeB)));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * MIN STACK
-     * =========================================
-     */
-    Main main = new Main();
-    MinStack minStack = main.new MinStack();
-
-    minStack.push(3);
-    minStack.push(1);
-    minStack.push(2);
-
-    System.out.println("MIN STACK:");
-    System.out.println(minStack.getMin());
-    System.out.println();
+        /*
+         * =========================================
+         * LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+         * =========================================
+         */
+        System.out.println("LONGEST SUBSTRING:");
+        System.out.println(lengthOfLongestSubstring("abcabcbb"));
+        System.out.println();
 
 
-    /*
-     * =========================================
-     * BINARY SEARCH
-     * =========================================
-     */
-    int[] binaryArr = {1, 2, 3, 4, 5};
+        /*
+         * =========================================
+         * REVERSE STRING
+         * =========================================
+         */
+        System.out.println("REVERSE STRING:");
+        System.out.println(reverseString("hello"));
+        System.out.println();
 
-    System.out.println("BINARY SEARCH:");
-    System.out.println(binarySearch(binaryArr, 4));
-    System.out.println();
-}
+
+        /*
+         * =========================================
+         * MAXIMUM SUM SUBARRAY
+         * =========================================
+         */
+        int[] maxSubArr = {2, 1, 5, 1, 3, 2};
+
+        System.out.println("MAXIMUM SUM SUBARRAY:");
+        System.out.println(maxSumSubarray(maxSubArr, 3));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MINIMUM SIZE SUBARRAY SUM
+         * =========================================
+         */
+        int[] minSubArr = {2, 3, 1, 2, 4, 3};
+
+        System.out.println("MINIMUM SIZE SUBARRAY:");
+        System.out.println(minSubArrayLen(7, minSubArr));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * VALID PARENTHESES
+         * =========================================
+         */
+        System.out.println("VALID PARENTHESES:");
+        System.out.println(isValidParentheses("()[]{}"));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MIN STACK
+         * =========================================
+         */
+        Main main = new Main();
+        MinStack minStack = main.new MinStack();
+
+        minStack.push(3);
+        minStack.push(1);
+        minStack.push(2);
+
+        System.out.println("MIN STACK:");
+        System.out.println(minStack.getMin());
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * BINARY SEARCH
+         * =========================================
+         */
+        int[] binaryArr = {1, 2, 3, 4, 5};
+
+        System.out.println("BINARY SEARCH:");
+        System.out.println(binarySearch(binaryArr, 4));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * REVERSE LINKED LIST
+         * =========================================
+         */
+        ListNode reverseHead = new ListNode(1);
+        reverseHead.next = new ListNode(2);
+        reverseHead.next.next = new ListNode(3);
+        reverseHead.next.next.next = new ListNode(4);
+        reverseHead.next.next.next.next = new ListNode(5);
+
+        System.out.println("REVERSE LINKED LIST:");
+        ListNode reversed = reverseLinkedList(reverseHead);
+        StringBuilder reversedStr = new StringBuilder();
+        ListNode current = reversed;
+        while (current != null) {
+            reversedStr.append(current.val);
+            if (current.next != null) {
+                reversedStr.append("->");
+            }
+            current = current.next;
+        }
+        System.out.println(reversedStr.toString());
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * DEPTH FIRST SEARCH (DFS)
+         * =========================================
+         */
+        Map<Integer, List<Integer>> dfsGraph = new HashMap<>();
+        dfsGraph.put(0, Arrays.asList(1, 2));
+        dfsGraph.put(1, Arrays.asList(0, 3));
+        dfsGraph.put(2, Arrays.asList(0));
+        dfsGraph.put(3, Arrays.asList(1));
+
+        System.out.println("DEPTH FIRST SEARCH (DFS):");
+        dfs(dfsGraph, 0, new HashSet<>());
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * NUMBER OF ISLANDS
+         * =========================================
+         */
+        char[][] islandGrid = {
+            {'1', '1', '0', '0', '0'},
+            {'1', '1', '0', '0', '0'},
+            {'0', '0', '1', '0', '0'},
+            {'0', '0', '0', '1', '1'}
+        };
+
+        System.out.println("NUMBER OF ISLANDS:");
+        System.out.println(numIslands(islandGrid));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MERGE SORT
+         * =========================================
+         */
+        int[] mergeSortArr = {5, 2, 8, 1, 9};
+
+        System.out.println("MERGE SORT:");
+        System.out.println(Arrays.toString(mergeSort(mergeSortArr)));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * TOP K FREQUENT ELEMENTS
+         * =========================================
+         */
+        int[] topKArr = {1, 1, 1, 2, 2, 3};
+
+        System.out.println("TOP K FREQUENT ELEMENTS:");
+        System.out.println(Arrays.toString(topKFrequent(topKArr, 2)));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * CONTAINER WITH MOST WATER
+         * =========================================
+         */
+        int[] containerHeights = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+
+        System.out.println("CONTAINER WITH MOST WATER:");
+        System.out.println(maxArea(containerHeights));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MAXIMUM SUBARRAY (KADANE'S)
+         * =========================================
+         */
+        int[] maxSubArrayInput = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+
+        System.out.println("MAXIMUM SUBARRAY (KADANE'S):");
+        System.out.println(maxSubArray(maxSubArrayInput));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * COIN CHANGE
+         * =========================================
+         */
+        int[] coinChangeCoins = {1, 5, 10};
+        int coinChangeAmount = 12;
+
+        System.out.println("COIN CHANGE:");
+        System.out.println(coinChange(coinChangeCoins, coinChangeAmount));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * CLIMBING STAIRS
+         * =========================================
+         */
+        System.out.println("CLIMBING STAIRS:");
+        System.out.println(climbStairs(5));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * PRODUCT EXCEPT SELF
+         * =========================================
+         */
+        int[] productArr = {1, 2, 3, 4};
+
+        System.out.println("PRODUCT EXCEPT SELF:");
+        System.out.println(Arrays.toString(productExceptSelf(productArr)));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * BINARY TREE LEVEL ORDER TRAVERSAL
+         * =========================================
+         */
+        TreeNode levelRoot = new TreeNode(3);
+        levelRoot.left = new TreeNode(9);
+        levelRoot.right = new TreeNode(20);
+        levelRoot.right.left = new TreeNode(15);
+        levelRoot.right.right = new TreeNode(7);
+
+        System.out.println("BINARY TREE LEVEL ORDER TRAVERSAL:");
+        System.out.println(levelOrder(levelRoot));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * GROUP ANAGRAMS
+         * =========================================
+         */
+        String[] anagramStrs = {"eat", "tea", "tan", "ate", "nat", "bat"};
+
+        System.out.println("GROUP ANAGRAMS:");
+        System.out.println(groupAnagrams(anagramStrs));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * WORD SEARCH
+         * =========================================
+         */
+        char[][] wordBoard = {
+            {'A', 'B', 'C', 'E'},
+            {'S', 'F', 'C', 'S'},
+            {'A', 'D', 'E', 'E'}
+        };
+
+        System.out.println("WORD SEARCH:");
+        System.out.println(wordSearch(wordBoard, "ABCCED"));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * ROTATE ARRAY
+         * =========================================
+         */
+        int[] rotateArr = {1, 2, 3, 4, 5, 6, 7};
+
+        System.out.println("ROTATE ARRAY:");
+        rotateArray(rotateArr, 3);
+        System.out.println(Arrays.toString(rotateArr));
+        System.out.println();
+    }
 }
