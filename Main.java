@@ -3274,6 +3274,378 @@ public class Main {
         return maxRooms;
     }
 
+    /**
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Search in Rotated Sorted Array
+     * PATTERN: Modified Binary Search
+     * LEETCODE: #33 - Search in Rotated Sorted Array
+     * DIFFICULTY: Medium
+     * TAGS: Array, Binary Search
+     * NOTE: Asked at Amazon, Meta, Google, Microsoft. Tests whether you
+     *       truly understand binary search or just memorized the template.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * There is an integer array nums sorted in ascending order (with
+     * distinct values). Prior to being passed to your function, nums is
+     * possibly rotated at an unknown pivot index k. For example,
+     * [0,1,2,4,5,6,7] might become [4,5,6,7,0,1,2].
+     * Given the array nums after the possible rotation and an integer
+     * target, return the index of target if it is in nums, or -1.
+     * You must write an algorithm with O(log n) runtime complexity.
+     *
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "sorted" + "rotated" → modified binary search
+     * - "O(log n)" requirement → must be binary search variant
+     * - Key insight: at least ONE half is always sorted after rotation
+     * - Similar: Find Minimum in Rotated Sorted Array (#153), Search in
+     *   Rotated Sorted Array II (#81, with duplicates)
+     *
+     * STEPS TO REMEMBER:
+     * 1. Standard binary search setup: left=0, right=n-1
+     * 2. Find mid. Check if mid == target → return mid
+     * 3. Determine WHICH HALF IS SORTED:
+     *    - If arr[left] <= arr[mid] → LEFT half is sorted
+     *      - If target is in [left, mid) → search left (right = mid-1)
+     *      - Else → search right (left = mid+1)
+     *    - Else → RIGHT half is sorted
+     *      - If target is in (mid, right] → search right (left = mid+1)
+     *      - Else → search left (right = mid-1)
+     * 4. Return -1 if not found
+     *
+     * WHY IT WORKS:
+     * In a rotated sorted array, when you pick any mid point, one of the
+     * two halves MUST be properly sorted (the rotation break can only be
+     * in one half). We identify the sorted half, check if target falls
+     * within its range, and eliminate the other half. This maintains
+     * O(log n) by halving the search space each iteration.
+     *
+     * INTERVIEW TIP:
+     * Draw the array as two ascending segments. Explain: "I first figure
+     * out which half is sorted, then check if target is in that sorted
+     * range." Edge case: array not rotated at all (still works). Clarify:
+     * "Are there duplicates?" (If yes, worst case becomes O(n) — #81).
+     *
+     * EXAMPLE:
+     * Input: [4,5,6,7,0,1,2], target=0
+     * left=0, right=6, mid=3 → arr[3]=7, not target
+     * arr[0]=4 <= arr[3]=7 → left half [4,5,6,7] is sorted
+     * Is 0 in [4,7]? No → search right: left=4
+     * left=4, right=6, mid=5 → arr[5]=1, not target
+     * arr[4]=0 <= arr[5]=1 → left half [0,1] is sorted
+     * Is 0 in [0,1]? Yes → search left: right=4
+     * left=4, right=4, mid=4 → arr[4]=0 == target ✓
+     * Output: 4
+     *
+     * TIME COMPLEXITY: O(log n)
+     * SPACE COMPLEXITY: O(1)
+     */
+    public static int searchRotated(int[] nums, int target) {
+
+        int left = 0;
+        int right = nums.length - 1;
+
+        while (left <= right) {
+
+            int mid = left + (right - left) / 2;
+
+            if (nums[mid] == target) return mid;
+
+            // Determine which half is sorted
+            if (nums[left] <= nums[mid]) {
+                // Left half is sorted
+                if (target >= nums[left] && target < nums[mid]) {
+                    right = mid - 1;
+                } else {
+                    left = mid + 1;
+                }
+            } else {
+                // Right half is sorted
+                if (target > nums[mid] && target <= nums[right]) {
+                    left = mid + 1;
+                } else {
+                    right = mid - 1;
+                }
+            }
+        }
+
+        return -1;
+    }
+
+    /**
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Minimum Window Substring
+     * PATTERN: Sliding Window (Variable Size) + HashMap Frequency
+     * LEETCODE: #76 - Minimum Window Substring
+     * DIFFICULTY: Hard
+     * TAGS: String, Hash Table, Sliding Window
+     * NOTE: Asked at Amazon, Meta, Google, Airbnb. The hardest and most
+     *       complete sliding window problem. If you can solve this, you
+     *       can solve ANY sliding window problem.
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given two strings s and t of lengths m and n respectively, return
+     * the minimum window substring of s such that every character in t
+     * (including duplicates) is included in the window. If there is no
+     * such substring, return the empty string "".
+     *
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "minimum/shortest substring" + "contains all characters" → Sliding Window
+     * - "including duplicates" → need frequency counting (HashMap)
+     * - Variable-size window: expand to satisfy, shrink to minimize
+     * - Similar: Longest Substring Without Repeating (#3), Substring with
+     *   Concatenation of All Words (#30), Permutation in String (#567)
+     *
+     * STEPS TO REMEMBER:
+     * 1. Build frequency map of target string t (what we need)
+     * 2. Use two pointers (left, right) and a "formed" counter
+     * 3. EXPAND right: add char to window map
+     *    - If window frequency matches target frequency for that char → formed++
+     * 4. While window is VALID (formed == required unique chars):
+     *    - Update minimum window if current is smaller
+     *    - SHRINK left: remove char from window map
+     *      - If frequency drops below target → formed--
+     *    - Move left forward
+     * 5. Return the minimum window found (or "" if none)
+     *
+     * WHY IT WORKS:
+     * We expand right to find a valid window (contains all chars of t).
+     * Once valid, we shrink from left to find the minimum valid window.
+     * The "formed" counter tracks how many unique characters have met
+     * their required frequency, avoiding re-scanning the entire map.
+     *
+     * INTERVIEW TIP:
+     * This is the hardest sliding window problem — if you nail this,
+     * mention it shows mastery of the pattern. Key insight: use TWO maps
+     * (target freq + window freq) and a "formed" counter for O(1) validity
+     * check. Don't re-check all frequencies each iteration.
+     * Edge cases: t longer than s → return "". t has duplicates.
+     *
+     * EXAMPLE:
+     * Input: s = "ADOBECODEBANC", t = "ABC"
+     * Target map: {A:1, B:1, C:1}, required = 3 unique chars
+     *
+     * Expand right until valid:
+     * "ADOBEC" → has A,B,C → formed=3, valid! window="ADOBEC" (len=6)
+     * Shrink left: remove A → formed=2, invalid. Record min="ADOBEC"
+     *
+     * Continue expanding... eventually find "BANC" (len=4) → new minimum!
+     * Output: "BANC"
+     *
+     * TIME COMPLEXITY: O(m + n) — each char in s visited at most twice
+     * SPACE COMPLEXITY: O(m + n) — two frequency maps
+     */
+    public static String minWindow(String s, String t) {
+
+        if (s == null || t == null || s.length() < t.length()) return "";
+
+        // Frequency map for target string
+        Map<Character, Integer> targetMap = new HashMap<>();
+        for (char c : t.toCharArray()) {
+            targetMap.put(c, targetMap.getOrDefault(c, 0) + 1);
+        }
+
+        // Number of unique characters in t that need to be in the window
+        int required = targetMap.size();
+
+        // Window frequency map
+        Map<Character, Integer> windowMap = new HashMap<>();
+
+        int left = 0;
+        int formed = 0; // How many unique chars in window meet target frequency
+
+        // Track the minimum window: [length, left_index, right_index]
+        int minLen = Integer.MAX_VALUE;
+        int minLeft = 0;
+        int minRight = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+
+            // Expand: add right character to window
+            char rightChar = s.charAt(right);
+            windowMap.put(rightChar, windowMap.getOrDefault(rightChar, 0) + 1);
+
+            // Check if this character's frequency matches target
+            if (targetMap.containsKey(rightChar) &&
+                windowMap.get(rightChar).intValue() == targetMap.get(rightChar).intValue()) {
+                formed = formed + 1;
+            }
+
+            // Shrink: try to minimize the window while it's still valid
+            while (formed == required) {
+
+                // Update minimum window
+                int windowSize = right - left + 1;
+                if (windowSize < minLen) {
+                    minLen = windowSize;
+                    minLeft = left;
+                    minRight = right;
+                }
+
+                // Remove left character from window
+                char leftChar = s.charAt(left);
+                windowMap.put(leftChar, windowMap.get(leftChar) - 1);
+
+                if (targetMap.containsKey(leftChar) &&
+                    windowMap.get(leftChar).intValue() < targetMap.get(leftChar).intValue()) {
+                    formed = formed - 1;
+                }
+
+                left = left + 1;
+            }
+        }
+
+        if (minLen == Integer.MAX_VALUE) return "";
+
+        return s.substring(minLeft, minRight + 1);
+    }
+
+    /**
+     * ═══════════════════════════════════════════════════════════════════
+     * ALGORITHM: Kth Largest Element in an Array
+     * PATTERN: Quickselect (Partition-based Selection)
+     * LEETCODE: #215 - Kth Largest Element in an Array
+     * DIFFICULTY: Medium
+     * TAGS: Array, Divide and Conquer, Sorting, Heap, Quickselect
+     * NOTE: Asked at Amazon, Meta, Google, Microsoft. Tests understanding
+     *       of partitioning and average-case analysis. Also solvable with
+     *       a min-heap of size k for O(n log k).
+     * ═══════════════════════════════════════════════════════════════════
+     *
+     * PROBLEM STATEMENT:
+     * Given an integer array nums and an integer k, return the kth
+     * largest element in the array. Note that it is the kth largest
+     * element in the sorted order, not the kth distinct element.
+     * Can you solve it without sorting?
+     *
+     * HOW TO RECOGNIZE THIS PATTERN:
+     * - "kth largest/smallest" → Quickselect or Heap
+     * - "without full sorting" → partial sort / selection algorithm
+     * - If k is small relative to n → min-heap of size k is O(n log k)
+     * - If you need average O(n) → Quickselect
+     * - Similar: Top K Frequent (#347), K Closest Points (#973),
+     *   Find Median from Data Stream (#295)
+     *
+     * STEPS TO REMEMBER (Quickselect):
+     * 1. Convert "kth largest" to index: targetIndex = n - k
+     *    (kth largest = (n-k)th smallest in 0-indexed sorted array)
+     * 2. Partition around a pivot (like quicksort):
+     *    - Elements < pivot go left
+     *    - Elements >= pivot go right
+     *    - Pivot lands in its final sorted position
+     * 3. If pivot position == targetIndex → found it!
+     *    If pivot position < targetIndex → search right half
+     *    If pivot position > targetIndex → search left half
+     * 4. Repeat until found
+     *
+     * STEPS TO REMEMBER (Min-Heap approach — simpler to code):
+     * 1. Create min-heap of size k
+     * 2. For each element: add to heap
+     *    - If heap size > k → poll (removes smallest)
+     * 3. Heap top = kth largest
+     *
+     * WHY IT WORKS (Quickselect):
+     * Partitioning places the pivot in its correct sorted position.
+     * We only recurse into the half containing our target index,
+     * giving O(n) average time (vs O(n log n) for full sort).
+     *
+     * WHY IT WORKS (Min-Heap):
+     * A min-heap of size k always contains the k largest elements seen
+     * so far. The smallest of those k elements (heap top) is the kth largest.
+     *
+     * INTERVIEW TIP:
+     * Mention BOTH approaches. Quickselect is O(n) average but O(n^2) worst.
+     * Heap is O(n log k) guaranteed. For interviews, heap is safer to code
+     * correctly. Discuss: "If k is much smaller than n, heap is better.
+     * If k ≈ n/2, Quickselect is better." Randomizing pivot avoids worst case.
+     *
+     * EXAMPLE (Quickselect):
+     * Input: [3,2,1,5,6,4], k=2 → find 2nd largest → targetIndex = 6-2 = 4
+     * Partition around pivot 4: [3,2,1] [4] [5,6] → pivot at index 3
+     * 3 < 4 → search right half [5,6]
+     * Partition around 5: [5] [6] → pivot at index 4
+     * 4 == targetIndex ✓ → answer is 5
+     * Output: 5
+     *
+     * EXAMPLE (Min-Heap):
+     * Input: [3,2,1,5,6,4], k=2
+     * Process: heap=[3]→[2,3]→[2,3] add 1, poll 1→[3,5]→[5,6]→[5,6] add 4, poll 4
+     * Final heap top = 5
+     * Output: 5
+     *
+     * TIME COMPLEXITY:
+     *   Quickselect: O(n) average, O(n^2) worst case
+     *   Min-Heap: O(n log k)
+     * SPACE COMPLEXITY:
+     *   Quickselect: O(1) in-place
+     *   Min-Heap: O(k)
+     */
+    public static int findKthLargest(int[] nums, int k) {
+
+        // Using Quickselect approach
+        int targetIndex = nums.length - k;
+
+        return quickSelect(nums, 0, nums.length - 1, targetIndex);
+    }
+
+    private static int quickSelect(int[] nums, int left, int right, int targetIndex) {
+
+        if (left == right) return nums[left];
+
+        // Choose pivot (using rightmost element)
+        int pivotIndex = partition(nums, left, right);
+
+        if (pivotIndex == targetIndex) {
+            return nums[pivotIndex];
+        } else if (pivotIndex < targetIndex) {
+            return quickSelect(nums, pivotIndex + 1, right, targetIndex);
+        } else {
+            return quickSelect(nums, left, pivotIndex - 1, targetIndex);
+        }
+    }
+
+    private static int partition(int[] nums, int left, int right) {
+
+        int pivot = nums[right];
+        int storeIndex = left;
+
+        for (int i = left; i < right; i++) {
+            if (nums[i] < pivot) {
+                // Swap nums[i] and nums[storeIndex]
+                int temp = nums[i];
+                nums[i] = nums[storeIndex];
+                nums[storeIndex] = temp;
+                storeIndex = storeIndex + 1;
+            }
+        }
+
+        // Place pivot in its final position
+        int temp = nums[right];
+        nums[right] = nums[storeIndex];
+        nums[storeIndex] = temp;
+
+        return storeIndex;
+    }
+
+    /**
+     * Alternative: Kth Largest using Min-Heap (simpler, guaranteed O(n log k))
+     */
+    public static int findKthLargestHeap(int[] nums, int k) {
+
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+
+        for (int num : nums) {
+            minHeap.offer(num);
+
+            if (minHeap.size() > k) {
+                minHeap.poll();
+            }
+        }
+
+        return minHeap.peek();
+    }
+
     public static void main(String[] args) {
 
         /*
@@ -3902,6 +4274,46 @@ public class Main {
         System.out.println("MEETING ROOMS II (Sweep Line):");
         System.out.println("[[0,30],[5,10],[15,20]] -> " + minMeetingRoomsSweepLine(meetings3));
         System.out.println("[[7,10],[2,4]] -> " + minMeetingRoomsSweepLine(meetings4));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * SEARCH IN ROTATED SORTED ARRAY
+         * =========================================
+         */
+        int[] rotatedArr = {4, 5, 6, 7, 0, 1, 2};
+
+        System.out.println("SEARCH IN ROTATED SORTED ARRAY:");
+        System.out.println("[4,5,6,7,0,1,2] target=0 -> index " + searchRotated(rotatedArr, 0));
+        System.out.println("[4,5,6,7,0,1,2] target=3 -> index " + searchRotated(rotatedArr, 3));
+        System.out.println("[4,5,6,7,0,1,2] target=5 -> index " + searchRotated(rotatedArr, 5));
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * MINIMUM WINDOW SUBSTRING
+         * =========================================
+         */
+        System.out.println("MINIMUM WINDOW SUBSTRING:");
+        System.out.println("s=\"ADOBECODEBANC\", t=\"ABC\" -> \"" + minWindow("ADOBECODEBANC", "ABC") + "\"");
+        System.out.println("s=\"a\", t=\"a\" -> \"" + minWindow("a", "a") + "\"");
+        System.out.println("s=\"a\", t=\"aa\" -> \"" + minWindow("a", "aa") + "\"");
+        System.out.println();
+
+
+        /*
+         * =========================================
+         * KTH LARGEST ELEMENT
+         * =========================================
+         */
+        int[] kthArr1 = {3, 2, 1, 5, 6, 4};
+        int[] kthArr2 = {3, 2, 1, 5, 6, 4};
+
+        System.out.println("KTH LARGEST ELEMENT:");
+        System.out.println("[3,2,1,5,6,4] k=2 (Quickselect) -> " + findKthLargest(kthArr1, 2));
+        System.out.println("[3,2,1,5,6,4] k=2 (Min-Heap)    -> " + findKthLargestHeap(kthArr2, 2));
         System.out.println();
     }
 }
